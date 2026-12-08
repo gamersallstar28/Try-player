@@ -26,3 +26,7 @@ Use the player's own embed URLs:
 - `/embed/anime/{MALid}/{number}?subOrDub=sub&fallback=true`
 
 For anime, `subOrDub` accepts `sub` or `dub`; it defaults to `sub`. The `fallback` query parameter is optional and is only appended when set to `true`. Existing custom sources configured in the admin panel retain priority; VidLink is used when no custom source is available.
+
+
+## Admin login troubleshooting
+Deploy `server.js` and `admin.html` from the same updated project version. The login API returns a session token as `token` (also `accessToken` and `sessionToken` for compatibility). The admin page now reports whether the host returns a non-JSON response or a JSON response without a token. Default password: `BG280201@11`, unless `ADMIN_PASSWORD` is set in the hosting environment.

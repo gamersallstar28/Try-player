@@ -17,7 +17,21 @@ const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
 
 const tokens=new Map(),fails={},TTL=12*36e5;
 const J=(res,c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o))};
-const body=req=>new Promise(r=>{let b='',big=false;req.on('data',c=>{if(big)return;b+=c;if(b.length>2e6){big=true;r({})}});req.on('end',()=>{if(big)return;try{r(JSON.parse(b||'{}'))}catch{r({})}});req.on('error',()=>r({}))});
+const body=req=>new Promise(resolve=>{
+ let raw='',tooBig=false,done=false;
+ const finish=value=>{if(done)return;done=true;resolve(value)};
+ req.on('data',chunk=>{if(tooBig)return;raw+=chunk.toString('utf8');if(raw.length>2e6){tooBig=true;finish({})}});
+ req.on('end',()=>{
+  if(tooBig)return;
+  if(!raw.trim())return finish({});
+  try{return finish(JSON.parse(raw))}catch{}
+  // Accept form-encoded requests too, for compatibility with hosting/proxies.
+  try{return finish(Object.fromEntries(new URLSearchParams(raw).entries()))}catch{}
+  finish({});
+ });
+ req.on('error',()=>finish({}));
+ req.on('aborted',()=>finish({}));
+});
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'').toLowerCase()}catch{return ''}};
 const own=(ref,req)=>!!ref&&host(ref)===String(req.headers.host||'').split(':')[0].replace(/^www\./,'').toLowerCase();
 const allowed=(ref,req)=>{const d=db.domains;if(own(ref,req)||d.mode==='off'||!d.list.length)return true;const h=host(ref);const m=!!h&&d.list.some(x=>h===x||h.endsWith('.'+x));return d.mode==='allow'?m:!m};
@@ -68,9 +82,19 @@ http.createServer(async(req,res)=>{try{
   const f=find(t,id,s,e),it=f.find(x=>x.introEnd>x.introStart);
   return J(res,200,{branding:db.settings.branding,title:(f.find(x=>x.title)||{}).title||'',intro:it?[it.introStart,it.introEnd]:null,next:nextEp(t,id,s,e),sources:f.map(x=>({label:x.label,kind:x.kind,url:x.url,subtitle:x.subtitle}))})}
  if(p==='/api/event'&&m==='POST'){const b=await body(req);if(['play','error'].includes(b.ev))log(b.ev,String(b.ref||''),String(b.media||'').slice(0,80));return J(res,200,{ok:1})}
- if(p==='/api/admin/login'&&m==='POST'){const ipa=ip(req);if((fails[ipa]||0)>=8)return J(res,429,{error:'Too many attempts. Try again in 10 minutes.'});const b=await body(req);
-  if(safeEq(b.password||'',PASS)){const t=crypto.randomBytes(24).toString('hex');tokens.set(t,Date.now()+TTL);fails[ipa]=0;return J(res,200,{token:t})}
-  fails[ipa]=(fails[ipa]||0)+1;setTimeout(()=>{fails[ipa]=Math.max(0,(fails[ipa]||0)-1)},6e5);return J(res,401,{error:'Wrong password'})}
+ if(p==='/api/admin/login'&&m==='POST'){
+  const ipa=ip(req);
+  if((fails[ipa]||0)>=8)return J(res,429,{ok:false,error:'Too many attempts. Try again in 10 minutes.'});
+  const b=await body(req),password=String(b.password??b.pass??'');
+  if(safeEq(password,PASS)){
+   const t=crypto.randomBytes(32).toString('hex');
+   tokens.set(t,Date.now()+TTL);fails[ipa]=0;
+   return J(res,200,{ok:true,token:t,accessToken:t,sessionToken:t,expiresIn:TTL});
+  }
+  fails[ipa]=(fails[ipa]||0)+1;
+  setTimeout(()=>{fails[ipa]=Math.max(0,(fails[ipa]||0)-1)},6e5);
+  return J(res,401,{ok:false,error:'Wrong password'});
+ }
  if(p.startsWith('/api/admin/')){const tk=req.headers['x-token'],ex=tokens.get(tk);if(!ex||ex<Date.now()){tokens.delete(tk);return J(res,401,{error:'unauthorized'})}
   const b=m==='GET'||m==='DELETE'?{}:await body(req);
   if(p==='/api/admin/data')return J(res,200,{sources:db.sources,domains:db.domains,settings:db.settings});
