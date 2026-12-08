@@ -1,0 +1,514 @@
+{
+  "id": "com.cncverse.stremiobridge.pposloru01uac1a",
+  "version": "2.156.2910",
+  "name": "CNCVerse Bridge · Main",
+  "description": "Cloudstream plugin bridge for Stremio — Developed by NivinCNC",
+  "logo": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Bridge/refs/heads/main/logo.png",
+  "types": [
+    "movie",
+    "series",
+    "other",
+    "tv"
+  ],
+  "resources": [
+    "catalog",
+    "meta",
+    "stream",
+    "subtitles"
+  ],
+  "catalogs": [
+    {
+      "type": "other",
+      "id": "cnc_Moviesmod_other",
+      "name": "Moviesmod (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Home",
+            "Latest Web Series",
+            "Latest Movies",
+            "Anime"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_VegaMovies_other",
+      "name": "VegaMovies (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Home",
+            "Netflix",
+            "Disney Plus Hotstar",
+            "Amazon Prime",
+            "MX Original",
+            "Anime Series",
+            "Korean Series"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_Rogmovies_other",
+      "name": "Rogmovies (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Home",
+            "Netflix",
+            "Disney Plus Hotstar",
+            "Amazon Prime",
+            "MX Original"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "cnc_ClownIPTV_tv",
+      "name": "Clown IPTV (tv)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "India",
+            "PPV & Events",
+            "United States",
+            "United Kingdom",
+            "Canada",
+            "Africa",
+            "Albania",
+            "Arabic",
+            "Australia",
+            "Bangladesh",
+            "Ex-Yugoslavia",
+            "France",
+            "Germany",
+            "Greece",
+            "Iran & Afghanistan",
+            "Italy",
+            "Latin America",
+            "Netherlands & Belgium",
+            "Nordic",
+            "Pakistan",
+            "Poland",
+            "Portugal",
+            "Romania",
+            "Russia",
+            "Spain",
+            "Sri Lanka",
+            "Turkey",
+            "24/7",
+            "Other",
+            "Adult (18+)"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "cnc_SportzXLiveEvents_tv",
+      "name": "⚡SportzX Live Events (tv)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "🏏 Cricket",
+            "🤼 WWE",
+            "📺 NFL",
+            "📺 UCL",
+            "📺 AFC Champions Elite",
+            "📺 Championship 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+            "📺 AFC Champions Two",
+            "📺 UEFA Youth",
+            "📺 Serie B"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "cnc_SKTechLiveEvents_tv",
+      "name": "⚡SKTech Live Events (tv)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "🏏 Cricket",
+            "⚽ Football",
+            "🏀 Basketball",
+            "🥊 Boxing"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "cnc_PlayFyLiveEvents_tv",
+      "name": "⚡ PlayFy Live Events (tv)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "🏏 Cricket",
+            "⚽ Football",
+            "🏀 Basketball",
+            "🥊 Boxing"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "cnc_JioTvPlus_tv",
+      "name": "Jio Tv + (tv)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "News",
+            "Sports",
+            "Entertainment",
+            "Movies",
+            "Music",
+            "Educational",
+            "Devotional",
+            "Comedy",
+            "Infotainment",
+            "Business",
+            "Kids",
+            "Lifestyle",
+            "Shopping",
+            "Business News"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_HDHub4U_other",
+      "name": "HDHub4U (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Latest",
+            "Bollywood",
+            "Hollywood",
+            "Hindi Dubbed",
+            "South Hindi Dubbed",
+            "Web Series",
+            "Adult"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_4KHDHUB_other",
+      "name": "4K HDHUB (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Home",
+            "Latest Movies",
+            "Latest Episodes",
+            "Korean Series",
+            "Netflix",
+            "Amazon Prime Video",
+            "JioHotstar",
+            "Disney+",
+            "Apple TV+",
+            "Anime",
+            "4K HDR",
+            "Top IMDb",
+            "Hindi Movies",
+            "English Movies"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_Movies4u_other",
+      "name": "Movies4u (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Home",
+            "BollyWood",
+            "HollyWood",
+            "WEB-Series",
+            "Anime / Animation",
+            "K-Drama",
+            "South Hindi Movies"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_Netflix_other",
+      "name": "Netflix (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Only on Netflix",
+            "Emotional TV Shows",
+            "Your Next Watch",
+            "Top 10 Movies in Netflix Today.",
+            "Romantic Movies",
+            "30-Minute Laughs",
+            "Top 10 Series in Netflix Today",
+            "Children & Family TV",
+            "Violent Movies",
+            "New on Netflix",
+            "Anime",
+            "South Indian Cinema",
+            "Wacky Movies",
+            "K-Dramas",
+            "Thriller Movies",
+            "TV Sci-Fi & Fantasy",
+            "Animation",
+            "Get In on the Action"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_PrimeVideo_other",
+      "name": "Prime Video (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Your Next Obsession",
+            "Top 10 Series in Prime",
+            "Featured Originals: Movies",
+            "Top 10 Movies in Prime.y",
+            "Action Series",
+            "Channel K: Recently Added",
+            "Drama Films",
+            "Suspense Series",
+            "New Age Romance",
+            "Drama Movies",
+            "Mystery And Thriller Movies",
+            "Featured Originals: Series",
+            "Top TV And Movies",
+            "Recently Added Movies",
+            "Comedy Films",
+            "Comedy Movies",
+            "Action Films",
+            "Latest TV"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_Hotstar_other",
+      "name": "Hotstar (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Hotstar Specials",
+            "Comedy Movies",
+            "Korean",
+            "Horror stories",
+            "Latest Releases"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "id": "cnc_MovieBoxIN_other",
+      "name": "MovieBoxIN (other)",
+      "extra": [
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "IN Banner",
+            "🔥Hot Short TV",
+            "🔥Trending Now",
+            "🆓Free Now!",
+            "🔥Cinema",
+            "Family Movies in Hindi",
+            "Hindi, English and Numbers",
+            "Preschool Songs & Early Learning",
+            "Bollywood",
+            "South Indian",
+            "Hollywood",
+            "Indian Drama",
+            "Top Anime",
+            "Original K-Dramas",
+            "Original C-Dramas",
+            "Original Western TV ",
+            "✨Popular Movie and TV Series"
+          ]
+        },
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "skip",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "behaviorHints": {
+    "configurable": true,
+    "adult": false
+  },
+  "idPrefixes": [
+    "cnc:",
+    "tt",
+    "tmdb:",
+    "tvdb:",
+    "mal:",
+    "kitsu:",
+    "tvmaze:",
+    "anilist:",
+    "anidb:"
+  ]
+}

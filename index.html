@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StreameX Player</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><b>@STREAMEX</b><a href="/" data-p="/">Home</a><a href="/browse" data-p="/browse">Browse Catalogs</a><a href="/docs" data-p="/docs">Documentation</a><a id="dc" href="#" target="_blank" rel="noopener">Discord</a></nav>
+<main>
+<section id="home"><a class="pill" id="dc2" href="#" target="_blank" rel="noopener">Join our Discord →</a>
+<h1 class="hero-t">@STREAMEX</h1><p class="s">Your movies, shows &amp; anime — all in one place. Free to use, stupidly easy to embed, and ready to stream.</p>
+<div class="stats"><div><b id="n1">0</b><span>Movies</span></div><div><b id="n2">0</b><span>Shows</span></div><div><b id="n3">0</b><span>Anime</span></div></div>
+<p class="s" style="font-size:16px">Titles currently available on this player.</p>
+<div class="btns"><a class="btn" href="/browse" data-p="/browse">Browse Catalogs →</a><a class="btn o" href="/docs" data-p="/docs">Try Now →</a></div></section>
+
+
+
+<section id="docs" hidden><div class="pill">STREAMEX Player</div><h1 style="font-size:clamp(38px,10vw,64px)">Documentation</h1><p class="s">Add movies, TV shows, and anime to your website with the player. It works through a simple iframe embed and requires almost no setup.</p>
+<h2>Quick Start</h2><div class="step"><i>1</i>Add the Player</div><pre id="code"></pre>
+<div class="step"><i>2</i>URL formats</div><pre>/embed/movie/{id}
+/embed/tv/{id}/{season}/{episode}
+/embed/anime/{id}/{episode}</pre>
+<div class="step"><i>3</i>Parameters</div><div class="card" style="overflow:auto"><table><tr><th>Name</th><th>Description</th></tr><tr><td>branding</td><td>Name on the loading screen</td></tr><tr><td>loading</td><td>Loading screen style: 1, 2 or 3</td></tr><tr><td>server</td><td>Starting server number</td></tr><tr><td>back</td><td>true / false: back button</td></tr><tr><td>subtitles</td><td>off to hide; otherwise label shown</td></tr><tr><td>color</td><td>Accent color, hex without #</td></tr><tr><td>autoplay</td><td>true / false</td></tr></table></div>
+<div class="step"><i>4</i>Player events</div><pre>window.addEventListener('message', e => {
+  if (e.data.type === 'player') console.log(e.data.event, e.data); // play, pause, ended, time, back
+});</pre></section></main>
+<script>
+const DISCORD='#',O=location.origin,$=i=>document.getElementById(i);
+$('dc').href=$('dc2').href=DISCORD;
+function show(){const p=location.pathname,k=p==='/docs'?'docs':'home';['home','docs'].forEach(x=>$(x).hidden=x!==k);document.querySelectorAll('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));scrollTo(0,0)}
+function go(p){history.pushState(0,'',p);show()}
+onpopstate=show;document.querySelectorAll('a[data-p]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.p)});
+function build(){const t=$('type').value,i=encodeURIComponent($('cid').value.trim()||'0');let u=O+'/embed/'+t+'/'+i;
+ if(t==='tv')u+='/'+(+$('ss').value||1)+'/'+(+$('ee').value||1);if(t==='anime')u+='/'+(+$('ee').value||1);
+ const q=new URLSearchParams(),v=(k,e)=>{const x=$(e).value.trim();if(x)q.set(k,x)};
+ v('branding','br');v('loading','ls');v('server','sv');v('subtitles','sb');if($('co').value.trim())q.set('color',$('co').value.trim().replace('#',''));
+ if($('bk').value==='False')q.set('back','false');return u+(q.toString()?'?'+q:'')}
+function loadP(){const u=build();$('url').value=u;$('pv').hidden=false;$('pv').src=u;$('pv').scrollIntoView({behavior:'smooth'})}
+async function cp(){const v=$('url').value||build();$('url').value=v;try{await navigator.clipboard.writeText(v)}catch{$('url').select();document.execCommand('copy')}}
+
+
+fetch('/api/public/stats').then(r=>r.json()).then(d=>{$('n1').textContent=d.movies;$('n2').textContent=d.shows;$('n3').textContent=d.anime}).catch(()=>{});
+show();
+</script></body></html>
