@@ -481,18 +481,17 @@ main{padding-top:8px!important}
 }
 
 
-/* Final spacing fix: horizontal lane gaps match vertical poster-card gaps. */
-.art-grid.poster-motion{
-  column-gap:10px!important;
+/* Clean poster presentation: smaller hero headline, no black card shadow, automatic-only motion. */
+.hero-tagline{font-size:clamp(28px,3.5vw,44px)!important;line-height:1.06!important}
+.motion-poster{
+  box-shadow:none!important;
+  filter:none!important;
 }
-.poster-track{
-  gap:10px!important;
+.poster-lane{
+  box-shadow:none!important;
+  cursor:default!important;
+  outline:none!important;
 }
-@media(max-width:850px){
-  .art-grid.poster-motion{column-gap:8px!important}
-  .poster-track{gap:8px!important}
-}
-@media(max-width:560px){
-  .art-grid.poster-motion{column-gap:6px!important}
-  .poster-track{gap:6px!important}
-}
+.poster-lane:focus-visible{outline:none!important}
+.poster-lane.is-paused .poster-track{animation-play-state:running!important}
+.art-glow{display:none!important}

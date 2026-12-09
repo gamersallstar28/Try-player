@@ -127,27 +127,7 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
   host.classList.add('is-loaded');
  }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
 })();
- // Each poster lane is an independent pause/resume control. Clicking one lane
- // never changes the animation state of the other two lanes.
-(function bindIndependentPosterLanes(){
- const host=$('heroPosterMotion');
- if(!host)return;
- host.querySelectorAll('.poster-lane').forEach((lane,index)=>{
-  lane.setAttribute('role','button');
-  lane.setAttribute('tabindex','0');
-  lane.setAttribute('aria-label',`Poster column ${index+1}. Click to pause or resume`);
-  const toggle=()=>{
-   const paused=lane.classList.toggle('is-paused');
-   lane.setAttribute('aria-pressed',String(paused));
-   lane.setAttribute('aria-label',`Poster column ${index+1}. ${paused?'Paused':'Playing'}. Click to ${paused?'resume':'pause'}`);
-  };
-  lane.addEventListener('click',toggle);
-  lane.addEventListener('keydown',event=>{
-   if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle()}
-  });
- });
-})();
-/* library */
+ /* Poster lanes scroll automatically; no click-to-pause controls. */ /* library */
 let LIB=[];const kindName={movie:'Movie',tv:'TV',anime:'Anime'};
 const embedUrl=(it,ep)=>'/embed/'+it.type+'/'+encodeURIComponent(it.id)+(it.type==='tv'?'/'+((ep&&ep.s)||1)+'/'+((ep&&ep.e)||1):it.type==='anime'?'/'+((ep&&ep.e)||1):'')+'?autonext=true&back=false';
 function drawLib(){const t=$('lq').value.trim().toLowerCase(),L=LIB.filter(x=>!t||x.title.toLowerCase().includes(t));$('lempty').hidden=!!L.length;$('lempty').textContent=t?'No titles match "'+$('lq').value.trim()+'".':'No titles are available yet.';
