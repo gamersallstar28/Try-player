@@ -534,3 +534,16 @@ main{padding-top:8px!important}
   .hero-tagline{font-size:clamp(28px,7.4vw,39px)!important}
   .hero-doc-link{margin-top:10px!important}
 }
+
+
+/* Mobile-only adjustment: let the existing three poster lanes use the full content width.
+   Poster card dimensions, animation, spacing, and all other layout rules remain intact. */
+@media(max-width:560px){
+  .art-grid.poster-motion{
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    justify-self:stretch!important;
+    box-sizing:border-box!important;
+  }
+}
