@@ -19,10 +19,11 @@
    <p class="s live-note"><span class="live-dot"></span> Live platform statistics</p>
   </div>
   <div class="hero-art" aria-label="Featured streaming artwork">
-   <div class="art-glow"></div><div class="art-grid">
-    <div class="art-card art-a"><span>NOW<br>STREAMING</span></div><div class="art-card art-b"><span>FEATURED</span></div><div class="art-card art-c"><span>VIDPRO</span></div>
-    <div class="art-card art-d"><span>TOP PICKS</span></div><div class="art-card art-e"><span>ORIGINALS</span></div><div class="art-card art-f"><span>DISCOVER</span></div>
-    <div class="art-card art-g"><span>NEW RELEASES</span></div><div class="art-card art-h"><span>EXPLORE</span></div><div class="art-card art-i"><span>WATCH NOW</span></div>
+   <div class="art-glow"></div>
+   <div class="poster-marquee" id="posterMarquee">
+    <div class="marquee-col" data-dir="up" data-dur="22s"><div class="marquee-track"></div></div>
+    <div class="marquee-col" data-dir="down" data-dur="28s"><div class="marquee-track"></div></div>
+    <div class="marquee-col" data-dir="up" data-dur="24s"><div class="marquee-track"></div></div>
    </div>
   </div>
  </div>
@@ -137,42 +138,51 @@ async function loadTrending(type,target){
  }catch(e){el.innerHTML='<p class="s shelf-empty">Connect your TMDB API key in Admin → Settings to load posters.</p>'}
 }
 loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
-/* Hero poster cards: real TMDB posters replace the gradient placeholders */
+/* Hero vertical marquee posters (VidLink-style) powered by TMDB */
 (async function heroPosters(){
+ const root=$('posterMarquee');
+ if(!root)return;
  try{
-  const [m,t]=await Promise.all([fetch('/api/discover?type=movie').then(r=>r.json()),fetch('/api/discover?type=tv').then(r=>r.json())]);
-  const mix=[];const a=m.items||[],b=t.items||[];for(let i=0;mix.length<9&&(i<a.length||i<b.length);i++){if(a[i])mix.push({...a[i],type:'movie'});if(b[i]&&mix.length<9)mix.push({...b[i],type:'tv'})}
-  const cards=document.querySelectorAll('.hero-art .art-card');
-  mix.slice(0,cards.length).forEach((x,i)=>{const c=cards[i];
-   c.style.backgroundImage="url('"+encodeURI(x.poster||'').replace(/'/g,'%27')+"')";
-   c.classList.add('has-poster');
-   c.dataset.tmdbType=x.type;
-   c.dataset.tmdbId=String(x.id);
-   c.dataset.tmdbTitle=x.title||'';
-   c.innerHTML='<em>★ '+Number(x.rating||0).toFixed(1)+'</em><span>'+esc(x.title)+'<small>'+(x.type==='movie'?'MOVIE':'TV SERIES')+'</small></span>';
-   c.setAttribute('role','button');
-   c.setAttribute('tabindex','0');
-   c.setAttribute('aria-label','Open '+esc(x.title));
-   c.style.cursor='pointer';
+  const [m,t]=await Promise.all([
+   fetch('/api/discover?type=movie').then(r=>r.json()),
+   fetch('/api/discover?type=tv').then(r=>r.json())
+  ]);
+  const mix=[];
+  const a=m.items||[],b=t.items||[];
+  for(let i=0;mix.length<18&&(i<a.length||i<b.length);i++){
+   if(a[i]&&a[i].poster)mix.push({...a[i],type:'movie'});
+   if(b[i]&&b[i].poster&&mix.length<18)mix.push({...b[i],type:'tv'});
+  }
+  if(!mix.length)return;
+  // Split into 3 columns
+  const cols=[[],[],[]];
+  mix.forEach((x,i)=>cols[i%3].push(x));
+  // Ensure enough items per column for smooth loop
+  cols.forEach(c=>{while(c.length<6)c.push(...c.slice(0,Math.min(3,c.length)));});
+  const cardHTML=x=>`<button class="poster-card" type="button" data-tmdb-type="${x.type}" data-tmdb-id="${esc(String(x.id))}" data-tmdb-title="${esc(x.title||'')}" aria-label="${esc(x.title||'')}">
+    <img src="${encodeURI(x.poster).replace(/"/g,'&quot;')}" alt="${esc(x.title||'')}" loading="lazy" decoding="async" width="160" height="240">
+    <span class="poster-meta"><em>★ ${Number(x.rating||0).toFixed(1)}</em><b>${esc(x.title||'')}</b></span>
+   </button>`;
+  root.querySelectorAll('.marquee-col').forEach((col,ci)=>{
+   const track=col.querySelector('.marquee-track');
+   const items=cols[ci]||cols[0];
+   // Duplicate content for seamless infinite loop
+   track.innerHTML=items.map(cardHTML).join('')+items.map(cardHTML).join('');
+   const dir=col.dataset.dir||'up';
+   const dur=col.dataset.dur||'24s';
+   track.style.animation=`marqueeY ${dur} linear infinite ${dir==='down'?'reverse':''}`;
   });
- }catch(e){/* keep gradient placeholders */}
+  root.classList.add('ready');
+ }catch(e){/* keep empty / fallback */}
 })();
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-tmdb-type]');
  if(!b)return;
  const type=b.dataset.tmdbType,id=b.dataset.tmdbId,title=b.dataset.tmdbTitle||'';
- // The player can only play a title after its source has been configured in Admin.
  fetch('/api/v1/availability/'+type+'/'+encodeURIComponent(id)).then(r=>r.json()).then(d=>{
   if(d.available){openItem({type,id,title,eps:[]})}
   else{alert('Wala pang streaming source ang "'+title+'". Idagdag muna ito sa Admin → Sources gamit ang TMDB ID: '+id)}
  }).catch(()=>alert('Hindi ma-check ang availability ngayon. Subukan ulit.'));
-});
-document.addEventListener('keydown',e=>{
- if(e.key!=='Enter'&&e.key!==' ')return;
- const b=e.target.closest('.art-card[data-tmdb-type]');
- if(!b)return;
- e.preventDefault();
- b.click();
 });
 /* library */
 let LIB=[];const kindName={movie:'Movie',tv:'TV',anime:'Anime'};
