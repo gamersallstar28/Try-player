@@ -67,3 +67,7 @@ TMDB supplies metadata and poster artwork only. It does **not** supply playable 
 ## Render deployment note
 
 Set `TMDB_API_KEY` in Render → your Web Service → Environment, then trigger a Manual Deploy. The key must be the TMDB v3 API key and must never be committed to GitHub. The home-page hero fetches `/api/discover` for both movies and TV; if the endpoint fails, the hero now displays a visible diagnostic instead of remaining blank. The service-worker cache version was bumped so updated frontend assets are refreshed after deployment.
+
+
+## Poster animation tuning
+The hero TMDB poster lanes use continuous linear GPU-friendly translate3d motion: lane 1 takes 72 seconds per loop, lane 2 takes 88 seconds, and lane 3 takes 78 seconds. Decorative shine sweeps are slowed to 13–14 seconds. Reduced-motion preferences remain respected.

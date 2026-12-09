@@ -106,9 +106,9 @@ main{max-width:1240px;padding-top:42px}
 .hero-art{position:relative;min-height:590px;display:grid;place-items:center;perspective:1100px;overflow:visible}
 .art-glow{position:absolute;width:78%;height:65%;border-radius:50%;background:#246edb45;filter:blur(80px);animation:glowDrift 7s ease-in-out infinite alternate}
 .art-grid{position:relative;width:min(100%,620px);height:540px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:13px;transform:rotateY(-10deg) rotateX(3deg);transform-style:preserve-3d}
-.art-card{position:relative;overflow:hidden;border-radius:17px;border:1px solid #b4d8ff35;box-shadow:0 18px 42px #0008,inset 0 0 40px #fff1;background-size:cover;background-position:center;animation:cardFloat 6s ease-in-out infinite;transition:transform .35s,filter .35s}
+.art-card{position:relative;overflow:hidden;border-radius:17px;border:1px solid #b4d8ff35;box-shadow:0 18px 42px #0008,inset 0 0 40px #fff1;background-size:cover;background-position:center;animation:cardFloat 6s ease-in-out infinite;transition:transform .7s cubic-bezier(.22,.61,.36,1),filter .7s cubic-bezier(.22,.61,.36,1)}
 .art-card:before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#ffffff28,transparent 38%,#02091dbb)}
-.art-card:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff22 45%,transparent 68%);transform:translateX(-130%);animation:artShine 7s ease-in-out infinite}
+.art-card:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff22 45%,transparent 68%);transform:translateX(-130%);animation:artShine 13s ease-in-out infinite}
 .art-card span{position:absolute;z-index:1;left:12px;bottom:13px;font-size:10px;letter-spacing:.15em;font-weight:800;color:#f4f9ff;text-shadow:0 2px 8px #000}
 .art-a{background-image:linear-gradient(145deg,#174b83,#1c9ab0 45%,#091c45);animation-delay:-1s}
 .art-b{background-image:linear-gradient(145deg,#19213c,#a33c62 48%,#f0a55a);animation-delay:-2s}
@@ -147,7 +147,7 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 .video-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,1fr);grid-auto-columns:clamp(142px,16vw,190px);gap:15px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#315783 transparent}
 .video-card{min-width:0;scroll-snap-align:start;animation:cardReveal .55s both,cardFloat 7s ease-in-out infinite;animation-delay:var(--reveal-delay,0s),var(--float-delay,0s)}
 .video-poster{position:relative;aspect-ratio:2/3;border-radius:15px;overflow:hidden;background:#102342 center/cover no-repeat;border:1px solid #8ebeff26;box-shadow:0 12px 30px #0006;transition:transform .28s,border-color .28s,box-shadow .28s}
-.video-poster:before{content:"";position:absolute;z-index:1;inset:-20% auto -20% -65%;width:42%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff24,transparent);animation:posterSheen 8s ease-in-out infinite;pointer-events:none}
+.video-poster:before{content:"";position:absolute;z-index:1;inset:-20% auto -20% -65%;width:42%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff24,transparent);animation:posterSheen 14s ease-in-out infinite;pointer-events:none}
 .video-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#020817e8);pointer-events:none}
 .video-card:hover .video-poster{transform:translateY(-6px) scale(1.025);border-color:#69baffaa;box-shadow:0 20px 42px #0009,0 0 24px #318bff22}
 .video-rating,.video-kind{position:absolute;z-index:1;top:9px;padding:6px 8px;border-radius:7px;background:#061329d9;backdrop-filter:blur(10px);font-size:10px;font-weight:800;color:#f4f8ff}
@@ -193,22 +193,31 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 /* PlayerHub hero: continuous vertical TMDB poster wall, inspired by the supplied reference video. */
 .hero-art{min-height:620px;overflow:hidden;isolation:isolate}
 .art-glow{z-index:-1}
-.art-grid.poster-motion{width:min(100%,650px);height:590px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:13px;overflow:hidden;padding:4px 3px;transform:rotateY(-9deg) rotateX(2deg);mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%)}
-.poster-lane{height:100%;min-width:0;overflow:hidden;position:relative;border-radius:16px}
-.poster-track{display:flex;flex-direction:column;gap:13px;will-change:transform;animation:posterLaneUp 34s linear infinite}
-.lane-two .poster-track{animation-name:posterLaneDown;animation-duration:41s}
-.lane-three .poster-track{animation-duration:37s;animation-delay:-13s}
-.motion-poster{position:relative;flex:0 0 auto;width:100%;aspect-ratio:2/3;border-radius:13px;overflow:hidden;background:#102342 center/cover no-repeat;border:1px solid #9acbff35;box-shadow:0 13px 30px #0008;transform:translateZ(0)}
+.art-grid.poster-motion{width:min(100%,540px);height:560px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:12px;overflow:hidden;padding:4px 3px;margin-inline:auto;transform:none;perspective:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%)}
+.poster-lane{height:100%;min-width:0;overflow:hidden;position:relative;border-radius:16px;display:flex;justify-content:center;cursor:pointer;touch-action:manipulation}
+.poster-track{display:flex;flex-direction:column;align-items:center;width:100%;gap:12px;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0);animation:posterLaneUp 96s linear infinite}
+.lane-two .poster-track{animation-name:posterLaneDown;animation-duration:112s}
+.lane-three .poster-track{animation-duration:104s;animation-delay:-34s}
+.motion-poster{position:relative;flex:0 0 auto;width:88%;max-width:145px;aspect-ratio:2/3;border-radius:13px;overflow:hidden;background:#102342 center/cover no-repeat;border:1px solid #9acbff35;box-shadow:0 13px 30px #0008;transform:translateZ(0)}
 .motion-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#020817ed)}
 .motion-rating{position:absolute;z-index:1;top:8px;left:8px;border-radius:6px;padding:4px 6px;background:#061329dc;color:#ffe29b;font-size:10px;font-weight:850;backdrop-filter:blur(8px)}
 .motion-title{position:absolute;z-index:1;left:9px;right:8px;bottom:10px;color:#fff;font-size:11px;font-weight:800;line-height:1.25;text-shadow:0 2px 8px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .motion-title small{display:block;margin-top:4px;color:#a9d6ff;font-size:8px;letter-spacing:.13em}
-@keyframes posterLaneUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes posterLaneDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-.poster-motion:hover .poster-track{animation-play-state:paused}
+@keyframes posterLaneUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes posterLaneDown{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
+.poster-lane.is-paused .poster-track{animation-play-state:paused}.poster-lane:focus-visible{outline:2px solid #8ec8ff;outline-offset:-3px}
 @media(max-width:850px){.hero-art{min-height:470px}.art-grid.poster-motion{height:450px;width:min(100%,560px)}}
-@media(max-width:560px){.hero-art{min-height:350px;margin-top:8px}.art-grid.poster-motion{height:340px;gap:8px;width:100%;transform:none}.poster-lane{border-radius:10px}.poster-track{gap:8px}.motion-poster{border-radius:9px}.motion-rating{font-size:8px;top:5px;left:5px;padding:3px 4px}.motion-title{font-size:8px;left:6px;right:5px;bottom:6px}.motion-title small{font-size:6px}}
+@media(max-width:560px){.hero-art{min-height:350px;margin-top:8px}.art-grid.poster-motion{height:340px;gap:8px;width:100%;max-width:390px;transform:none}.poster-lane{border-radius:10px}.poster-track{gap:8px}.motion-poster{width:88%;max-width:105px;border-radius:9px}.motion-rating{font-size:8px;top:5px;left:5px;padding:3px 4px}.motion-title{font-size:8px;left:6px;right:5px;bottom:6px}.motion-title small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.poster-track{animation:none!important}.art-grid.poster-motion{mask-image:none;-webkit-mask-image:none}}
 
 /* Visible diagnostic instead of an empty blue hero when TMDB is not configured. */
 .motion-message{position:absolute;z-index:5;inset:auto 8px 12px;padding:10px 12px;border:1px solid #9acbff55;border-radius:10px;background:#061329df;color:#d8eaff;font-size:12px;line-height:1.4;text-align:center;backdrop-filter:blur(10px)}
+
+/* PlayerHub poster lanes: centered, compact cards and independent pause controls. */
+.hero-art{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
+.art-grid.poster-motion{margin:0 auto;justify-self:center;align-self:center;transform:none!important;left:auto;right:auto}
+.poster-lane{align-items:center}
+.poster-track{margin-inline:auto}
+.motion-poster{margin-inline:auto}
+.poster-lane.is-paused .poster-track{animation-play-state:paused!important}
+@media(max-width:850px){.hero-art{justify-content:center}.art-grid.poster-motion{margin-inline:auto}}
