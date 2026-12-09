@@ -125,24 +125,66 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
    track.innerHTML=cards;
   });
   host.classList.add('is-loaded');
-  /* iOS Safari mobile fallback: drive only the hero poster lanes with rAF.
-     Desktop keeps the existing CSS keyframe animation unchanged. */
+  /* Reliable mobile poster motion: use Web Animations instead of a perpetual
+     requestAnimationFrame loop (iOS may throttle rAF during tab/app transitions).
+     Desktop retains the original CSS keyframes. */
   if(window.matchMedia('(max-width: 850px)').matches){
-   const durations=[50,58,54];
-   lanes.forEach((track,index)=>{
-    track.style.animation='none';
-    track.style.webkitAnimation='none';
-    const started=performance.now();
-    const tick=(now)=>{
-     if(!track.isConnected)return;
+   const durations=[50000,58000,54000];
+   const mobileMotions=[];
+   const startMobileMotions=()=>{
+    lanes.forEach((track,index)=>{
+     if(!track || !track.isConnected)return;
+     const previous=mobileMotions[index];
+     if(previous){previous.cancel();mobileMotions[index]=null;}
      const distance=track.scrollHeight/2;
-     const progress=((now-started)/(durations[index]*1000))%1;
-     const offset=index===1?(-distance+(distance*progress)):(-distance*progress);
-     track.style.transform=`translate3d(0,${offset}px,0)`;
-     requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+     if(!Number.isFinite(distance)||distance<=0)return;
+     track.style.animation='none';
+     track.style.webkitAnimation='none';
+     track.style.transform='translate3d(0,0,0)';
+     const from=index===1?-distance:0;
+     const to=index===1?0:-distance;
+     if(typeof track.animate==='function'){
+      mobileMotions[index]=track.animate(
+       [{transform:`translate3d(0,${from}px,0)`},{transform:`translate3d(0,${to}px,0)`}],
+       {duration:durations[index],iterations:Infinity,easing:'linear'}
+      );
+      if(document.visibilityState==='hidden')mobileMotions[index].pause();
+     }
+    });
+   };
+   /* Wait for layout, then initialize; retry if Safari reports zero height. */
+   requestAnimationFrame(()=>requestAnimationFrame(startMobileMotions));
+   document.addEventListener('visibilitychange',()=>{
+    mobileMotions.forEach(motion=>{if(!motion)return;if(document.visibilityState==='hidden')motion.pause();else motion.play();});
+    if(document.visibilityState==='visible'&&mobileMotions.every(m=>!m))startMobileMotions();
    });
+   window.addEventListener('pageshow',()=>{
+    if(mobileMotions.every(m=>!m))startMobileMotions();
+    else mobileMotions.forEach(m=>m&&m.play());
+   });
+   window.addEventListener('resize',()=>{
+    clearTimeout(window.__posterMotionResize);
+    window.__posterMotionResize=setTimeout(startMobileMotions,180);
+   },{passive:true});
+   /* Older iOS versions without Element.animate use a visibility-aware rAF fallback. */
+   if(!lanes.every(track=>track&&typeof track.animate==='function')){
+    const starts=[0,0,0];let last=0;
+    const fallback=(now)=>{
+     if(document.visibilityState==='visible'){
+      if(!last)last=now;
+      const delta=Math.min(now-last,100);last=now;
+      lanes.forEach((track,index)=>{
+       if(!track||!track.isConnected)return;
+       const distance=track.scrollHeight/2;if(distance<=0)return;
+       starts[index]=(starts[index]+delta/durations[index])%1;
+       const progress=starts[index],offset=index===1?-distance+(distance*progress):-distance*progress;
+       track.style.transform=`translate3d(0,${offset}px,0)`;
+      });
+     }else last=0;
+     requestAnimationFrame(fallback);
+    };
+    requestAnimationFrame(fallback);
+   }
   }
  }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
 })();
