@@ -100,8 +100,8 @@ main{max-width:1240px;padding-top:42px}
 .btn.o:hover,button.o:hover{background:#142a4b}
 .stats{gap:0;margin-top:36px}
 .stats>div{border-color:#294466;padding:0 25px}
-.stats b{font-size:clamp(30px,3.5vw,43px);color:#f3f8ff}
-.stats span{font-size:13px;color:#8fa8ca;letter-spacing:.08em;text-transform:uppercase}
+.stats b{font-size:clamp(24px,2.8vw,34px);color:#f3f8ff}
+.stats span{font-size:13px;color:#8fa8ca;letter-spacing:.02em;text-transform:none}
 .live-note{font-size:12px;letter-spacing:.03em;margin-top:14px;color:#8fa8ca}
 .hero-art{position:relative;min-height:590px;display:grid;place-items:center;perspective:1100px;overflow:visible}
 .art-glow{position:absolute;width:78%;height:65%;border-radius:50%;background:#246edb45;filter:blur(80px);animation:glowDrift 7s ease-in-out infinite alternate}
