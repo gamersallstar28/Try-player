@@ -1,0 +1,14 @@
+{
+  "name": "playerhub",
+  "version": "1.0.0",
+  "description": "PlayerHub embeddable video player platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
