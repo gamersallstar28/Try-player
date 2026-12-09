@@ -294,3 +294,40 @@ nav[aria-label="Main"]{display:none!important}
 .hero-art{transform:translateY(-32px)}
 @media(max-width:850px){.hero-art{transform:translateY(-16px)}.art-grid.poster-motion{gap:2px}}
 @media(max-width:560px){.hero-art{transform:translateY(-12px)}.art-grid.poster-motion{gap:2px}}
+
+
+/* Verified final refinement: tighter three-lane composition without changing poster dimensions. */
+.hero-art{
+  transform:translateY(-40px);
+}
+.art-grid.poster-motion{
+  width:min(100%,500px);
+  gap:4px;
+}
+.poster-track{
+  gap:8px;
+  animation-duration:64s;
+  animation-timing-function:linear;
+}
+.lane-two .poster-track{
+  animation-duration:74s;
+  animation-timing-function:linear;
+}
+.lane-three .poster-track{
+  animation-duration:68s;
+  animation-timing-function:linear;
+}
+.motion-poster{
+  width:88%;
+  max-width:145px;
+}
+@media(max-width:850px){
+  .hero-art{transform:translateY(-18px)}
+  .art-grid.poster-motion{width:min(100%,500px);gap:4px}
+}
+@media(max-width:560px){
+  .hero-art{transform:translateY(-14px)}
+  .art-grid.poster-motion{width:min(100%,350px);max-width:350px;gap:3px}
+  .motion-poster{width:92%;max-width:105px}
+  .poster-track{gap:6px}
+}
