@@ -190,7 +190,7 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 @media(prefers-reduced-motion:reduce){.video-card{animation:none!important}.video-poster:before{animation:none!important}}
 
 
-/* VidPro hero: continuous vertical TMDB poster wall, inspired by the supplied reference video. */
+/* PlayerHub hero: continuous vertical TMDB poster wall, inspired by the supplied reference video. */
 .hero-art{min-height:620px;overflow:hidden;isolation:isolate}
 .art-glow{z-index:-1}
 .art-grid.poster-motion{width:min(100%,540px);height:560px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:12px;overflow:hidden;padding:4px 3px;margin-inline:auto;transform:none;perspective:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%)}
@@ -213,7 +213,7 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 /* Visible diagnostic instead of an empty blue hero when TMDB is not configured. */
 .motion-message{position:absolute;z-index:5;inset:auto 8px 12px;padding:10px 12px;border:1px solid #9acbff55;border-radius:10px;background:#061329df;color:#d8eaff;font-size:12px;line-height:1.4;text-align:center;backdrop-filter:blur(10px)}
 
-/* VidPro poster lanes: centered, compact cards and independent pause controls. */
+/* PlayerHub poster lanes: centered, compact cards and independent pause controls. */
 .hero-art{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
 .art-grid.poster-motion{margin:0 auto;justify-self:center;align-self:center;transform:none!important;left:auto;right:auto}
 .poster-lane{align-items:center}

@@ -1,19 +1,17 @@
-# VidPro
+# PlayerHub
 
-Embeddable video player + admin panel + developer API. No dependencies, Node.js 18+.
+Embeddable video player + developer API. No dependencies, Node.js 18+.
 
-    TMDB_API_KEY=xxxx ADMIN_PASSWORD=secret node server.js      # http://localhost:3000
+    TMDB_API_KEY=xxxx node server.js      # http://localhost:3000
 
 | Env var | Purpose |
 |---|---|
-| `ADMIN_PASSWORD` | Admin login. If unset, a random one is printed in the console on each start. |
-| `TMDB_API_KEY` | TMDB v3 key or v4 Read Access Token. Can also be saved in Admin > Settings. |
 | `PORT` | Default 3000 |
-| `PUBLIC_URL` | Public base URL used in API responses, e.g. `https://vidpro.com` |
+| `PUBLIC_URL` | Public base URL used in API responses, e.g. `https://playerhub.com` |
 | `TRUST_PROXY` | Set when behind Nginx/Caddy/Cloudflare so IPs and https are read from `X-Forwarded-*` |
 
 ## Content policy
-VidPro plays **only sources you add yourself**: your own videos, licensed content, public domain, Creative Commons. It does not scrape or resell third-party streams, and there is no built-in fallback to any outside streaming site. A title with no source shows its TMDB poster and a "no authorized source" screen.
+PlayerHub plays **only sources you add yourself**: your own videos, licensed content, public domain, Creative Commons. It does not scrape or resell third-party streams, and there is no built-in fallback to any outside streaming site. A title with no source shows its TMDB poster and a "no authorized source" screen.
 
 ## Universal embed URL
     /embed/movie/{tmdbId}
@@ -23,7 +21,6 @@ VidPro plays **only sources you add yourself**: your own videos, licensed conten
 
 Parameters: `autoplay`, `muted`, `start`, `server`, `subtitles` (label/lang or `off`), `color`, `branding`, `loading` (1-3), `back`, `autonext`.
 
-## Sources (Admin > Sources)
 HLS (.m3u8), MP4 or iframe page, with priority (lower = first server). Extras:
 - **TMDB lookup**: type the TMDB ID, "Fetch from TMDB" fills title + poster.
 - **URL templates**: `https://cdn.example.com/{id}/s{season}e{episode}/master.m3u8` on one TV source covers every episode.
@@ -42,26 +39,24 @@ Autoplay, fullscreen, PiP, speed, HLS auto/manual quality, subtitle track menu, 
     GET /api/v1/availability/{type}/{id}?season=&episode=
     GET /api/v1/embed/{type}/{id}[/{s}/{e}]?color=…   -> { url, iframe }
 
-JS SDK: `<script src="https://YOURDOMAIN/sdk.js"></script>` then `VidPro.embed('#el', {type:'tv', id:1399, season:1, episode:1})`, with `.on('time'|'play'|'pause'|'ended'|'episode'|'nosource'|'ready', fn)`, `.play() .pause() .seek(s) .mute() .volume(v) .speed(x) .next() .episode(s,e) .server(n)`, and `VidPro.api().search(...)`.
+JS SDK: `<script src="https://YOURDOMAIN/sdk.js"></script>` then `PlayerHub.embed('#el', {type:'tv', id:1399, season:1, episode:1})`, with `.on('time'|'play'|'pause'|'ended'|'episode'|'nosource'|'ready', fn)`, `.play() .pause() .seek(s) .mute() .volume(v) .speed(x) .next() .episode(s,e) .server(n)`, and `PlayerHub.api().search(...)`.
 
 ## Deploy
 Any VPS/Render/Railway/Fly with persistent storage for `data/`. Put HTTPS in front (Caddy/Nginx/Cloudflare).
 
 
-## VidPro TMDB discovery cards
+## PlayerHub TMDB discovery cards
 
 The homepage now loads weekly trending movie and TV cards through the server endpoint `/api/discover`. TMDB credentials are read only by the Node.js server; they are never embedded in browser JavaScript.
 
-Configure `TMDB_API_KEY` as a server environment variable, or save your key in Admin → Settings → TMDB API key. The Admin settings screen already supports either a TMDB v3 API key or a v4 Read Access Token. The homepage displays poster cards from TMDB and checks whether a matching streaming source has been added before opening the player.
 
 TMDB image URLs use the `https://image.tmdb.org/t/p/` image host and sized poster paths. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 
 ## Frontend reference implementation
 
-The landing page uses an original dark-blue cinematic layout inspired by common embeddable-player platform landing pages: a large API/player headline, a floating collage of TMDB posters, animated horizontal poster shelves, and clear Demo / Documentation / Admin navigation. It does not copy another site's source code or branding.
+The landing page uses an original dark-blue cinematic layout inspired by common embeddable-player platform landing pages: a large API/player headline, a floating collage of TMDB posters, animated horizontal poster shelves, and clear Demo / Documentation navigation. It does not copy another site's source code or branding.
 
-TMDB supplies metadata and poster artwork only. It does **not** supply playable video streams. Configure your own authorized HLS, MP4, or iframe sources in Admin → Sources before an embed can play.
 
 
 ## Render deployment note
