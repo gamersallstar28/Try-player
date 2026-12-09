@@ -221,3 +221,11 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 .motion-poster{margin-inline:auto}
 .poster-lane.is-paused .poster-track{animation-play-state:paused!important}
 @media(max-width:850px){.hero-art{justify-content:center}.art-grid.poster-motion{margin-inline:auto}}
+
+
+/* GET STARTED: bright animated light wave */
+.btn.get-started{position:relative;isolation:isolate;overflow:hidden;letter-spacing:.055em;text-shadow:0 1px 8px #ffffff55;box-shadow:0 10px 30px #236ee666,0 0 18px #42a5ff55,inset 0 1px 0 #ffffff77}
+.btn.get-started::after{content:"";position:absolute;z-index:-1;top:-80%;left:-48%;width:34%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff22 22%,#fff 48%,#b9f1ff 55%,#ffffff22 78%,transparent);filter:blur(2px);animation:getStartedWave 2.7s ease-in-out infinite;pointer-events:none}
+.btn.get-started:hover{box-shadow:0 12px 38px #238dff99,0 0 28px #65caffaa,inset 0 1px 0 #ffffff88}
+@keyframes getStartedWave{0%{left:-48%;opacity:0}12%{opacity:1}65%{opacity:1}100%{left:125%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.btn.get-started::after{animation:none;left:35%;opacity:.45}}
