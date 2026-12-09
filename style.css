@@ -495,3 +495,12 @@ main{padding-top:8px!important}
 .poster-lane:focus-visible{outline:none!important}
 .poster-lane.is-paused .poster-track{animation-play-state:running!important}
 .art-glow{display:none!important}
+
+
+/* Keep the top edge of Documentation visible after tapping its anchor on mobile Safari. */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+#docs.docs-inline{scroll-margin-top:88px!important;border-top:1px solid #527eae!important}
+@media(max-width:560px){
+  html{scroll-padding-top:76px}
+  #docs.docs-inline{scroll-margin-top:76px!important}
+}
