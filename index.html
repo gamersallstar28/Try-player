@@ -137,6 +137,18 @@ async function loadTrending(type,target){
  }catch(e){el.innerHTML='<p class="s shelf-empty">Connect your TMDB API key in Admin → Settings to load posters.</p>'}
 }
 loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
+/* Hero poster cards: real TMDB posters replace the gradient placeholders */
+(async function heroPosters(){
+ try{
+  const [m,t]=await Promise.all([fetch('/api/discover?type=movie').then(r=>r.json()),fetch('/api/discover?type=tv').then(r=>r.json())]);
+  const mix=[];const a=m.items||[],b=t.items||[];for(let i=0;mix.length<9&&(i<a.length||i<b.length);i++){if(a[i])mix.push({...a[i],type:'movie'});if(b[i]&&mix.length<9)mix.push({...b[i],type:'tv'})}
+  const cards=document.querySelectorAll('.hero-art .art-card');
+  mix.slice(0,cards.length).forEach((x,i)=>{const c=cards[i];
+   c.style.backgroundImage="url('"+encodeURI(x.poster).replace(/'/g,'%27')+"')";c.classList.add('has-poster');
+   c.innerHTML='<em>★ '+Number(x.rating||0).toFixed(1)+'</em><span>'+esc(x.title)+'<small>'+(x.type==='movie'?'MOVIE':'TV SERIES')+'</small></span>';
+   c.setAttribute('role','img');c.setAttribute('aria-label',x.title)});
+ }catch(e){/* keep gradient placeholders */}
+})();
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-tmdb-type]');
  if(!b)return;
