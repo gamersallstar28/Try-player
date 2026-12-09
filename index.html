@@ -125,6 +125,25 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
    track.innerHTML=cards;
   });
   host.classList.add('is-loaded');
+  /* iOS Safari mobile fallback: drive only the hero poster lanes with rAF.
+     Desktop keeps the existing CSS keyframe animation unchanged. */
+  if(window.matchMedia('(max-width: 850px)').matches){
+   const durations=[50,58,54];
+   lanes.forEach((track,index)=>{
+    track.style.animation='none';
+    track.style.webkitAnimation='none';
+    const started=performance.now();
+    const tick=(now)=>{
+     if(!track.isConnected)return;
+     const distance=track.scrollHeight/2;
+     const progress=((now-started)/(durations[index]*1000))%1;
+     const offset=index===1?(-distance+(distance*progress)):(-distance*progress);
+     track.style.transform=`translate3d(0,${offset}px,0)`;
+     requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+   });
+  }
  }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
 })();
 /* Poster lanes run automatically; click-to-pause controls removed. */
