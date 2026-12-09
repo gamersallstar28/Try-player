@@ -1,4 +1,6 @@
 // PlayerHub - zero dependency. Run: node server.js
+// Minimal .env loader (no dependency): KEY=value lines, real environment variables win.
+try{for(const l of require('fs').readFileSync(require('path').join(__dirname,'.env'),'utf8').split(/\r?\n/)){const m=l.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);if(m&&!l.trim().startsWith('#')&&process.env[m[1]]===undefined)process.env[m[1]]=m[2].replace(/^(['"])(.*)\1$/,'$2')}}catch{}
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),zlib=require('zlib');
 const PORT=+process.env.PORT||3000,GEN=!process.env.ADMIN_PASSWORD,PASS=process.env.ADMIN_PASSWORD||crypto.randomBytes(9).toString('base64url');
 const DIR=path.join(__dirname,'data'),DBF=path.join(DIR,'db.json');
