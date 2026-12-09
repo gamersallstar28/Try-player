@@ -1,0 +1,21 @@
+PLAYERHUB — WINDOWS 10 QUICK START
+
+1) Install Node.js 18 or newer.
+2) Open this folder in File Explorer.
+3) Copy .env.example and rename the copy to .env.
+4) Open .env in Notepad and set:
+   TMDB_API_KEY=YOUR_TMDB_V3_API_KEY
+   ADMIN_PASSWORD=YOUR_PRIVATE_ADMIN_PASSWORD
+   PORT=3000
+5) Save the file.
+6) In this folder, click the address bar, type powershell, and press Enter.
+7) Run: npm start
+8) Open http://localhost:3000
+9) Open http://localhost:3000/admin and sign in with ADMIN_PASSWORD.
+
+IMPORTANT:
+- Keep the real TMDB key only in .env or a server environment variable.
+- Never paste the key into index.html, player.html, or public JavaScript.
+- TMDB provides metadata and poster images only. It does not provide playable streams.
+- Add only video sources you own or are authorized to use in Admin > Sources.
+- Other streaming websites can embed your player using the documented /embed URLs.
