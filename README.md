@@ -62,3 +62,8 @@ TMDB image URLs use the `https://image.tmdb.org/t/p/` image host and sized poste
 The landing page uses an original dark-blue cinematic layout inspired by common embeddable-player platform landing pages: a large API/player headline, a floating collage of TMDB posters, animated horizontal poster shelves, and clear Demo / Documentation / Admin navigation. It does not copy another site's source code or branding.
 
 TMDB supplies metadata and poster artwork only. It does **not** supply playable video streams. Configure your own authorized HLS, MP4, or iframe sources in Admin → Sources before an embed can play.
+
+
+## Render deployment note
+
+Set `TMDB_API_KEY` in Render → your Web Service → Environment, then trigger a Manual Deploy. The key must be the TMDB v3 API key and must never be committed to GitHub. The home-page hero fetches `/api/discover` for both movies and TV; if the endpoint fails, the hero now displays a visible diagnostic instead of remaining blank. The service-worker cache version was bumped so updated frontend assets are refreshed after deployment.

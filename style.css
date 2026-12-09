@@ -209,3 +209,6 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 @media(max-width:850px){.hero-art{min-height:470px}.art-grid.poster-motion{height:450px;width:min(100%,560px)}}
 @media(max-width:560px){.hero-art{min-height:350px;margin-top:8px}.art-grid.poster-motion{height:340px;gap:8px;width:100%;transform:none}.poster-lane{border-radius:10px}.poster-track{gap:8px}.motion-poster{border-radius:9px}.motion-rating{font-size:8px;top:5px;left:5px;padding:3px 4px}.motion-title{font-size:8px;left:6px;right:5px;bottom:6px}.motion-title small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.poster-track{animation:none!important}.art-grid.poster-motion{mask-image:none;-webkit-mask-image:none}}
+
+/* Visible diagnostic instead of an empty blue hero when TMDB is not configured. */
+.motion-message{position:absolute;z-index:5;inset:auto 8px 12px;padding:10px 12px;border:1px solid #9acbff55;border-radius:10px;background:#061329df;color:#d8eaff;font-size:12px;line-height:1.4;text-align:center;backdrop-filter:blur(10px)}

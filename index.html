@@ -140,11 +140,14 @@ loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
 /* Hero poster conveyor: three independently moving vertical TMDB poster lanes. */
 (async function heroPosters(){
  const host=$('heroPosterMotion');
+ const showMessage=(message)=>{let n=host.querySelector('.motion-message');if(!n){n=document.createElement('div');n.className='motion-message';host.appendChild(n)}n.textContent=message};
  try{
-  const [m,t]=await Promise.all([fetch('/api/discover?type=movie').then(r=>r.json()),fetch('/api/discover?type=tv').then(r=>r.json())]);
+  const responses=await Promise.all([fetch('/api/discover?type=movie',{cache:'no-store'}),fetch('/api/discover?type=tv',{cache:'no-store'})]);
+  if(responses.some(r=>!r.ok))throw new Error('TMDB_DISCOVER_HTTP_'+responses.map(r=>r.status).join('_'));
+  const [m,t]=await Promise.all(responses.map(r=>r.json()));
   const all=[];const a=m.items||[],b=t.items||[];
-  for(let i=0;all.length<24&&(i<a.length||i<b.length);i++){if(a[i])all.push({...a[i],kind:'MOVIE'});if(b[i])all.push({...b[i],kind:'TV SERIES'})}
-  if(!all.length)return;
+  for(let i=0;all.length<30&&(i<a.length||i<b.length);i++){if(a[i])all.push({...a[i],kind:'MOVIE'});if(b[i])all.push({...b[i],kind:'TV SERIES'})}
+  if(!all.length){showMessage('TMDB posters unavailable. Check the TMDB_API_KEY environment variable in Render.');return}
   const lanes=[host.querySelector('.lane-one .poster-track'),host.querySelector('.lane-two .poster-track'),host.querySelector('.lane-three .poster-track')];
   lanes.forEach((track,lane)=>{
    const picks=all.filter((_,i)=>i%3===lane);if(!picks.length)return;
@@ -152,7 +155,7 @@ loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
    track.innerHTML=cards;
   });
   host.classList.add('is-loaded');
- }catch(e){host.classList.add('motion-fallback')}
+ }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
 })();
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-tmdb-type]');
