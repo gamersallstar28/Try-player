@@ -26,6 +26,12 @@
    </div>
   </div>
  </div>
+ <section class="discover" id="discover" aria-label="Trending on TMDB">
+  <div class="discover-head"><div><div class="eyebrow"><span class="live-dot"></span> POWERED BY TMDB</div><h2>Trending Now</h2><p class="s">Fresh movies and series, updated from The Movie Database.</p></div></div>
+  <div class="tmdb-shelf" id="movieShelf"><div class="shelf-title"><h3>Popular Movies</h3><span>THIS WEEK</span></div><div class="video-row" id="tmdbMovies"><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div></div></div>
+  <div class="tmdb-shelf" id="tvShelf"><div class="shelf-title"><h3>Popular TV Series</h3><span>THIS WEEK</span></div><div class="video-row" id="tmdbTv"><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div></div></div>
+  <p class="tmdb-credit">Movie and TV metadata and images provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+ </section>
  <div class="wall" id="wall" hidden></div>
 </section>
 
@@ -109,6 +115,38 @@ fetch('/api/public').then(r=>r.json()).then(d=>{const b=d.branding||'VidPro';doc
  if(d.showcase&&d.showcase.length){const w=$('wall');w.hidden=false;const cols=[[],[],[]];d.showcase.forEach((x,i)=>cols[i%3].push(x));
   w.innerHTML=cols.map(c=>'<div class="col">'+c.map(x=>`<div class="poster" style="background-image:url('${encodeURI(x.poster).replace(/'/g,'%27')}')"><span>${esc(x.title)}</span></div>`).join('')+'</div>').join('')}}).catch(()=>{});
 
+/* TMDB discovery shelves */
+const tmdbEsc=s=>esc(String(s||''));
+function tmdbCards(items,type){
+ if(!items||!items.length)return '<p class="s shelf-empty">No titles available right now.</p>';
+ return items.map(x=>`<article class="video-card">
+  <div class="video-poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')">
+   <span class="video-rating">★ ${Number(x.rating||0).toFixed(1)}</span>
+   <span class="video-kind">${type==='movie'?'MOVIE':'TV SERIES'}</span>
+   <button class="video-open" type="button" data-tmdb-type="${type}" data-tmdb-id="${tmdbEsc(x.id)}" data-tmdb-title="${tmdbEsc(x.title)}" aria-label="Open ${tmdbEsc(x.title)}">View title</button>
+  </div>
+  <div class="video-info"><h4>${tmdbEsc(x.title)}</h4><p>${tmdbEsc(x.year||'')}</p></div>
+ </article>`).join('');
+}
+async function loadTrending(type,target){
+ const el=$(target);
+ try{
+  const r=await fetch('/api/discover?type='+type);
+  if(!r.ok)throw new Error('TMDB unavailable');
+  const d=await r.json();el.innerHTML=tmdbCards(d.items,type);
+ }catch(e){el.innerHTML='<p class="s shelf-empty">Connect your TMDB API key in Admin → Settings to load posters.</p>'}
+}
+loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-tmdb-type]');
+ if(!b)return;
+ const type=b.dataset.tmdbType,id=b.dataset.tmdbId,title=b.dataset.tmdbTitle||'';
+ // The player can only play a title after its source has been configured in Admin.
+ fetch('/api/v1/availability/'+type+'/'+encodeURIComponent(id)).then(r=>r.json()).then(d=>{
+  if(d.available){openItem({type,id,title,eps:[]})}
+  else{alert('Wala pang streaming source ang "'+title+'". Idagdag muna ito sa Admin → Sources gamit ang TMDB ID: '+id)}
+ }).catch(()=>alert('Hindi ma-check ang availability ngayon. Subukan ulit.'));
+});
 /* library */
 let LIB=[];const kindName={movie:'Movie',tv:'TV',anime:'Anime'};
 const embedUrl=(it,ep)=>'/embed/'+it.type+'/'+encodeURIComponent(it.id)+(it.type==='tv'?'/'+((ep&&ep.s)||1)+'/'+((ep&&ep.e)||1):it.type==='anime'?'/'+((ep&&ep.e)||1):'')+'?autonext=true&back=false';

@@ -144,6 +144,18 @@ http.createServer(async(req,res)=>{try{
   return file(req,res,path.join(PUB,'player.html'),h)}
  if(p.startsWith('/api/')&&!p.startsWith('/api/admin/')&&limited(req))return J(res,429,{error:'rate_limited'});
  if(p.startsWith('/api/v1/'))return v1(req,res,p,q);
+ if(p==='/api/discover'&&m==='GET'){
+  const type=q.get('type')==='tv'?'tv':'movie';
+  const page=Math.max(1,Math.min(5,+q.get('page')||1));
+  const d=await tmdb('/trending/'+type+'/week',{page});
+  const items=(d.results||[]).filter(x=>x.poster_path).map(x=>({
+   id:String(x.id),type,title:x.title||x.name||'',year:yr(x.release_date||x.first_air_date),
+   overview:x.overview||'',rating:+(x.vote_average||0).toFixed(1),
+   poster:img(x.poster_path,'w342'),backdrop:img(x.backdrop_path,'w780'),
+   available:has(type,x.id)
+  }));
+  return J(res,200,{type,page,items});
+ }
  if(p==='/api/public'&&m==='GET')return J(res,200,Object.assign(pub(),{tmdb:!!tkey()}));
  if(p==='/api/library'&&m==='GET'){const items=library();
   if(tkey())await Promise.all(items.filter(x=>x.type!=='anime'&&/^\d+$/.test(x.id)&&(!x.poster||x.title===x.id)).slice(0,60).map(async x=>{const d=await metaFor(x.type,x.id);if(!d)return;if(x.title===x.id)x.title=d.title||x.title;if(!x.poster)x.poster=d.poster}));

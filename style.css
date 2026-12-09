@@ -132,3 +132,36 @@ input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3p
 @media(max-width:850px){main{padding-top:22px}.hero-grid{grid-template-columns:1fr;gap:0;min-height:auto}.hero-copy{padding:38px 0 12px}.hero-art{min-height:440px;margin-top:-5px}.art-grid{height:420px;width:min(100%,540px)}.wordmark{font-size:clamp(64px,16vw,100px)}.hero-tagline{font-size:clamp(34px,8vw,48px)}}
 @media(max-width:560px){main{padding-left:18px;padding-right:18px}.hero-copy{padding-top:28px}.hero-art{min-height:340px}.art-grid{height:330px;gap:8px}.art-card{border-radius:12px}.art-card span{font-size:8px;left:8px;bottom:8px}.stats>div{padding:0 13px}.stats>div:first-child{padding-left:0}.stats span{font-size:10px}.btns .btn{font-size:14px;padding:13px 15px}.lead{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.live-dot,.art-glow,.art-card,.art-card:after{animation:none!important}}
+
+
+/* TMDB-powered VidPro video-card shelves */
+.discover{margin:34px 0 58px;position:relative}
+.discover-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 20px}
+.discover-head .eyebrow{margin:0 0 8px;font-size:10px}
+.discover-head h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.055em;margin:0;color:#f3f8ff}
+.discover-head .s{margin:7px 0 0;color:#93aaca}
+.tmdb-shelf{margin:30px 0 34px}
+.shelf-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.shelf-title h3{font-size:22px;letter-spacing:-.035em;margin:0;color:#eaf3ff}
+.shelf-title>span{font-size:10px;letter-spacing:.16em;color:#76baff;font-weight:800}
+.video-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,1fr);grid-auto-columns:clamp(142px,16vw,190px);gap:15px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#315783 transparent}
+.video-card{min-width:0;scroll-snap-align:start;animation:cardReveal .5s both}
+.video-poster{position:relative;aspect-ratio:2/3;border-radius:15px;overflow:hidden;background:#102342 center/cover no-repeat;border:1px solid #8ebeff26;box-shadow:0 12px 30px #0006;transition:transform .28s,border-color .28s,box-shadow .28s}
+.video-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#020817e8);pointer-events:none}
+.video-card:hover .video-poster{transform:translateY(-6px) scale(1.025);border-color:#69baffaa;box-shadow:0 20px 42px #0009,0 0 24px #318bff22}
+.video-rating,.video-kind{position:absolute;z-index:1;top:9px;padding:6px 8px;border-radius:7px;background:#061329d9;backdrop-filter:blur(10px);font-size:10px;font-weight:800;color:#f4f8ff}
+.video-rating{left:9px;color:#ffe29b}
+.video-kind{right:9px;color:#a9d6ff;font-size:8px;letter-spacing:.1em}
+.video-open{position:absolute;z-index:2;left:10px;right:10px;bottom:11px;width:calc(100% - 20px);padding:10px 8px;border:1px solid #ffffff55;border-radius:9px;background:#438df1e8;color:white;font-size:12px;font-weight:750;opacity:0;transform:translateY(7px);transition:opacity .2s,transform .2s}
+.video-card:hover .video-open,.video-open:focus-visible{opacity:1;transform:translateY(0)}
+.video-info{padding:10px 3px 0}
+.video-info h4{margin:0;color:#f0f6ff;font-size:14px;line-height:1.3;font-weight:750;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video-info p{margin:5px 0 0;color:#8da7c8;font-size:12px}
+.video-skeleton{aspect-ratio:2/3;border-radius:15px;background:linear-gradient(100deg,#10213e 25%,#1a3458 50%,#10213e 75%);background-size:200% 100%;animation:tmdbShimmer 1.3s linear infinite}
+.shelf-empty{grid-column:1/-1;padding:18px 0}
+.tmdb-credit{font-size:11px;color:#7489a8;margin-top:26px}
+.tmdb-credit a{color:#8ec8ff;text-decoration:underline}
+@keyframes tmdbShimmer{to{background-position:-200% 0}}
+@keyframes cardReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.discover{margin-top:16px}.video-row{grid-auto-columns:142px;gap:11px}.shelf-title h3{font-size:19px}.video-open{opacity:1;transform:none;bottom:8px;padding:8px}.video-poster{border-radius:12px}.video-info h4{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.video-card,.video-skeleton{animation:none!important}.video-poster,.video-open{transition:none!important}}

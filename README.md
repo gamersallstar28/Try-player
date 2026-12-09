@@ -46,3 +46,12 @@ JS SDK: `<script src="https://YOURDOMAIN/sdk.js"></script>` then `PlayerHub.embe
 
 ## Deploy
 Any VPS/Render/Railway/Fly with persistent storage for `data/`. Put HTTPS in front (Caddy/Nginx/Cloudflare).
+
+
+## VidPro TMDB discovery cards
+
+The homepage now loads weekly trending movie and TV cards through the server endpoint `/api/discover`. TMDB credentials are read only by the Node.js server; they are never embedded in browser JavaScript.
+
+Configure `TMDB_API_KEY` as a server environment variable, or save your key in Admin → Settings → TMDB API key. The Admin settings screen already supports either a TMDB v3 API key or a v4 Read Access Token. The homepage displays poster cards from TMDB and checks whether a matching streaming source has been added before opening the player.
+
+TMDB image URLs use the `https://image.tmdb.org/t/p/` image host and sized poster paths. This product uses the TMDB API but is not endorsed or certified by TMDB.
