@@ -144,9 +144,17 @@ loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
   const mix=[];const a=m.items||[],b=t.items||[];for(let i=0;mix.length<9&&(i<a.length||i<b.length);i++){if(a[i])mix.push({...a[i],type:'movie'});if(b[i]&&mix.length<9)mix.push({...b[i],type:'tv'})}
   const cards=document.querySelectorAll('.hero-art .art-card');
   mix.slice(0,cards.length).forEach((x,i)=>{const c=cards[i];
-   c.style.backgroundImage="url('"+encodeURI(x.poster).replace(/'/g,'%27')+"')";c.classList.add('has-poster');
+   c.style.backgroundImage="url('"+encodeURI(x.poster||'').replace(/'/g,'%27')+"')";
+   c.classList.add('has-poster');
+   c.dataset.tmdbType=x.type;
+   c.dataset.tmdbId=String(x.id);
+   c.dataset.tmdbTitle=x.title||'';
    c.innerHTML='<em>★ '+Number(x.rating||0).toFixed(1)+'</em><span>'+esc(x.title)+'<small>'+(x.type==='movie'?'MOVIE':'TV SERIES')+'</small></span>';
-   c.setAttribute('role','img');c.setAttribute('aria-label',x.title)});
+   c.setAttribute('role','button');
+   c.setAttribute('tabindex','0');
+   c.setAttribute('aria-label','Open '+esc(x.title));
+   c.style.cursor='pointer';
+  });
  }catch(e){/* keep gradient placeholders */}
 })();
 document.addEventListener('click',e=>{
@@ -158,6 +166,13 @@ document.addEventListener('click',e=>{
   if(d.available){openItem({type,id,title,eps:[]})}
   else{alert('Wala pang streaming source ang "'+title+'". Idagdag muna ito sa Admin → Sources gamit ang TMDB ID: '+id)}
  }).catch(()=>alert('Hindi ma-check ang availability ngayon. Subukan ulit.'));
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const b=e.target.closest('.art-card[data-tmdb-type]');
+ if(!b)return;
+ e.preventDefault();
+ b.click();
 });
 /* library */
 let LIB=[];const kindName={movie:'Movie',tv:'TV',anime:'Anime'};
