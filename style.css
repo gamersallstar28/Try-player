@@ -436,3 +436,46 @@ main{padding-top:8px!important}
   .poster-track{gap:6px!important}
   .motion-poster{width:100%!important;max-width:105px!important}
 }
+
+
+/* Documentation returned above the poster lanes with deliberate breathing room. */
+.hero-art{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:18px!important;
+  min-height:570px!important;
+  padding-top:0!important;
+  transform:none!important;
+}
+.hero-doc-link{
+  align-self:flex-start!important;
+  margin:0 0 0 2px!important;
+}
+.art-grid.poster-motion{
+  align-self:flex-start!important;
+  margin:0!important;
+  gap:8px!important;
+}
+.poster-track{gap:8px!important}
+@media(max-width:850px){
+  .hero-art{gap:16px!important;min-height:450px!important}
+}
+@media(max-width:560px){
+  .hero-art{gap:15px!important;min-height:350px!important}
+  .hero-doc-link{margin:0 0 0 2px!important}
+  .art-grid.poster-motion{gap:7px!important}
+}
+
+
+/* Latest requested polish: slightly wider poster lanes and larger video shelf cards. */
+.art-grid.poster-motion{gap:12px!important}
+.video-row{grid-auto-columns:clamp(154px,17vw,205px)!important;gap:17px!important}
+@media(max-width:850px){
+  .art-grid.poster-motion{gap:10px!important}
+}
+@media(max-width:600px){
+  .art-grid.poster-motion{gap:9px!important}
+  .video-row{grid-auto-columns:154px!important;gap:13px!important}
+}
