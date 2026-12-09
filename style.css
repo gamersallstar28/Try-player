@@ -503,3 +503,34 @@ main{padding-top:8px!important}
 .poster-track{animation-duration:50s!important;animation-timing-function:linear!important}
 .lane-two .poster-track{animation-duration:58s!important;animation-timing-function:linear!important}
 .lane-three .poster-track{animation-duration:54s!important;animation-timing-function:linear!important}
+
+
+/* Requested final polish: smaller hero headline, clean shadow-free moving posters,
+   automatic-only scrolling, and a little breathing room above Documentation. */
+.hero-tagline{
+  font-size:clamp(27px,3.6vw,46px)!important;
+  line-height:1.04!important;
+}
+.hero-doc-link{
+  margin-top:10px!important;
+}
+.motion-poster{
+  box-shadow:none!important;
+  filter:none!important;
+}
+.poster-lane{
+  box-shadow:none!important;
+  background:transparent!important;
+  cursor:default!important;
+}
+.poster-lane.is-paused .poster-track{
+  animation-play-state:running!important;
+}
+@media(max-width:850px){
+  .hero-tagline{font-size:clamp(29px,7.2vw,42px)!important}
+  .hero-doc-link{margin-top:10px!important}
+}
+@media(max-width:560px){
+  .hero-tagline{font-size:clamp(28px,7.4vw,39px)!important}
+  .hero-doc-link{margin-top:10px!important}
+}
