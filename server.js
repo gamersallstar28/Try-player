@@ -1,4 +1,4 @@
-// PlayerHub - zero dependency. Run: node server.js
+// VidPro - zero dependency. Run: node server.js
 // Minimal .env loader (no dependency): KEY=value lines, real environment variables win.
 try{for(const l of require('fs').readFileSync(require('path').join(__dirname,'.env'),'utf8').split(/\r?\n/)){const m=l.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);if(m&&!l.trim().startsWith('#')&&process.env[m[1]]===undefined)process.env[m[1]]=m[2].replace(/^(['"])(.*)\1$/,'$2')}}catch{}
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),zlib=require('zlib');
@@ -8,9 +8,9 @@ const DIR=path.join(__dirname,'data'),DBF=path.join(DIR,'db.json');
 const PUB=fs.existsSync(path.join(__dirname,'public'))?path.join(__dirname,'public'):__dirname;
 fs.mkdirSync(DIR,{recursive:true});
 
-let db={sources:[],domains:{mode:'off',list:[]},settings:{branding:'PlayerHub'},events:[]};
+let db={sources:[],domains:{mode:'off',list:[]},settings:{branding:'VidPro'},events:[]};
 try{db=Object.assign(db,JSON.parse(fs.readFileSync(DBF,'utf8')))}catch{}
-db.settings={branding:String(db.settings&&db.settings.branding||'PlayerHub'),tmdbKey:String(db.settings&&db.settings.tmdbKey||''),lang:String(db.settings&&db.settings.lang||'en-US')}; // drops old bridge settings
+db.settings={branding:String(db.settings&&db.settings.branding||'VidPro'),tmdbKey:String(db.settings&&db.settings.tmdbKey||''),lang:String(db.settings&&db.settings.lang||'en-US')}; // drops old bridge settings
 db.sources=(db.sources||[]).filter(s=>!/^bridge/.test(s.type||''));
 
 let tm;const flush=()=>{clearTimeout(tm);try{fs.writeFileSync(DBF+'.tmp',JSON.stringify(db));fs.renameSync(DBF+'.tmp',DBF)}catch(e){console.error('save failed:',e.message)}};
@@ -192,7 +192,7 @@ http.createServer(async(req,res)=>{try{
    if(m==='DELETE')db.sources.splice(i,1);else db.sources[i]=clean(Object.assign({},db.sources[i],b,{uid:db.sources[i].uid}),true);save();return J(res,200,{ok:1})}
   if(p==='/api/admin/domains'&&m==='PUT'){const l=(Array.isArray(b.list)?b.list:[]).map(x=>host(/^https?:\/\//i.test(String(x).trim())?String(x).trim():'https://'+String(x).trim())).filter((x,i,a)=>x&&a.indexOf(x)===i);
    db.domains={mode:['off','allow','block'].includes(b.mode)?b.mode:'off',list:l};save();return J(res,200,db.domains)}
-  if(p==='/api/admin/settings'&&m==='PUT'){db.settings.branding=String(b.branding||'PlayerHub').trim().slice(0,40)||'PlayerHub';if(typeof b.tmdbKey==='string'&&b.tmdbKey.trim())db.settings.tmdbKey=b.tmdbKey.trim();if(b.clearTmdb)db.settings.tmdbKey='';if(typeof b.lang==='string'&&/^[a-z]{2}(-[A-Z]{2})?$/.test(b.lang.trim()))db.settings.lang=b.lang.trim();tc.clear();save();
+  if(p==='/api/admin/settings'&&m==='PUT'){db.settings.branding=String(b.branding||'VidPro').trim().slice(0,40)||'VidPro';if(typeof b.tmdbKey==='string'&&b.tmdbKey.trim())db.settings.tmdbKey=b.tmdbKey.trim();if(b.clearTmdb)db.settings.tmdbKey='';if(typeof b.lang==='string'&&/^[a-z]{2}(-[A-Z]{2})?$/.test(b.lang.trim()))db.settings.lang=b.lang.trim();tc.clear();save();
    let ok=null;if(tkey()){try{await tmdb('/configuration');ok=true}catch{ok=false}}return J(res,200,Object.assign(safeSet(),{tmdbOk:ok}))}
   if(p==='/api/admin/clear-events'&&m==='POST'){db.events=[];save();return J(res,200,{ok:1})}
   return J(res,404,{error:'not found'})}
@@ -203,4 +203,4 @@ http.createServer(async(req,res)=>{try{
  const f=path.join(PUB,path.normalize(rel));
  if(rel&&!rel.includes('\0')&&f.startsWith(PUB+path.sep)&&isPublic(path.relative(PUB,f))&&fs.existsSync(f)&&fs.statSync(f).isFile())return MEDIA.has(path.extname(f))?stream(req,res,f):file(req,res,f,sec);
  res.writeHead(404);res.end('Not found')
-}catch(e){console.error(e);try{J(res,500,{error:'server_error'})}catch{}}}).listen(PORT,()=>{console.log(`PlayerHub: http://localhost:${PORT}  |  Admin: /admin`);if(GEN)console.warn('[admin] ADMIN_PASSWORD is not set. Temporary password for this run: '+PASS+'  (set ADMIN_PASSWORD to keep one)');if(!tkey())console.warn('[tmdb] No TMDB key yet. Set TMDB_API_KEY or add it in Admin > Settings.')});
+}catch(e){console.error(e);try{J(res,500,{error:'server_error'})}catch{}}}).listen(PORT,()=>{console.log(`VidPro: http://localhost:${PORT}  |  Admin: /admin`);if(GEN)console.warn('[admin] ADMIN_PASSWORD is not set. Temporary password for this run: '+PASS+'  (set ADMIN_PASSWORD to keep one)');if(!tkey())console.warn('[tmdb] No TMDB key yet. Set TMDB_API_KEY or add it in Admin > Settings.')});

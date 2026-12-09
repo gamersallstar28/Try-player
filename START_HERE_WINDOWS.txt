@@ -1,4 +1,4 @@
-PLAYERHUB — WINDOWS 10 QUICK START
+VIDPRO — WINDOWS 10 QUICK START
 
 1) Install Node.js 18 or newer.
 2) Open this folder in File Explorer.

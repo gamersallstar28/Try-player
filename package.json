@@ -1,7 +1,7 @@
 {
-  "name": "playerhub",
+  "name": "vidpro",
   "version": "1.0.0",
-  "description": "PlayerHub embeddable video player platform",
+  "description": "VidPro embeddable video player platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
