@@ -131,10 +131,12 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
   if(window.matchMedia('(max-width: 850px)').matches){
    const durations=[50000,58000,54000];
    const mobileMotions=[];
-   const startMobileMotions=()=>{
+   const startMobileMotions=(preserveProgress=false)=>{
     lanes.forEach((track,index)=>{
      if(!track || !track.isConnected)return;
      const previous=mobileMotions[index];
+     const oldTime=previous&&Number.isFinite(previous.currentTime)?previous.currentTime:0;
+     const progress=preserveProgress?((oldTime%durations[index])/durations[index]):0;
      if(previous){previous.cancel();mobileMotions[index]=null;}
      const distance=track.scrollHeight/2;
      if(!Number.isFinite(distance)||distance<=0)return;
@@ -148,23 +150,33 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
        [{transform:`translate3d(0,${from}px,0)`},{transform:`translate3d(0,${to}px,0)`}],
        {duration:durations[index],iterations:Infinity,easing:'linear'}
       );
+      if(preserveProgress)mobileMotions[index].currentTime=progress*durations[index];
       if(document.visibilityState==='hidden')mobileMotions[index].pause();
      }
     });
    };
+   const resumeMobileMotions=()=>{
+    let needsRestart=false;
+    mobileMotions.forEach(motion=>{
+     if(!motion)return;
+     try{if(motion.playState==='idle'||motion.playState==='finished')needsRestart=true;else motion.play();}
+     catch(_){needsRestart=true;}
+    });
+    if(needsRestart)startMobileMotions(true);
+   };
    /* Wait for layout, then initialize; retry if Safari reports zero height. */
    requestAnimationFrame(()=>requestAnimationFrame(startMobileMotions));
    document.addEventListener('visibilitychange',()=>{
-    mobileMotions.forEach(motion=>{if(!motion)return;if(document.visibilityState==='hidden')motion.pause();else motion.play();});
-    if(document.visibilityState==='visible'&&mobileMotions.every(m=>!m))startMobileMotions();
+    if(document.visibilityState==='hidden')mobileMotions.forEach(motion=>motion&&motion.pause());
+    else resumeMobileMotions();
    });
-   window.addEventListener('pageshow',()=>{
-    if(mobileMotions.every(m=>!m))startMobileMotions();
-    else mobileMotions.forEach(m=>m&&m.play());
-   });
-   window.addEventListener('resize',()=>{
-    clearTimeout(window.__posterMotionResize);
-    window.__posterMotionResize=setTimeout(startMobileMotions,180);
+   window.addEventListener('pageshow',resumeMobileMotions);
+   /* Mobile browsers can emit resize events when the address bar changes or
+      the user taps the page. Do not rebuild the loop for those events.
+      Only re-measure on an actual device orientation change, keeping progress. */
+   window.addEventListener('orientationchange',()=>{
+    clearTimeout(window.__posterMotionOrientation);
+    window.__posterMotionOrientation=setTimeout(()=>startMobileMotions(true),250);
    },{passive:true});
    /* Older iOS versions without Element.animate use a visibility-aware rAF fallback. */
    if(!lanes.every(track=>track&&typeof track.animate==='function')){
