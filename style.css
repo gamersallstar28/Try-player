@@ -331,3 +331,39 @@ nav[aria-label="Main"]{display:none!important}
   .motion-poster{width:92%;max-width:105px}
   .poster-track{gap:6px}
 }
+
+
+/* Latest layout refinement: compact poster lanes, separate Documentation control, and top-aligned homepage. */
+main{padding-top:8px!important}
+.hero-grid{align-items:start!important;min-height:0!important}
+.hero-copy{padding-top:10px!important}
+.hero-art{transform:none!important;min-height:570px!important;padding-top:0!important;gap:20px!important;align-items:flex-start!important;justify-content:flex-start!important}
+.hero-doc-link{align-self:flex-start!important;margin:0 0 0 2px!important}
+.art-grid.poster-motion{
+  width:min(100%,447px)!important;
+  max-width:447px!important;
+  height:510px!important;
+  grid-template-columns:repeat(3,minmax(0,145px))!important;
+  gap:6px!important;
+  justify-content:start!important;
+  align-self:flex-start!important;
+  margin:0!important;
+}
+.poster-lane{min-width:0!important;width:100%!important}
+.motion-poster{width:100%!important;max-width:145px!important}
+@media(max-width:850px){
+  main{padding-top:4px!important}
+  .hero-grid{align-items:start!important}
+  .hero-copy{padding-top:10px!important}
+  .hero-art{transform:none!important;min-height:450px!important;padding-top:0!important;gap:18px!important;margin-top:0!important}
+  .art-grid.poster-motion{width:min(100%,447px)!important;max-width:447px!important;height:410px!important;grid-template-columns:repeat(3,minmax(0,145px))!important;gap:6px!important}
+}
+@media(max-width:560px){
+  main{padding-top:2px!important}
+  .hero-copy{padding-top:8px!important}
+  .hero-art{transform:none!important;min-height:340px!important;margin-top:0!important;padding-top:0!important;gap:17px!important}
+  .hero-doc-link{margin:0 0 0 2px!important}
+  .art-grid.poster-motion{width:min(100%,323px)!important;max-width:323px!important;height:310px!important;grid-template-columns:repeat(3,minmax(0,105px))!important;gap:4px!important;margin:0!important}
+  .motion-poster{width:100%!important;max-width:105px!important}
+  .poster-track{gap:6px!important}
+}
