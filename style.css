@@ -277,3 +277,10 @@ html{scroll-behavior:smooth}
 .docs-inline{scroll-margin-top:28px}
 @media(max-width:850px){.hero-art{transform:translateY(-5px);min-height:450px;padding-top:0;gap:8px}.art-grid.poster-motion{height:410px;width:min(100%,560px);margin:0;align-self:flex-start}}
 @media(max-width:560px){.hero-art{transform:none;min-height:340px;margin-top:4px;padding-top:0;gap:7px}.hero-doc-link{margin:0 0 3px 2px}.art-grid.poster-motion{height:310px;width:100%;max-width:390px;margin:0;gap:5px}.poster-track{gap:6px}.motion-poster{width:92%;max-width:105px}}
+
+
+/* Latest requested adjustment: lift the moving poster lanes and remove top branding bar. */
+nav[aria-label="Main"]{display:none!important}
+.hero-art{transform:translateY(-24px)}
+@media(max-width:850px){.hero-art{transform:translateY(-12px)}}
+@media(max-width:560px){.hero-art{transform:translateY(-8px)}}

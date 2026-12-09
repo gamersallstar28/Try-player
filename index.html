@@ -5,7 +5,7 @@
 <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
-<nav aria-label="Main"><a class="logo" id="logo" href="/" aria-label="VidPro home"><span class="brand-mark">V</span><span>VidPro</span></a></nav>
+
 <main>
 <section id="home">
  <div class="hero-grid">
@@ -14,7 +14,7 @@
    <h1 class="wordmark" id="wm">VidPro</h1>
    <p class="hero-tagline">Biggest and Fastest<br><span>Streaming API</span></p>
    <p class="lead">A fast, customizable video player platform. Add your authorized sources once, then embed VidPro on any streaming website.</p>
-   <div class="btns"><a class="btn get-started" href="/library" data-p="/library">GET STARTED <svg class="i"><use href="#arr"/></svg></a></div>
+   <div class="btns"><a class="btn get-started" href="/library" data-p="/library">GET STARTED <svg class="i"><use href="#arr"/></svg></a><a class="btn o" href="/demo" data-p="/demo">Test The Player <svg class="i"><use href="#play"/></svg></a></div>
    <div class="stats"><div><b>100K+</b><span>Movies</span></div><div><b>70K+</b><span>Shows</span></div><div><b>5K+</b><span>Anime</span></div></div>
    <p class="s live-note"><span class="live-dot"></span> These numbers are an estimate from 13+ sources we have.</p>
   </div>
@@ -80,7 +80,7 @@
 </main>
 <script>
 const O=location.origin,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function show(){const p=location.pathname,k=p==='/demo'?'demo':p==='/library'?'library':'home';['home','library','demo'].forEach(x=>$(x).hidden=x!==k);$('logo').hidden=false;
+function show(){const p=location.pathname,k=p==='/demo'?'demo':p==='/library'?'library':'home';['home','library','demo'].forEach(x=>$(x).hidden=x!==k);
  document.querySelectorAll('nav a[data-p]').forEach(a=>{const on=a.dataset.p===p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
 function go(p){history.pushState(0,'',p);show()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.dataset.p)}});onpopstate=show;
@@ -105,7 +105,7 @@ $('c6').textContent=`<div id="player" style="aspect-ratio:16/9"></div>\n<script 
 $('c4').textContent=`const frame = document.querySelector('iframe');\nframe.contentWindow.postMessage({ type: 'player-cmd', cmd: 'seek', value: 90 }, '*');\n// cmd: play, pause, seek, mute, unmute, volume, speed, next, episode {season, episode}, server {value}`;
 $('c3').textContent=`window.addEventListener('message', (e) => {\n  if (e.data.type === 'player') {\n    console.log(e.data.event, e.data); // play, pause, ended, time, back\n  }\n});`;
 
-fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)';$('logo').innerHTML='<span class="brand-mark">V</span><span>VidPro</span>'}).catch(()=>{});
+fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)'}).catch(()=>{});
 
 /* Hero poster conveyor: three independently moving vertical TMDB poster lanes. */
 (async function heroPosters(){
