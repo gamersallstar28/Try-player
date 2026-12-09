@@ -1,19 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#09090a"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>PlayerHub</title><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07152f"><meta name="description" content="VidPro — Biggest and Fastest Streaming API."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>VidPro — Biggest and Fastest Streaming API</title><link rel="stylesheet" href="/style.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
-<nav aria-label="Main"><a class="logo" id="logo" href="/" hidden></a><a href="/" data-p="/">Home</a><a href="/demo" data-p="/demo">Demo</a><a href="/library" data-p="/library">Library</a><a href="/docs" data-p="/docs">Documentation</a><a href="/admin">Admin</a></nav>
+<nav aria-label="Main"><a class="logo" id="logo" href="/" aria-label="VidPro home"><span class="brand-mark">V</span><span>VidPro</span></a><a href="/" data-p="/">Home</a><a href="/demo" data-p="/demo">Demo</a><a href="/library" data-p="/library">Library</a><a href="/docs" data-p="/docs">Documentation</a><a href="/admin">Admin</a></nav>
 <main>
 <section id="home">
- <a class="pill" href="/admin">Manage sources <svg class="i"><use href="#arr"/></svg></a>
- <h1 class="wordmark" id="wm">PlayerHub</h1>
- <p class="lead">Your own and licensed videos in one embeddable player. Add a source, copy the iframe, done.</p>
- <div class="stats"><div><b id="n1">0</b><span>Titles</span></div><div><b id="n2">0</b><span>Servers</span></div><div><b id="n3">0</b><span>Views</span></div></div>
- <p class="s">Live numbers from your admin panel</p>
- <div class="btns"><a class="btn" href="/demo" data-p="/demo"><svg class="i"><use href="#play"/></svg>Test Demo</a><a class="btn o" href="/library" data-p="/library">Open library <svg class="i"><use href="#arr"/></svg></a></div>
+ <div class="hero-grid">
+  <div class="hero-copy">
+   <div class="eyebrow"><span class="live-dot"></span> YOUR STREAMING PLATFORM</div>
+   <h1 class="wordmark" id="wm">VidPro</h1>
+   <p class="hero-tagline">Biggest and Fastest<br><span>Streaming API</span></p>
+   <p class="lead">A powerful home for your movie, TV and anime library. Fast, flexible and ready to embed.</p>
+   <div class="btns"><a class="btn" href="/library" data-p="/library">Explore Library <svg class="i"><use href="#arr"/></svg></a><a class="btn o" href="/demo" data-p="/demo"><svg class="i"><use href="#play"/></svg>Test the Player</a></div>
+   <div class="stats"><div><b id="n1">0</b><span>Movies</span></div><div><b id="n2">0</b><span>Shows</span></div><div><b id="n3">0</b><span>Views</span></div></div>
+   <p class="s live-note"><span class="live-dot"></span> Live platform statistics</p>
+  </div>
+  <div class="hero-art" aria-label="Featured streaming artwork">
+   <div class="art-glow"></div><div class="art-grid">
+    <div class="art-card art-a"><span>NOW<br>STREAMING</span></div><div class="art-card art-b"><span>FEATURED</span></div><div class="art-card art-c"><span>VIDPRO</span></div>
+    <div class="art-card art-d"><span>TOP PICKS</span></div><div class="art-card art-e"><span>ORIGINALS</span></div><div class="art-card art-f"><span>DISCOVER</span></div>
+    <div class="art-card art-g"><span>NEW RELEASES</span></div><div class="art-card art-h"><span>EXPLORE</span></div><div class="art-card art-i"><span>WATCH NOW</span></div>
+   </div>
+  </div>
+ </div>
  <div class="wall" id="wall" hidden></div>
 </section>
 
@@ -92,7 +104,7 @@ $('c6').textContent=`<div id="player" style="aspect-ratio:16/9"></div>\n<script 
 $('c4').textContent=`const frame = document.querySelector('iframe');\nframe.contentWindow.postMessage({ type: 'player-cmd', cmd: 'seek', value: 90 }, '*');\n// cmd: play, pause, seek, mute, unmute, volume, speed, next, episode {season, episode}, server {value}`;
 $('c3').textContent=`window.addEventListener('message', (e) => {\n  if (e.data.type === 'player') {\n    console.log(e.data.event, e.data); // play, pause, ended, time, back\n  }\n});`;
 
-fetch('/api/public').then(r=>r.json()).then(d=>{const b=d.branding||'PlayerHub';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)';$('logo').textContent=b;
+fetch('/api/public').then(r=>r.json()).then(d=>{const b=d.branding||'VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)';$('logo').textContent=b;
  [['n1',d.titles],['n2',d.servers],['n3',d.views]].forEach(([id,n])=>{n=+n||0;if(matchMedia('(prefers-reduced-motion:reduce)').matches||n<2){$(id).textContent=n;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);$(id).textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
  if(d.showcase&&d.showcase.length){const w=$('wall');w.hidden=false;const cols=[[],[],[]];d.showcase.forEach((x,i)=>cols[i%3].push(x));
   w.innerHTML=cols.map(c=>'<div class="col">'+c.map(x=>`<div class="poster" style="background-image:url('${encodeURI(x.poster).replace(/'/g,'%27')}')"><span>${esc(x.title)}</span></div>`).join('')+'</div>').join('')}}).catch(()=>{});

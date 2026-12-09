@@ -1,4 +1,4 @@
-# PlayerHub
+# VidPro
 
 Embeddable video player + admin panel + developer API. No dependencies, Node.js 18+.
 
