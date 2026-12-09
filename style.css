@@ -481,26 +481,25 @@ main{padding-top:8px!important}
 }
 
 
-/* Clean poster presentation: smaller hero headline, no black card shadow, automatic-only motion. */
-.hero-tagline{font-size:clamp(28px,3.5vw,44px)!important;line-height:1.06!important}
-.motion-poster{
-  box-shadow:none!important;
-  filter:none!important;
+/* Follow-up fix: lower the Documentation button and poster group slightly,
+   leaving more breathing room and keeping the documentation top border visible on jump. */
+.hero-art{
+  transform:translateY(12px)!important;
 }
-.poster-lane{
-  box-shadow:none!important;
-  cursor:default!important;
-  outline:none!important;
+.docs-inline{
+  scroll-margin-top:52px!important;
 }
-.poster-lane:focus-visible{outline:none!important}
-.poster-lane.is-paused .poster-track{animation-play-state:running!important}
-.art-glow{display:none!important}
-
-
-/* Keep the top edge of Documentation visible after tapping its anchor on mobile Safari. */
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-#docs.docs-inline{scroll-margin-top:88px!important;border-top:1px solid #527eae!important}
+@media(max-width:850px){
+  .hero-art{transform:translateY(10px)!important}
+  .docs-inline{scroll-margin-top:44px!important}
+}
 @media(max-width:560px){
-  html{scroll-padding-top:76px}
-  #docs.docs-inline{scroll-margin-top:76px!important}
+  .hero-art{transform:translateY(14px)!important}
+  .docs-inline{scroll-margin-top:36px!important}
 }
+
+
+/* Faster poster scrolling, keeping the same smooth linear motion. */
+.poster-track{animation-duration:50s!important;animation-timing-function:linear!important}
+.lane-two .poster-track{animation-duration:58s!important;animation-timing-function:linear!important}
+.lane-three .poster-track{animation-duration:54s!important;animation-timing-function:linear!important}
