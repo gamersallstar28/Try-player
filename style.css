@@ -284,3 +284,13 @@ nav[aria-label="Main"]{display:none!important}
 .hero-art{transform:translateY(-24px)}
 @media(max-width:850px){.hero-art{transform:translateY(-12px)}}
 @media(max-width:560px){.hero-art{transform:translateY(-8px)}}
+
+
+/* Latest refinement: bring the three poster lanes closer, lift them slightly, and keep motion smooth. */
+.art-grid.poster-motion{gap:2px}
+.poster-track{animation-duration:68s}
+.lane-two .poster-track{animation-duration:79s}
+.lane-three .poster-track{animation-duration:72s}
+.hero-art{transform:translateY(-32px)}
+@media(max-width:850px){.hero-art{transform:translateY(-16px)}.art-grid.poster-motion{gap:2px}}
+@media(max-width:560px){.hero-art{transform:translateY(-12px)}.art-grid.poster-motion{gap:2px}}
