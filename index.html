@@ -1,66 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07152f"><meta name="description" content="VidPro — Biggest and Fastest Streaming API."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>VidPro — Biggest and Fastest Streaming API</title><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07152f"><meta name="description" content="VidPro — Embeddable Video Player Platform"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>VidPro — Biggest and Fastest Streaming API</title><link rel="stylesheet" href="/style.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
-<nav aria-label="Main"><a class="logo" id="logo" href="/" aria-label="VidPro home"><span class="brand-mark">V</span><span>VidPro</span></a><a href="/" data-p="/">Home</a><a href="/demo" data-p="/demo">Demo</a><a href="/library" data-p="/library">Library</a><a href="/docs" data-p="/docs">Documentation</a><a href="/admin">Admin</a></nav>
+<nav aria-label="Main"><a class="logo" id="logo" href="/" aria-label="VidPro home"><span class="brand-mark">V</span><span>VidPro</span></a></nav>
 <main>
 <section id="home">
  <div class="hero-grid">
   <div class="hero-copy">
-   <div class="eyebrow"><span class="live-dot"></span> YOUR STREAMING PLATFORM</div>
+   <div class="eyebrow"><span class="live-dot"></span> YOUR EMBEDDABLE PLAYER PLATFORM</div>
    <h1 class="wordmark" id="wm">VidPro</h1>
    <p class="hero-tagline">Biggest and Fastest<br><span>Streaming API</span></p>
-   <p class="lead">A powerful home for your movie, TV and anime library. Fast, flexible and ready to embed.</p>
-   <div class="btns"><a class="btn" href="/library" data-p="/library">Explore Library <svg class="i"><use href="#arr"/></svg></a><a class="btn o" href="/demo" data-p="/demo"><svg class="i"><use href="#play"/></svg>Test the Player</a></div>
-   <div class="stats"><div><b id="n1">0</b><span>Movies</span></div><div><b id="n2">0</b><span>Shows</span></div><div><b id="n3">0</b><span>Views</span></div></div>
-   <p class="s live-note"><span class="live-dot"></span> Live platform statistics</p>
+   <p class="lead">A fast, customizable video player platform. Add your authorized sources once, then embed VidPro on any streaming website.</p>
+   <div class="btns"><a class="btn get-started" href="/library" data-p="/library">GET STARTED <svg class="i"><use href="#arr"/></svg></a></div>
+   <div class="stats"><div><b>100K+</b><span>Movies</span></div><div><b>70K+</b><span>Shows</span></div><div><b>5K+</b><span>Anime</span></div></div>
+   <p class="s live-note"><span class="live-dot"></span> These numbers are an estimate from 13+ sources we have.</p>
   </div>
   <div class="hero-art" aria-label="Featured streaming artwork">
-   <div class="art-glow"></div>
-   <div class="poster-marquee" id="posterMarquee">
-    <div class="marquee-col" data-dir="up" data-dur="22s"><div class="marquee-track"></div></div>
-    <div class="marquee-col" data-dir="down" data-dur="28s"><div class="marquee-track"></div></div>
-    <div class="marquee-col" data-dir="up" data-dur="24s"><div class="marquee-track"></div></div>
+   <a class="hero-doc-link" href="#docs">Documentation <svg class="i"><use href="#arr"/></svg></a>
+   <div class="art-glow"></div><div class="art-grid poster-motion" id="heroPosterMotion" aria-label="Continuously moving TMDB movie and TV posters">
+    <div class="poster-lane lane-one"><div class="poster-track"></div></div>
+    <div class="poster-lane lane-two"><div class="poster-track"></div></div>
+    <div class="poster-lane lane-three"><div class="poster-track"></div></div>
    </div>
   </div>
  </div>
- <section class="discover" id="discover" aria-label="Trending on TMDB">
-  <div class="discover-head"><div><div class="eyebrow"><span class="live-dot"></span> POWERED BY TMDB</div><h2>Trending Now</h2><p class="s">Fresh movies and series, updated from The Movie Database.</p></div></div>
-  <div class="tmdb-shelf" id="movieShelf"><div class="shelf-title"><h3>Popular Movies</h3><span>THIS WEEK</span></div><div class="video-row" id="tmdbMovies"><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div></div></div>
-  <div class="tmdb-shelf" id="tvShelf"><div class="shelf-title"><h3>Popular TV Series</h3><span>THIS WEEK</span></div><div class="video-row" id="tmdbTv"><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div><div class="video-skeleton"></div></div></div>
-  <p class="tmdb-credit">Movie and TV metadata and images provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
- </section>
- <div class="wall" id="wall" hidden></div>
-</section>
-
-<section id="library" hidden>
- <h1>Library</h1><p class="s" style="font-size:20px;margin:0 0 22px">Everything you added in the admin panel.</p>
- <input id="lq" type="search" placeholder="Search titles" aria-label="Search titles" autocomplete="off">
- <div class="lib" id="lib"></div><p class="s empty" id="lempty" hidden>No titles yet. Add a source with a title in the admin panel.</p>
-</section>
-<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Player"><div class="mbox"><button class="ico mx" id="mx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><iframe id="mf" class="frame" style="margin:0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Player"></iframe><div id="mt"></div><div id="me" class="chips"></div></div></div>
-<section id="demo" hidden>
- <h1>Test your player</h1><p class="s" style="font-size:20px;margin:0">Configure your embed and preview it below.</p>
- <div class="panel"><h2>Configuration</h2><p class="s">Customize your player embed.</p>
-  <label for="type">Media Type</label><select id="type"><option value="movie">Movie</option><option value="tv" selected>TV Series</option><option value="anime">Anime</option></select>
-  <label for="cid" class="k">Content</label><input id="cid" value="demo1" autocapitalize="off" autocomplete="off" spellcheck="false">
-  <div class="row" id="se" style="margin-top:14px"><input id="ss" inputmode="numeric" value="1" aria-label="Season"><input id="ee" inputmode="numeric" value="1" aria-label="Episode"></div>
-  <hr><h3 class="k" style="margin-top:28px;font-size:20px">Parameters</h3>
-  <label for="br">Branding</label><input id="br" placeholder="Default from admin">
-  <label for="ld">Loading Screen</label><select id="ld"><option>1</option><option selected>2</option><option>3</option></select>
-  <label for="sv">Server</label><select id="sv"><option value="">Select server</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
-  <div class="row"><div><label for="bk">Back Button</label><select id="bk"><option>True</option><option>False</option></select></div><div><label for="sb">Subtitles</label><input id="sb" placeholder="English"></div></div>
-  <label for="co">Player Color</label><input id="co" placeholder="e.g. FFFFFF" maxlength="7" autocapitalize="off" spellcheck="false">
-  <div class="btns" style="margin-top:34px"><button id="go" style="width:100%"><svg class="i"><use href="#play"/></svg>Load Player</button></div>
-  <div class="urlbar"><span>Player URL</span><code id="url">—</code><button class="ico" id="cu" aria-label="Copy player URL"><svg class="i"><use href="#copy"/></svg></button></div>
- </div>
- <iframe id="pv" class="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden title="Player preview"></iframe>
-</section>
-
-<section id="docs" hidden>
+ <section id="docs" class="docs-inline">
  <span class="pill sm" id="dtag">Player</span>
  <h1 style="font-size:clamp(44px,12vw,72px)">Documentation</h1>
  <p class="s" style="font-size:20px;max-width:30em">Add movies, TV shows and anime to your website with the player. It works through a simple iframe embed and needs almost no setup.</p>
@@ -71,7 +38,7 @@
  <p class="s">Other URL formats:</p>
  <div class="code"><button class="ico" data-copy="c2" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c2"></pre></div>
  <div class="step"><i>2</i>Customize with parameters</div>
- <p class="s">Add any of these to the end of the URL, for example <code>?color=ffffff&amp;server=2</code>. The <a href="/demo" data-p="/demo" style="text-decoration:underline">demo page</a> builds the URL for you.</p>
+ <p class="s">Add any of these to the end of the URL, for example <code>?color=ffffff&amp;server=2</code>. Set the parameters in your own integration and append them to the player URL.</p>
  <div class="panel" style="margin:16px 0;padding:8px 18px"><table><tr><th>Name</th><th>Description</th></tr>
   <tr><td>branding</td><td>Name shown on the loading screen</td></tr><tr><td>loading</td><td>Loading screen style: 1, 2 or 3</td></tr><tr><td>server</td><td>Starting server number (1, 2, …)</td></tr><tr><td>back</td><td>true or false: show the back button</td></tr><tr><td>subtitles</td><td>Subtitle label, or off to turn them off by default</td></tr><tr><td>color</td><td>Player color, hex without #</td></tr><tr><td>autoplay</td><td>true or false (starts muted so browsers allow it)</td></tr><tr><td>start</td><td>Start time in seconds. Overrides resume</td></tr><tr><td>autonext</td><td>false to stop auto-playing the next episode</td></tr><tr><td>muted</td><td>true to start muted</td></tr></table></div>
  <div class="step"><i>3</i>Listen to player events</div><p class="s">Events: ready, play, pause, ended, time, next, episode, nosource, back.</p>
@@ -83,10 +50,37 @@
 <div class="code"><button class="ico" data-copy="c6" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c6"></pre></div>
 <div class="hd"><h2>Built in</h2></div><p class="s">TMDB posters and episode list, resume where you left off, skip intro, next episode countdown, quality and speed menus, multiple subtitle tracks, picture in picture, double-tap to seek, keyboard shortcuts (space, arrows, M, F, C, P) and lock screen controls.</p>
 </section>
+</section>
+
+<section id="library" hidden>
+ <h1>Library</h1><p class="s" style="font-size:20px;margin:0 0 22px">Browse available titles in the library.</p>
+ <input id="lq" type="search" placeholder="Search titles" aria-label="Search titles" autocomplete="off">
+ <div class="lib" id="lib"></div><p class="s empty" id="lempty" hidden>No titles are available yet.</p>
+</section>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Player"><div class="mbox"><button class="ico mx" id="mx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><iframe id="mf" class="frame" style="margin:0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Player"></iframe><div id="mt"></div><div id="me" class="chips"></div></div></div>
+<section id="demo" hidden>
+ <h1>Test your player</h1><p class="s" style="font-size:20px;margin:0">Configure your embed and preview it below.</p>
+ <div class="panel"><h2>Configuration</h2><p class="s">Customize your player embed.</p>
+  <label for="type">Media Type</label><select id="type"><option value="movie">Movie</option><option value="tv" selected>TV Series</option><option value="anime">Anime</option></select>
+  <label for="cid" class="k">Content</label><input id="cid" value="demo1" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <div class="row" id="se" style="margin-top:14px"><input id="ss" inputmode="numeric" value="1" aria-label="Season"><input id="ee" inputmode="numeric" value="1" aria-label="Episode"></div>
+  <hr><h3 class="k" style="margin-top:28px;font-size:20px">Parameters</h3>
+  <label for="br">Branding</label><input id="br" placeholder="Default VidPro branding">
+  <label for="ld">Loading Screen</label><select id="ld"><option>1</option><option selected>2</option><option>3</option></select>
+  <label for="sv">Server</label><select id="sv"><option value="">Select server</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+  <div class="row"><div><label for="bk">Back Button</label><select id="bk"><option>True</option><option>False</option></select></div><div><label for="sb">Subtitles</label><input id="sb" placeholder="English"></div></div>
+  <label for="co">Player Color</label><input id="co" placeholder="e.g. FFFFFF" maxlength="7" autocapitalize="off" spellcheck="false">
+  <div class="btns" style="margin-top:34px"><button id="go" style="width:100%"><svg class="i"><use href="#play"/></svg>Load Player</button></div>
+  <div class="urlbar"><span>Player URL</span><code id="url">—</code><button class="ico" id="cu" aria-label="Copy player URL"><svg class="i"><use href="#copy"/></svg></button></div>
+ </div>
+ <iframe id="pv" class="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden title="Player preview"></iframe>
+</section>
+
+
 </main>
 <script>
 const O=location.origin,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function show(){const p=location.pathname,k=p==='/demo'?'demo':p==='/docs'?'docs':p==='/library'?'library':'home';['home','library','demo','docs'].forEach(x=>$(x).hidden=x!==k);$('logo').hidden=k!=='docs';
+function show(){const p=location.pathname,k=p==='/demo'?'demo':p==='/library'?'library':'home';['home','library','demo'].forEach(x=>$(x).hidden=x!==k);$('logo').hidden=false;
  document.querySelectorAll('nav a[data-p]').forEach(a=>{const on=a.dataset.p===p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
 function go(p){history.pushState(0,'',p);show()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.dataset.p)}});onpopstate=show;
@@ -111,83 +105,52 @@ $('c6').textContent=`<div id="player" style="aspect-ratio:16/9"></div>\n<script 
 $('c4').textContent=`const frame = document.querySelector('iframe');\nframe.contentWindow.postMessage({ type: 'player-cmd', cmd: 'seek', value: 90 }, '*');\n// cmd: play, pause, seek, mute, unmute, volume, speed, next, episode {season, episode}, server {value}`;
 $('c3').textContent=`window.addEventListener('message', (e) => {\n  if (e.data.type === 'player') {\n    console.log(e.data.event, e.data); // play, pause, ended, time, back\n  }\n});`;
 
-fetch('/api/public').then(r=>r.json()).then(d=>{const b=d.branding||'VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)';$('logo').textContent=b;
- [['n1',d.titles],['n2',d.servers],['n3',d.views]].forEach(([id,n])=>{n=+n||0;if(matchMedia('(prefers-reduced-motion:reduce)').matches||n<2){$(id).textContent=n;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);$(id).textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
- if(d.showcase&&d.showcase.length){const w=$('wall');w.hidden=false;const cols=[[],[],[]];d.showcase.forEach((x,i)=>cols[i%3].push(x));
-  w.innerHTML=cols.map(c=>'<div class="col">'+c.map(x=>`<div class="poster" style="background-image:url('${encodeURI(x.poster).replace(/'/g,'%27')}')"><span>${esc(x.title)}</span></div>`).join('')+'</div>').join('')}}).catch(()=>{});
+fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)';$('logo').innerHTML='<span class="brand-mark">V</span><span>VidPro</span>'}).catch(()=>{});
 
-/* TMDB discovery shelves */
-const tmdbEsc=s=>esc(String(s||''));
-function tmdbCards(items,type){
- if(!items||!items.length)return '<p class="s shelf-empty">No titles available right now.</p>';
- return items.map(x=>`<article class="video-card">
-  <div class="video-poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')">
-   <span class="video-rating">★ ${Number(x.rating||0).toFixed(1)}</span>
-   <span class="video-kind">${type==='movie'?'MOVIE':'TV SERIES'}</span>
-   <button class="video-open" type="button" data-tmdb-type="${type}" data-tmdb-id="${tmdbEsc(x.id)}" data-tmdb-title="${tmdbEsc(x.title)}" aria-label="Open ${tmdbEsc(x.title)}">View title</button>
-  </div>
-  <div class="video-info"><h4>${tmdbEsc(x.title)}</h4><p>${tmdbEsc(x.year||'')}</p></div>
- </article>`).join('');
-}
-async function loadTrending(type,target){
- const el=$(target);
- try{
-  const r=await fetch('/api/discover?type='+type);
-  if(!r.ok)throw new Error('TMDB unavailable');
-  const d=await r.json();el.innerHTML=tmdbCards(d.items,type);
- }catch(e){el.innerHTML='<p class="s shelf-empty">Connect your TMDB API key in Admin → Settings to load posters.</p>'}
-}
-loadTrending('movie','tmdbMovies');loadTrending('tv','tmdbTv');
-/* Hero vertical marquee posters (VidLink-style) powered by TMDB */
+/* Hero poster conveyor: three independently moving vertical TMDB poster lanes. */
 (async function heroPosters(){
- const root=$('posterMarquee');
- if(!root)return;
+ const host=$('heroPosterMotion');
+ const showMessage=(message)=>{let n=host.querySelector('.motion-message');if(!n){n=document.createElement('div');n.className='motion-message';host.appendChild(n)}n.textContent=message};
  try{
-  const [m,t]=await Promise.all([
-   fetch('/api/discover?type=movie').then(r=>r.json()),
-   fetch('/api/discover?type=tv').then(r=>r.json())
-  ]);
-  const mix=[];
-  const a=m.items||[],b=t.items||[];
-  for(let i=0;mix.length<18&&(i<a.length||i<b.length);i++){
-   if(a[i]&&a[i].poster)mix.push({...a[i],type:'movie'});
-   if(b[i]&&b[i].poster&&mix.length<18)mix.push({...b[i],type:'tv'});
-  }
-  if(!mix.length)return;
-  // Split into 3 columns
-  const cols=[[],[],[]];
-  mix.forEach((x,i)=>cols[i%3].push(x));
-  // Ensure enough items per column for smooth loop
-  cols.forEach(c=>{while(c.length<6)c.push(...c.slice(0,Math.min(3,c.length)));});
-  const cardHTML=x=>`<button class="poster-card" type="button" data-tmdb-type="${x.type}" data-tmdb-id="${esc(String(x.id))}" data-tmdb-title="${esc(x.title||'')}" aria-label="${esc(x.title||'')}">
-    <img src="${encodeURI(x.poster).replace(/"/g,'&quot;')}" alt="${esc(x.title||'')}" loading="lazy" decoding="async" width="160" height="240">
-    <span class="poster-meta"><em>★ ${Number(x.rating||0).toFixed(1)}</em><b>${esc(x.title||'')}</b></span>
-   </button>`;
-  root.querySelectorAll('.marquee-col').forEach((col,ci)=>{
-   const track=col.querySelector('.marquee-track');
-   const items=cols[ci]||cols[0];
-   // Duplicate content for seamless infinite loop
-   track.innerHTML=items.map(cardHTML).join('')+items.map(cardHTML).join('');
-   const dir=col.dataset.dir||'up';
-   const dur=col.dataset.dur||'24s';
-   track.style.animation=`marqueeY ${dur} linear infinite ${dir==='down'?'reverse':''}`;
+  const responses=await Promise.all([fetch('/api/discover?type=movie',{cache:'no-store'}),fetch('/api/discover?type=tv',{cache:'no-store'})]);
+  if(responses.some(r=>!r.ok))throw new Error('TMDB_DISCOVER_HTTP_'+responses.map(r=>r.status).join('_'));
+  const [m,t]=await Promise.all(responses.map(r=>r.json()));
+  const all=[];const a=m.items||[],b=t.items||[];
+  for(let i=0;all.length<30&&(i<a.length||i<b.length);i++){if(a[i])all.push({...a[i],kind:'MOVIE'});if(b[i])all.push({...b[i],kind:'TV SERIES'})}
+  if(!all.length){showMessage('TMDB posters unavailable. Check the TMDB_API_KEY environment variable in Render.');return}
+  const lanes=[host.querySelector('.lane-one .poster-track'),host.querySelector('.lane-two .poster-track'),host.querySelector('.lane-three .poster-track')];
+  lanes.forEach((track,lane)=>{
+   const picks=all.filter((_,i)=>i%3===lane);if(!picks.length)return;
+   const cards=[...picks,...picks].map(x=>`<article class="motion-poster" role="img" aria-label="${esc(x.title)} poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')"><span class="motion-title">${esc(x.title)}<small>${x.kind}</small></span></article>`).join('');
+   track.innerHTML=cards;
   });
-  root.classList.add('ready');
- }catch(e){/* keep empty / fallback */}
+  host.classList.add('is-loaded');
+ }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
 })();
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-tmdb-type]');
- if(!b)return;
- const type=b.dataset.tmdbType,id=b.dataset.tmdbId,title=b.dataset.tmdbTitle||'';
- fetch('/api/v1/availability/'+type+'/'+encodeURIComponent(id)).then(r=>r.json()).then(d=>{
-  if(d.available){openItem({type,id,title,eps:[]})}
-  else{alert('Wala pang streaming source ang "'+title+'". Idagdag muna ito sa Admin → Sources gamit ang TMDB ID: '+id)}
- }).catch(()=>alert('Hindi ma-check ang availability ngayon. Subukan ulit.'));
-});
+ // Each poster lane is an independent pause/resume control. Clicking one lane
+ // never changes the animation state of the other two lanes.
+(function bindIndependentPosterLanes(){
+ const host=$('heroPosterMotion');
+ if(!host)return;
+ host.querySelectorAll('.poster-lane').forEach((lane,index)=>{
+  lane.setAttribute('role','button');
+  lane.setAttribute('tabindex','0');
+  lane.setAttribute('aria-label',`Poster column ${index+1}. Click to pause or resume`);
+  const toggle=()=>{
+   const paused=lane.classList.toggle('is-paused');
+   lane.setAttribute('aria-pressed',String(paused));
+   lane.setAttribute('aria-label',`Poster column ${index+1}. ${paused?'Paused':'Playing'}. Click to ${paused?'resume':'pause'}`);
+  };
+  lane.addEventListener('click',toggle);
+  lane.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle()}
+  });
+ });
+})();
 /* library */
 let LIB=[];const kindName={movie:'Movie',tv:'TV',anime:'Anime'};
 const embedUrl=(it,ep)=>'/embed/'+it.type+'/'+encodeURIComponent(it.id)+(it.type==='tv'?'/'+((ep&&ep.s)||1)+'/'+((ep&&ep.e)||1):it.type==='anime'?'/'+((ep&&ep.e)||1):'')+'?autonext=true&back=false';
-function drawLib(){const t=$('lq').value.trim().toLowerCase(),L=LIB.filter(x=>!t||x.title.toLowerCase().includes(t));$('lempty').hidden=!!L.length;$('lempty').textContent=t?'No titles match "'+$('lq').value.trim()+'".':'No titles yet. Add a source with a title in the admin panel.';
+function drawLib(){const t=$('lq').value.trim().toLowerCase(),L=LIB.filter(x=>!t||x.title.toLowerCase().includes(t));$('lempty').hidden=!!L.length;$('lempty').textContent=t?'No titles match "'+$('lq').value.trim()+'".':'No titles are available yet.';
  $('lib').innerHTML=L.map((x,i)=>`<button class="poster lp${x.poster?'':' np'}" data-i="${LIB.indexOf(x)}" data-l="${esc([...x.title][0]||'?').toUpperCase()}" aria-label="Play ${esc(x.title)}" style="${x.poster?`background-image:url('${encodeURI(x.poster).replace(/'/g,'%27')}')`:''}"><span>${esc(x.title)}<small>${kindName[x.type]}${x.eps&&x.eps.length?' · '+x.eps.length+' ep':''}</small></span></button>`).join('')}
 $('lq').oninput=drawLib;
 $('lib').onclick=e=>{const b=e.target.closest('.lp');if(b)openItem(LIB[+b.dataset.i])};

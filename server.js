@@ -2,7 +2,7 @@
 // Minimal .env loader (no dependency): KEY=value lines, real environment variables win.
 try{for(const l of require('fs').readFileSync(require('path').join(__dirname,'.env'),'utf8').split(/\r?\n/)){const m=l.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);if(m&&!l.trim().startsWith('#')&&process.env[m[1]]===undefined)process.env[m[1]]=m[2].replace(/^(['"])(.*)\1$/,'$2')}}catch{}
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),zlib=require('zlib');
-const PORT=+process.env.PORT||3000,GEN=!process.env.ADMIN_PASSWORD,PASS=process.env.ADMIN_PASSWORD||crypto.randomBytes(9).toString('base64url');
+const PORT=+process.env.PORT||3000;
 const DIR=path.join(__dirname,'data'),DBF=path.join(DIR,'db.json');
 // Support both layouts: files in /public or directly in the project root.
 const PUB=fs.existsSync(path.join(__dirname,'public'))?path.join(__dirname,'public'):__dirname;
@@ -17,8 +17,6 @@ let tm;const flush=()=>{clearTimeout(tm);try{fs.writeFileSync(DBF+'.tmp',JSON.st
 const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
 ['SIGINT','SIGTERM'].forEach(s=>process.on(s,()=>{flush();process.exit(0)}));
 
-const tokens=new Map(),fails={},TTL=12*36e5;
-setInterval(()=>{const n=Date.now();for(const[k,v]of tokens)if(v<n)tokens.delete(k)},6e5).unref();
 const J=(res,c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o))};
 const body=req=>new Promise(resolve=>{
  let raw='',tooBig=false,done=false;
@@ -59,7 +57,6 @@ const file=(req,res,f,h={})=>{try{const st=fs.statSync(f);let c=fcache.get(f);
  res.writeHead(200,hd);res.end(c.buf)}catch{res.writeHead(404);res.end('Not found')}};
 const ip=req=>process.env.TRUST_PROXY?String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket.remoteAddress:req.socket.remoteAddress;
 const rl={};setInterval(()=>{for(const k in rl)delete rl[k]},6e4).unref();const limited=req=>(rl[ip(req)]=(rl[ip(req)]||0)+1)>240;
-const safeEq=(a,b)=>{const x=crypto.createHash('sha256').update(String(a)).digest(),y=crypto.createHash('sha256').update(String(b)).digest();return crypto.timingSafeEqual(x,y)};
 const httpsUrl=u=>{try{const z=new URL(String(u||'').trim());return z.protocol==='https:'||z.protocol==='http:'?z.href:''}catch{return ''}};
 
 /* ---------- URL templates, subtitles, quality variants ---------- */
@@ -144,7 +141,7 @@ http.createServer(async(req,res)=>{try{
   if(!allowed(ref,req)){res.writeHead(403,{'Content-Type':'text/html; charset=utf-8'});return res.end('<body style="background:#000;color:#fff;font:16px sans-serif;display:grid;place-items:center;height:100vh;margin:0">This domain is not allowed to use this player.</body>')}
   const h={};if(db.domains.mode==='allow'&&db.domains.list.length)h['Content-Security-Policy']="frame-ancestors 'self' "+db.domains.list.map(d=>`https://${d} https://*.${d}`).join(' ');
   return file(req,res,path.join(PUB,'player.html'),h)}
- if(p.startsWith('/api/')&&!p.startsWith('/api/admin/')&&limited(req))return J(res,429,{error:'rate_limited'});
+ if(p.startsWith('/api/')&&limited(req))return J(res,429,{error:'rate_limited'});
  if(p.startsWith('/api/v1/'))return v1(req,res,p,q);
  if(p==='/api/discover'&&m==='GET'){
   const type=q.get('type')==='tv'?'tv':'movie';
@@ -168,39 +165,12 @@ http.createServer(async(req,res)=>{try{
   return J(res,200,{branding:db.settings.branding,title:(f.find(x=>x.title)||{}).title||(meta&&meta.title)||'',meta,intro:it?[it.introStart,it.introEnd]:null,next,
    sources:f.map(x=>({label:x.label,kind:x.kind,url:fill(x.url,id,s,e),subtitle:x.subtitle?fill(x.subtitle,id,s,e):'',subtitles:(x.subtitles||[]).map(z=>({label:z.label,lang:z.lang,url:fill(z.url,id,s,e)})),variants:(x.variants||[]).map(v=>({label:v.label,url:fill(v.url,id,s,e)}))}))})}
  if(p==='/api/event'&&m==='POST'){const b=await body(req);if(['play','error'].includes(b.ev))log(b.ev,String(b.ref||'').slice(0,300),String(b.media||'').slice(0,80));return J(res,200,{ok:1})}
- if(p==='/api/admin/login'&&m==='POST'){
-  const ipa=ip(req);
-  if((fails[ipa]||0)>=8)return J(res,429,{ok:false,error:'Too many attempts. Try again in 10 minutes.'});
-  const b=await body(req),password=String(b.password??b.pass??'');
-  if(safeEq(password,PASS)){
-   const t=crypto.randomBytes(32).toString('hex');
-   tokens.set(t,Date.now()+TTL);fails[ipa]=0;
-   return J(res,200,{ok:true,token:t,accessToken:t,sessionToken:t,expiresIn:TTL});
-  }
-  fails[ipa]=(fails[ipa]||0)+1;
-  setTimeout(()=>{fails[ipa]=Math.max(0,(fails[ipa]||0)-1)},6e5);
-  return J(res,401,{ok:false,error:'Wrong password'});
- }
- if(p.startsWith('/api/admin/')){const tk=req.headers['x-token'],ex=tokens.get(tk);if(!ex||ex<Date.now()){tokens.delete(tk);return J(res,401,{error:'unauthorized'})}
-  const b=m==='GET'||m==='DELETE'?{}:await body(req);
-  if(p==='/api/admin/data')return J(res,200,{sources:db.sources,domains:db.domains,settings:safeSet()});
-  if(p==='/api/admin/tmdb'&&m==='GET'){if(!tkey())return J(res,400,{error:'Add your TMDB API key in Settings first'});const d=await metaFor(q.get('type'),q.get('id'));return d?J(res,200,d):J(res,404,{error:'Not found on TMDB'})}
-  if(p==='/api/admin/stats')return J(res,200,stats());
-  if(p==='/api/admin/sources'&&m==='POST'){const s=clean(b);if(!s.id||!s.url)return J(res,400,{error:'ID and a valid http(s) URL are required'});db.sources.push(s);save();return J(res,200,s)}
-  if(p==='/api/admin/import'&&m==='POST'){const a=(Array.isArray(b.sources)?b.sources:[]).map(x=>clean(x||{})).filter(s=>s.id&&s.url);db.sources.push(...a);save();return J(res,200,{added:a.length})}
-  if((r=p.match(/^\/api\/admin\/sources\/(\w+)$/))){const i=db.sources.findIndex(x=>x.uid===r[1]);if(i<0)return J(res,404,{error:'not found'});
-   if(m==='DELETE')db.sources.splice(i,1);else db.sources[i]=clean(Object.assign({},db.sources[i],b,{uid:db.sources[i].uid}),true);save();return J(res,200,{ok:1})}
-  if(p==='/api/admin/domains'&&m==='PUT'){const l=(Array.isArray(b.list)?b.list:[]).map(x=>host(/^https?:\/\//i.test(String(x).trim())?String(x).trim():'https://'+String(x).trim())).filter((x,i,a)=>x&&a.indexOf(x)===i);
-   db.domains={mode:['off','allow','block'].includes(b.mode)?b.mode:'off',list:l};save();return J(res,200,db.domains)}
-  if(p==='/api/admin/settings'&&m==='PUT'){db.settings.branding=String(b.branding||'VidPro').trim().slice(0,40)||'VidPro';if(typeof b.tmdbKey==='string'&&b.tmdbKey.trim())db.settings.tmdbKey=b.tmdbKey.trim();if(b.clearTmdb)db.settings.tmdbKey='';if(typeof b.lang==='string'&&/^[a-z]{2}(-[A-Z]{2})?$/.test(b.lang.trim()))db.settings.lang=b.lang.trim();tc.clear();save();
-   let ok=null;if(tkey()){try{await tmdb('/configuration');ok=true}catch{ok=false}}return J(res,200,Object.assign(safeSet(),{tmdbOk:ok}))}
-  if(p==='/api/admin/clear-events'&&m==='POST'){db.events=[];save();return J(res,200,{ok:1})}
-  return J(res,404,{error:'not found'})}
+ // Admin interface and management API have been removed. Existing saved sources remain available to playback.
+ if(p==='/admin'||p.startsWith('/api/admin/')){res.writeHead(404);return res.end('Not found')}
  const sec={'X-Frame-Options':'SAMEORIGIN','Referrer-Policy':'strict-origin-when-cross-origin','X-Content-Type-Options':'nosniff'};
  if(['/','/demo','/docs','/library'].includes(p))return file(req,res,path.join(PUB,'index.html'),sec);
- if(p==='/admin')return file(req,res,path.join(PUB,'admin.html'),{'X-Frame-Options':'DENY'});
  let rel;try{rel=decodeURIComponent(p)}catch{rel=''}
  const f=path.join(PUB,path.normalize(rel));
  if(rel&&!rel.includes('\0')&&f.startsWith(PUB+path.sep)&&isPublic(path.relative(PUB,f))&&fs.existsSync(f)&&fs.statSync(f).isFile())return MEDIA.has(path.extname(f))?stream(req,res,f):file(req,res,f,sec);
  res.writeHead(404);res.end('Not found')
-}catch(e){console.error(e);try{J(res,500,{error:'server_error'})}catch{}}}).listen(PORT,()=>{console.log(`VidPro: http://localhost:${PORT}  |  Admin: /admin`);if(GEN)console.warn('[admin] ADMIN_PASSWORD is not set. Temporary password for this run: '+PASS+'  (set ADMIN_PASSWORD to keep one)');if(!tkey())console.warn('[tmdb] No TMDB key yet. Set TMDB_API_KEY or add it in Admin > Settings.')});
+}catch(e){console.error(e);try{J(res,500,{error:'server_error'})}catch{}}}).listen(PORT,()=>{console.log(`VidPro: http://localhost:${PORT}`);if(!tkey())console.warn('[tmdb] No TMDB key yet. Set TMDB_API_KEY in your hosting environment.')});
