@@ -1,14 +1,10 @@
 {
-  "name": "vidpro",
+  "name": "playerhub",
   "version": "1.0.0",
-  "description": "VidPro embeddable video player platform",
+  "description": "Embeddable video player with TMDB metadata, multi-source selection and a developer API",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=18"
-  },
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
   "license": "UNLICENSED",
   "private": true
 }
