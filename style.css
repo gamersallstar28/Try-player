@@ -479,3 +479,20 @@ main{padding-top:8px!important}
   .art-grid.poster-motion{gap:9px!important}
   .video-row{grid-auto-columns:154px!important;gap:13px!important}
 }
+
+
+/* Final spacing fix: horizontal lane gaps match vertical poster-card gaps. */
+.art-grid.poster-motion{
+  column-gap:10px!important;
+}
+.poster-track{
+  gap:10px!important;
+}
+@media(max-width:850px){
+  .art-grid.poster-motion{column-gap:8px!important}
+  .poster-track{gap:8px!important}
+}
+@media(max-width:560px){
+  .art-grid.poster-motion{column-gap:6px!important}
+  .poster-track{gap:6px!important}
+}
