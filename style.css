@@ -547,3 +547,12 @@ main{padding-top:8px!important}
     box-sizing:border-box!important;
   }
 }
+
+/* Clean presentation requested: remove the glow panel behind the poster lanes
+   and the framed background around the inline Documentation section. */
+.art-glow{display:none!important}
+.docs-inline{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
