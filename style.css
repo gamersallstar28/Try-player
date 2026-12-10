@@ -604,3 +604,17 @@ main{padding-top:8px!important}
 
 /* Mobile poster lane spacing: match the 6px vertical card gap. */
 @media(max-width:560px){.art-grid.poster-motion{column-gap:6px!important}}
+
+
+/* Mobile-only: make the horizontal gap between the three poster lanes
+   exactly match the vertical gap between poster cards in each lane. */
+@media (max-width:560px){
+  .art-grid.poster-motion{
+    column-gap:6px!important;
+    row-gap:0!important;
+  }
+  .poster-track .poster-sequence{
+    gap:6px!important;
+    padding-bottom:6px!important;
+  }
+}
