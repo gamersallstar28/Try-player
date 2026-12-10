@@ -162,21 +162,8 @@ http.createServer(async(req,res)=>{try{
  if(p==='/api/sources'&&m==='GET'){const ref=q.get('ref')||req.headers.referer||'';if(!allowed(ref,req))return J(res,403,{error:'domain_not_allowed'});
   const t=q.get('type'),id=q.get('id');if(!['movie','tv','anime'].includes(t)||!id)return J(res,400,{error:'bad_request',sources:[]});const s=q.get('season')||'',e=q.get('episode')||'';log('load',ref,`${t}/${id}${s?'/'+s:''}${e?'/'+e:''}`);
   const f=find(t,id,s,e),it=f.find(x=>x.introEnd>x.introStart),[meta,next]=await Promise.all([metaFor(t,id),nextFor(t,id,s,e)]);
-  // VidPro external playback providers: VidStuck first for movies/TV, VidLink fallback; VidLink only for anime.
-  const enc=encodeURIComponent, providerSources=[];
-  if(t==='movie'){
-   providerSources.push({label:'VidStuck',kind:'iframe',url:'https://vidstuck.st/embed/movie/'+enc(id)+'?branding=VidPro'});
-   providerSources.push({label:'VidLink',kind:'iframe',url:'https://vidlink.pro/movie/'+enc(id)+'?primaryColor=63b8bc&icons=default&title=true&poster=true'});
-  } else if(t==='tv'){
-   const ss=enc(s||'1'),ee=enc(e||'1');
-   providerSources.push({label:'VidStuck',kind:'iframe',url:'https://vidstuck.st/embed/tv/'+enc(id)+'/'+ss+'/'+ee+'?branding=VidPro&nextEpisode=true'});
-   providerSources.push({label:'VidLink',kind:'iframe',url:'https://vidlink.pro/tv/'+enc(id)+'/'+ss+'/'+ee+'?primaryColor=63b8bc&icons=default&title=true&poster=true&nextbutton=true'});
-  } else if(t==='anime'){
-   const ep=enc(e||s||'1'),dub=['sub','dub'].includes((q.get('subOrDub')||'').toLowerCase())?(q.get('subOrDub')||'sub').toLowerCase():'sub';
-   providerSources.push({label:'VidLink',kind:'iframe',url:'https://vidlink.pro/anime/'+enc(id)+'/'+ep+'/'+dub+'?fallback=true&primaryColor=63b8bc&icons=default'});
-  }
-  const selectedSources=providerSources.length?providerSources:f.map(x=>({label:x.label,kind:x.kind,url:fill(x.url,id,s,e),subtitle:x.subtitle?fill(x.subtitle,id,s,e):'',subtitles:(x.subtitles||[]).map(z=>({label:z.label,lang:z.lang,url:fill(z.url,id,s,e)})),variants:(x.variants||[]).map(v=>({label:v.label,url:fill(v.url,id,s,e)}))}));
-  return J(res,200,{branding:db.settings.branding,title:(f.find(x=>x.title)||{}).title||(meta&&meta.title)||'',meta,intro:it?[it.introStart,it.introEnd]:null,next,sources:selectedSources,providerMode:'automatic-fallback'})}
+  return J(res,200,{branding:db.settings.branding,title:(f.find(x=>x.title)||{}).title||(meta&&meta.title)||'',meta,intro:it?[it.introStart,it.introEnd]:null,next,
+   sources:f.map(x=>({label:x.label,kind:x.kind,url:fill(x.url,id,s,e),subtitle:x.subtitle?fill(x.subtitle,id,s,e):'',subtitles:(x.subtitles||[]).map(z=>({label:z.label,lang:z.lang,url:fill(z.url,id,s,e)})),variants:(x.variants||[]).map(v=>({label:v.label,url:fill(v.url,id,s,e)}))}))})}
  if(p==='/api/event'&&m==='POST'){const b=await body(req);if(['play','error'].includes(b.ev))log(b.ev,String(b.ref||'').slice(0,300),String(b.media||'').slice(0,80));return J(res,200,{ok:1})}
  // Admin interface and management API have been removed. Existing saved sources remain available to playback.
  if(p==='/admin'||p.startsWith('/api/admin/')){res.writeHead(404);return res.end('Not found')}
