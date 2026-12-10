@@ -127,78 +127,79 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
    track.innerHTML=`<div class="poster-sequence">${cards}</div><div class="poster-sequence" aria-hidden="true">${cards}</div>`;
   });
   host.classList.add('is-loaded');
-  /* Reliable mobile poster motion: use Web Animations instead of a perpetual
-     requestAnimationFrame loop (iOS may throttle rAF during tab/app transitions).
-     Desktop retains the original CSS keyframes. */
-  if(window.matchMedia('(max-width: 850px)').matches){
-   const durations=[46000,53000,49000];
-   const mobileMotions=[];
-   const startMobileMotions=(preserveProgress=false)=>{
-    lanes.forEach((track,index)=>{
-     if(!track || !track.isConnected)return;
-     const previous=mobileMotions[index];
-     const oldTime=previous&&Number.isFinite(previous.currentTime)?previous.currentTime:0;
-     const progress=preserveProgress?((oldTime%durations[index])/durations[index]):0;
-     if(previous){previous.cancel();mobileMotions[index]=null;}
-     const distance=track.scrollHeight/2;
-     if(!Number.isFinite(distance)||distance<=0)return;
-     track.style.animation='none';
-     track.style.webkitAnimation='none';
-     track.style.transform='translate3d(0,0,0)';
-     const from=index===1?-distance:0;
-     const to=index===1?0:-distance;
-     if(typeof track.animate==='function'){
-      mobileMotions[index]=track.animate(
-       [{transform:`translate3d(0,${from}px,0)`},{transform:`translate3d(0,${to}px,0)`}],
-       {duration:durations[index],iterations:Infinity,easing:'linear'}
-      );
-      if(preserveProgress)mobileMotions[index].currentTime=progress*durations[index];
-      if(document.visibilityState==='hidden')mobileMotions[index].pause();
-     }
-    });
-   };
-   const resumeMobileMotions=()=>{
-    let needsRestart=false;
-    mobileMotions.forEach(motion=>{
-     if(!motion)return;
-     try{if(motion.playState==='idle'||motion.playState==='finished')needsRestart=true;else motion.play();}
-     catch(_){needsRestart=true;}
-    });
-    if(needsRestart)startMobileMotions(true);
-   };
-   /* Wait for layout, then initialize; retry if Safari reports zero height. */
-   requestAnimationFrame(()=>requestAnimationFrame(startMobileMotions));
-   document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='hidden')mobileMotions.forEach(motion=>motion&&motion.pause());
-    else resumeMobileMotions();
+  /* One measured, pixel-perfect conveyor for desktop and mobile.
+     * Measure ONE sequence (not half the whole track): this avoids drift or
+     * missing-card seams caused by percentage/scrollHeight rounding. */
+  const durations=[46000,53000,49000];
+  const motions=[];
+  const startMotions=(preserveProgress=false)=>{
+   lanes.forEach((track,index)=>{
+    if(!track || !track.isConnected)return;
+    const sequence=track.querySelector('.poster-sequence');
+    if(!sequence)return;
+    const previous=motions[index];
+    const oldTime=previous&&Number.isFinite(previous.currentTime)?previous.currentTime:0;
+    const progress=preserveProgress?((oldTime%durations[index])/durations[index]):0;
+    if(previous){previous.cancel();motions[index]=null;}
+    const distance=sequence.getBoundingClientRect().height;
+    if(!Number.isFinite(distance)||distance<=0)return;
+    /* Disable CSS keyframes so only this exact measured distance controls it. */
+    track.style.animation='none';
+    track.style.webkitAnimation='none';
+    track.style.transform='translate3d(0,0,0)';
+    const from=index===1?-distance:0;
+    const to=index===1?0:-distance;
+    if(typeof track.animate==='function'){
+     const motion=track.animate(
+      [{transform:`translate3d(0,${from}px,0)`},{transform:`translate3d(0,${to}px,0)`}],
+      {duration:durations[index],iterations:Infinity,easing:'linear'}
+     );
+     if(preserveProgress)motion.currentTime=progress*durations[index];
+     if(document.visibilityState==='hidden')motion.pause();
+     motions[index]=motion;
+    }
    });
-   window.addEventListener('pageshow',resumeMobileMotions);
-   /* Mobile browsers can emit resize events when the address bar changes or
-      the user taps the page. Do not rebuild the loop for those events.
-      Only re-measure on an actual device orientation change, keeping progress. */
-   window.addEventListener('orientationchange',()=>{
-    clearTimeout(window.__posterMotionOrientation);
-    window.__posterMotionOrientation=setTimeout(()=>startMobileMotions(true),250);
-   },{passive:true});
-   /* Older iOS versions without Element.animate use a visibility-aware rAF fallback. */
-   if(!lanes.every(track=>track&&typeof track.animate==='function')){
-    const starts=[0,0,0];let last=0;
-    const fallback=(now)=>{
-     if(document.visibilityState==='visible'){
-      if(!last)last=now;
-      const delta=Math.min(now-last,100);last=now;
-      lanes.forEach((track,index)=>{
-       if(!track||!track.isConnected)return;
-       const distance=track.scrollHeight/2;if(distance<=0)return;
-       starts[index]=(starts[index]+delta/durations[index])%1;
-       const progress=starts[index],offset=index===1?-distance+(distance*progress):-distance*progress;
-       track.style.transform=`translate3d(0,${offset}px,0)`;
-      });
-     }else last=0;
-     requestAnimationFrame(fallback);
-    };
+  };
+  const resumeMotions=()=>{
+   let needsRestart=false;
+   motions.forEach(motion=>{
+    if(!motion)return;
+    try{if(motion.playState==='idle'||motion.playState==='finished')needsRestart=true;else motion.play();}
+    catch(_){needsRestart=true;}
+   });
+   if(needsRestart)startMotions(true);
+  };
+  /* Wait until both duplicate sequences have their final layout dimensions. */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>startMotions(false)));
+  document.addEventListener('visibilitychange',()=>{
+   if(document.visibilityState==='hidden')motions.forEach(motion=>motion&&motion.pause());
+   else resumeMotions();
+  });
+  window.addEventListener('pageshow',resumeMotions);
+  window.addEventListener('orientationchange',()=>{
+   clearTimeout(window.__posterMotionOrientation);
+   window.__posterMotionOrientation=setTimeout(()=>startMotions(true),300);
+  },{passive:true});
+  /* Older browsers without Web Animations use the same measured pixel loop. */
+  if(!lanes.every(track=>track&&typeof track.animate==='function')){
+   const progress=[0,0,0];let last=0;
+   const fallback=(now)=>{
+    if(document.visibilityState==='visible'){
+     if(!last)last=now;
+     const delta=Math.min(now-last,100);last=now;
+     lanes.forEach((track,index)=>{
+      const sequence=track&&track.querySelector('.poster-sequence');
+      if(!sequence)return;
+      const distance=sequence.getBoundingClientRect().height;
+      if(!Number.isFinite(distance)||distance<=0)return;
+      progress[index]=(progress[index]+delta/durations[index])%1;
+      const offset=index===1?-distance*(1-progress[index]):-distance*progress[index];
+      track.style.transform=`translate3d(0,${offset}px,0)`;
+     });
+    }else last=0;
     requestAnimationFrame(fallback);
-   }
+   };
+   requestAnimationFrame(fallback);
   }
  }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
 })();
