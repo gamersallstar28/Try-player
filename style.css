@@ -600,3 +600,7 @@ main{padding-top:8px!important}
 @media(max-width:560px){
   .poster-track .poster-sequence{gap:6px;padding-bottom:6px}
 }
+
+
+/* Mobile poster lane spacing: match the 6px vertical card gap. */
+@media(max-width:560px){.art-grid.poster-motion{column-gap:6px!important}}
