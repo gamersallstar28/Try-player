@@ -664,3 +664,11 @@ main{padding-top:8px!important}
   filter:brightness(1);
 }
 
+
+
+/* V17: slightly smaller, more refined hero eyebrow label. */
+.hero-copy > .eyebrow{
+  font-size:10px;
+  letter-spacing:.14em;
+}
+
