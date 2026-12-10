@@ -107,7 +107,7 @@ $('c3').textContent=`window.addEventListener('message', (e) => {\n  if (e.data.t
 
 fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)'}).catch(()=>{});
 
-/* Hero poster conveyor: three independently moving vertical TMDB poster lanes. */
+/* Reliable endless poster conveyor: one pixel-based RAF loop for all lanes. */
 (async function heroPosters(){
  const host=$('heroPosterMotion');
  const showMessage=(message)=>{let n=host.querySelector('.motion-message');if(!n){n=document.createElement('div');n.className='motion-message';host.appendChild(n)}n.textContent=message};
@@ -122,86 +122,55 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
   lanes.forEach((track,lane)=>{
    const picks=all.filter((_,i)=>i%3===lane);if(!picks.length)return;
    const cards=picks.map(x=>`<article class="motion-poster" role="img" aria-label="${esc(x.title)} poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')"><span class="motion-title">${esc(x.title)}<small>${x.kind}</small></span></article>`).join('');
-   /* Two identical, separately measured sequences make the loop seam exact.
-      The track itself has zero gap, so -50% equals precisely one full sequence. */
+   // The second sequence is an exact copy. The sequence includes its trailing gap,
+   // so moving by exactly one measured sequence height creates a seamless join.
    track.innerHTML=`<div class="poster-sequence">${cards}</div><div class="poster-sequence" aria-hidden="true">${cards}</div>`;
   });
   host.classList.add('is-loaded');
-  /* One measured, pixel-perfect conveyor for desktop and mobile.
-     * Measure ONE sequence (not half the whole track): this avoids drift or
-     * missing-card seams caused by percentage/scrollHeight rounding. */
-  const durations=[46000,53000,49000];
-  const motions=[];
-  const startMotions=(preserveProgress=false)=>{
-   lanes.forEach((track,index)=>{
-    if(!track || !track.isConnected)return;
-    const sequence=track.querySelector('.poster-sequence');
-    if(!sequence)return;
-    const previous=motions[index];
-    const oldTime=previous&&Number.isFinite(previous.currentTime)?previous.currentTime:0;
-    const progress=preserveProgress?((oldTime%durations[index])/durations[index]):0;
-    if(previous){previous.cancel();motions[index]=null;}
-    const distance=sequence.getBoundingClientRect().height;
-    if(!Number.isFinite(distance)||distance<=0)return;
-    /* Disable CSS keyframes so only this exact measured distance controls it. */
-    track.style.animation='none';
-    track.style.webkitAnimation='none';
-    track.style.transform='translate3d(0,0,0)';
-    const from=index===1?-distance:0;
-    const to=index===1?0:-distance;
-    if(typeof track.animate==='function'){
-     const motion=track.animate(
-      [{transform:`translate3d(0,${from}px,0)`},{transform:`translate3d(0,${to}px,0)`}],
-      {duration:durations[index],iterations:Infinity,easing:'linear'}
-     );
-     if(preserveProgress)motion.currentTime=progress*durations[index];
-     if(document.visibilityState==='hidden')motion.pause();
-     motions[index]=motion;
-    }
+  const durations=[44000,51000,47000]; // slightly faster than V10
+  const state=lanes.map((track,index)=>({track,index,distance:0,progress:0,speed:0}));
+  let raf=0,last=0,visible=document.visibilityState!=='hidden';
+  const measure=()=>{
+   state.forEach(s=>{
+    const seq=s.track&&s.track.querySelector('.poster-sequence');if(!seq)return;
+    const next=seq.getBoundingClientRect().height;
+    if(!Number.isFinite(next)||next<=0)return;
+    // Keep the same fractional point in the sequence if responsive layout changes.
+    const fraction=s.distance>0?s.progress/s.distance:0;
+    s.distance=next;s.progress=((fraction%1)+1)%1*next;s.speed=next/(durations[s.index]/1000);
+    s.track.style.animation='none';s.track.style.webkitAnimation='none';
+    s.track.style.transition='none';s.track.style.willChange='transform';
+   });
+   paint();
+  };
+  const paint=()=>{
+   state.forEach(s=>{
+    if(!s.track||!s.distance)return;
+    // Lane two travels down; lanes one and three travel up.
+    const y=s.index===1?-s.distance+s.progress:-s.progress;
+    s.track.style.transform=`translate3d(0,${y}px,0)`;
    });
   };
-  const resumeMotions=()=>{
-   let needsRestart=false;
-   motions.forEach(motion=>{
-    if(!motion)return;
-    try{if(motion.playState==='idle'||motion.playState==='finished')needsRestart=true;else motion.play();}
-    catch(_){needsRestart=true;}
-   });
-   if(needsRestart)startMotions(true);
+  const tick=(now)=>{
+   raf=0;
+   if(!visible)return;
+   if(!last)last=now;
+   const dt=Math.min((now-last)/1000,0.05);last=now;
+   state.forEach(s=>{if(s.distance>0)s.progress=(s.progress+s.speed*dt)%s.distance;});
+   paint();
+   raf=requestAnimationFrame(tick);
   };
-  /* Wait until both duplicate sequences have their final layout dimensions. */
-  requestAnimationFrame(()=>requestAnimationFrame(()=>startMotions(false)));
-  document.addEventListener('visibilitychange',()=>{
-   if(document.visibilityState==='hidden')motions.forEach(motion=>motion&&motion.pause());
-   else resumeMotions();
-  });
-  window.addEventListener('pageshow',resumeMotions);
-  window.addEventListener('orientationchange',()=>{
-   clearTimeout(window.__posterMotionOrientation);
-   window.__posterMotionOrientation=setTimeout(()=>startMotions(true),300);
-  },{passive:true});
-  /* Older browsers without Web Animations use the same measured pixel loop. */
-  if(!lanes.every(track=>track&&typeof track.animate==='function')){
-   const progress=[0,0,0];let last=0;
-   const fallback=(now)=>{
-    if(document.visibilityState==='visible'){
-     if(!last)last=now;
-     const delta=Math.min(now-last,100);last=now;
-     lanes.forEach((track,index)=>{
-      const sequence=track&&track.querySelector('.poster-sequence');
-      if(!sequence)return;
-      const distance=sequence.getBoundingClientRect().height;
-      if(!Number.isFinite(distance)||distance<=0)return;
-      progress[index]=(progress[index]+delta/durations[index])%1;
-      const offset=index===1?-distance*(1-progress[index]):-distance*progress[index];
-      track.style.transform=`translate3d(0,${offset}px,0)`;
-     });
-    }else last=0;
-    requestAnimationFrame(fallback);
-   };
-   requestAnimationFrame(fallback);
-  }
- }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load TMDB posters. Check Render → Environment → TMDB_API_KEY, then redeploy.');host.classList.add('motion-fallback')}
+  const start=()=>{if(!visible||raf)return;last=0;raf=requestAnimationFrame(tick)};
+  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;last=0};
+  // Measure only after the new cards have entered layout.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{measure();start()}));
+  const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>measure()):null;
+  if(resizeObserver)state.forEach(s=>{if(s.track){const seq=s.track.querySelector('.poster-sequence');if(seq)resizeObserver.observe(seq)}});
+  document.addEventListener('visibilitychange',()=>{visible=document.visibilityState!=='hidden';if(visible){measure();start()}else stop()});
+  window.addEventListener('pageshow',()=>{visible=document.visibilityState!=='hidden';measure();start()});
+  window.addEventListener('orientationchange',()=>setTimeout(measure,250),{passive:true});
+  window.addEventListener('resize',()=>{clearTimeout(window.__posterLoopMeasure);window.__posterLoopMeasure=setTimeout(measure,120)},{passive:true});
+ }catch(e){console.error('PlayerHub hero TMDB posters failed:',e);showMessage('Cannot load movie posters right now. Please refresh the page.')}
 })();
 /* Poster lanes run automatically; click-to-pause controls removed. */
 /* library */
