@@ -618,3 +618,27 @@ main{padding-top:8px!important}
     padding-bottom:6px!important;
   }
 }
+
+
+/* V14: keep mobile poster cards at their existing 105px size and remove
+   the extra apparent lane spacing caused by 1fr columns wider than the cards. */
+@media (max-width:560px){
+  .art-grid.poster-motion{
+    width:min(100%,327px)!important;
+    max-width:327px!important;
+    grid-template-columns:repeat(3,minmax(0,105px))!important;
+    column-gap:6px!important;
+    row-gap:0!important;
+    justify-content:start!important;
+  }
+  .art-grid.poster-motion .poster-lane{
+    width:105px!important;
+    min-width:0!important;
+  }
+  .art-grid.poster-motion .motion-poster{
+    width:100%!important;
+    max-width:none!important;
+    margin-inline:0!important;
+  }
+}
+
