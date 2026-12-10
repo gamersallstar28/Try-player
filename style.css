@@ -672,23 +672,3 @@ main{padding-top:8px!important}
   letter-spacing:.14em;
 }
 
-
-/* V22 — center the complete desktop homepage composition as one unit.
-   This aligns the branding/content and the Documentation + poster column
-   within equal outer page margins. Poster sizing and motion are untouched. */
-@media (min-width:851px){
-  main{
-    width:calc(100% - 48px)!important;
-    max-width:1240px!important;
-    padding-left:0!important;
-    padding-right:0!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-  }
-  #home .hero-grid{
-    width:100%!important;
-    max-width:1160px!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-  }
-}
