@@ -696,3 +696,46 @@ main{padding-top:8px!important}
     margin-right:auto!important;
   }
 }
+
+
+/* V20: center the moving poster wall in the full viewport.
+   Keep the text column and all locked poster styling/animation untouched. */
+@media (min-width:851px){
+  .hero-art{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+  }
+  .hero-art > .art-grid.poster-motion{
+    align-self:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
+
+
+
+/* V21: center the COMPLETE first-page composition (branding + copy + docs + poster wall)
+   as one unit inside the viewport. Desktop only; preserve all mobile layout rules. */
+@media (min-width:851px){
+  main{
+    width:calc(100% - 48px)!important;
+    max-width:1240px!important;
+    box-sizing:border-box!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .hero-grid{
+    width:100%!important;
+    max-width:1160px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    box-sizing:border-box!important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  }
+  .hero-copy,
+  .hero-art{
+    min-width:0!important;
+  }
+}
+
