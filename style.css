@@ -642,3 +642,14 @@ main{padding-top:8px!important}
   }
 }
 
+
+
+/* V15: center the fixed-width three-column poster grid on mobile. */
+@media (max-width:560px){
+  .art-grid.poster-motion{
+    margin-left:auto!important;
+    margin-right:auto!important;
+    justify-content:center!important;
+  }
+}
+
