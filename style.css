@@ -653,3 +653,14 @@ main{padding-top:8px!important}
   }
 }
 
+
+
+/* V16: subtly dim only the two outer poster lanes so the center lane stands out. */
+#heroPosterMotion > .poster-lane.lane-one,
+#heroPosterMotion > .poster-lane.lane-three{
+  filter:brightness(.68);
+}
+#heroPosterMotion > .poster-lane.lane-two{
+  filter:brightness(1);
+}
+
