@@ -673,69 +673,22 @@ main{padding-top:8px!important}
 }
 
 
-
-/* V18: center the complete desktop hero composition within the page.
-   Mobile/tablet layout and all locked poster visuals remain unchanged. */
-@media (min-width:851px){
-  .hero-grid{
-    width:min(100%,1120px);
-    margin-left:auto!important;
-    margin-right:auto!important;
-  }
-}
-
-
-/* V19: center the complete desktop hero composition as one unit.
-   This changes only the outer left/right whitespace, not poster dimensions or motion. */
-@media (min-width:851px){
-  main{box-sizing:border-box!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}
-  .hero-grid{
-    width:100%!important;
-    max-width:1120px!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-  }
-}
-
-
-/* V20: center the moving poster wall in the full viewport.
-   Keep the text column and all locked poster styling/animation untouched. */
-@media (min-width:851px){
-  .hero-art{
-    display:flex!important;
-    align-items:center!important;
-    justify-content:flex-start!important;
-  }
-  .hero-art > .art-grid.poster-motion{
-    align-self:center!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-  }
-}
-
-
-
-/* V21: center the COMPLETE first-page composition (branding + copy + docs + poster wall)
-   as one unit inside the viewport. Desktop only; preserve all mobile layout rules. */
+/* V22 — center the complete desktop homepage composition as one unit.
+   This aligns the branding/content and the Documentation + poster column
+   within equal outer page margins. Poster sizing and motion are untouched. */
 @media (min-width:851px){
   main{
     width:calc(100% - 48px)!important;
     max-width:1240px!important;
-    box-sizing:border-box!important;
+    padding-left:0!important;
+    padding-right:0!important;
     margin-left:auto!important;
     margin-right:auto!important;
   }
-  .hero-grid{
+  #home .hero-grid{
     width:100%!important;
     max-width:1160px!important;
     margin-left:auto!important;
     margin-right:auto!important;
-    box-sizing:border-box!important;
-    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
-  }
-  .hero-copy,
-  .hero-art{
-    min-width:0!important;
   }
 }
-
