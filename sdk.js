@@ -1,11 +1,11 @@
-/*! PlayerHub SDK — embed the player, listen to events, control playback, call the metadata API.
+/*! VidPro SDK — embed the player, listen to events, control playback, call the metadata API.
  *
  *   <script src="https://YOURDOMAIN/sdk.js"></script>
- *   const p = PlayerHub.embed('#player', { type: 'tv', id: 1399, season: 1, episode: 1, color: 'e50914' });
+ *   const p = VidPro.embed('#player', { type: 'tv', id: 1399, season: 1, episode: 1, color: 'e50914' });
  *   p.on('time', ({ t, d }) => console.log(t, d));
  *   p.episode(1, 2);
  *
- *   const api = PlayerHub.api();            // uses the host this script was loaded from
+ *   const api = VidPro.api();            // uses the host this script was loaded from
  *   api.search('breaking bad').then(console.log);
  */
 (function (g) {
@@ -34,8 +34,8 @@
   /** Create the iframe inside `target` (selector or element) and return a controller. */
   function embed(target, o) {
     var el = typeof target === 'string' ? document.querySelector(target) : target;
-    if (!el) throw new Error('PlayerHub: target not found');
-    if (!o || o.id === undefined) throw new Error('PlayerHub: "id" is required');
+    if (!el) throw new Error('VidPro: target not found');
+    if (!o || o.id === undefined) throw new Error('VidPro: "id" is required');
     var host = (o.host || ORIGIN).replace(/\/$/, '');
     var f = document.createElement('iframe');
     f.src = url(o);
@@ -95,5 +95,5 @@
     };
   }
 
-  g.PlayerHub = { embed: embed, url: url, api: api, origin: ORIGIN };
+  g.VidPro = { embed: embed, url: url, api: api, origin: ORIGIN };
 })(window);

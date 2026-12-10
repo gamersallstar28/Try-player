@@ -1,4 +1,4 @@
-# PlayerHub
+# VidPro
 
 Embeddable video player + developer API. No dependencies, Node.js 18+.
 
@@ -7,11 +7,11 @@ Embeddable video player + developer API. No dependencies, Node.js 18+.
 | Env var | Purpose |
 |---|---|
 | `PORT` | Default 3000 |
-| `PUBLIC_URL` | Public base URL used in API responses, e.g. `https://playerhub.com` |
+| `PUBLIC_URL` | Public base URL used in API responses, e.g. `https://vidpro.com` |
 | `TRUST_PROXY` | Set when behind Nginx/Caddy/Cloudflare so IPs and https are read from `X-Forwarded-*` |
 
 ## Content policy
-PlayerHub plays **only sources you add yourself**: your own videos, licensed content, public domain, Creative Commons. It does not scrape or resell third-party streams, and there is no built-in fallback to any outside streaming site. A title with no source shows its TMDB poster and a "no authorized source" screen.
+VidPro plays **only sources you add yourself**: your own videos, licensed content, public domain, Creative Commons. It does not scrape or resell third-party streams, and there is no built-in fallback to any outside streaming site. A title with no source shows its TMDB poster and a "no authorized source" screen.
 
 ## Universal embed URL
     /embed/movie/{tmdbId}
@@ -39,13 +39,13 @@ Autoplay, fullscreen, PiP, speed, HLS auto/manual quality, subtitle track menu, 
     GET /api/v1/availability/{type}/{id}?season=&episode=
     GET /api/v1/embed/{type}/{id}[/{s}/{e}]?color=…   -> { url, iframe }
 
-JS SDK: `<script src="https://YOURDOMAIN/sdk.js"></script>` then `PlayerHub.embed('#el', {type:'tv', id:1399, season:1, episode:1})`, with `.on('time'|'play'|'pause'|'ended'|'episode'|'nosource'|'ready', fn)`, `.play() .pause() .seek(s) .mute() .volume(v) .speed(x) .next() .episode(s,e) .server(n)`, and `PlayerHub.api().search(...)`.
+JS SDK: `<script src="https://YOURDOMAIN/sdk.js"></script>` then `VidPro.embed('#el', {type:'tv', id:1399, season:1, episode:1})`, with `.on('time'|'play'|'pause'|'ended'|'episode'|'nosource'|'ready', fn)`, `.play() .pause() .seek(s) .mute() .volume(v) .speed(x) .next() .episode(s,e) .server(n)`, and `VidPro.api().search(...)`.
 
 ## Deploy
 Any VPS/Render/Railway/Fly with persistent storage for `data/`. Put HTTPS in front (Caddy/Nginx/Cloudflare).
 
 
-## PlayerHub TMDB discovery cards
+## VidPro TMDB discovery cards
 
 The homepage now loads weekly trending movie and TV cards through the server endpoint `/api/discover`. TMDB credentials are read only by the Node.js server; they are never embedded in browser JavaScript.
 
