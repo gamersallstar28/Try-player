@@ -575,3 +575,25 @@ main{padding-top:8px!important}
     column-gap:5px!important;
   }
 }
+
+
+/* Seamless endless poster conveyor: each lane contains two identical sequences.
+   Keeping the track gap at zero makes its 50% travel distance exactly one set. */
+.poster-track{
+  gap:0!important;
+  animation-duration:46s!important;
+  animation-timing-function:linear!important;
+}
+.poster-track .poster-sequence{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  gap:8px;
+}
+.lane-two .poster-track{animation-duration:53s!important}
+.lane-three .poster-track{animation-duration:49s!important}
+@media(max-width:560px){
+  .poster-track .poster-sequence{gap:6px}
+}

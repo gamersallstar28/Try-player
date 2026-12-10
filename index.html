@@ -121,15 +121,17 @@ fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title
   const lanes=[host.querySelector('.lane-one .poster-track'),host.querySelector('.lane-two .poster-track'),host.querySelector('.lane-three .poster-track')];
   lanes.forEach((track,lane)=>{
    const picks=all.filter((_,i)=>i%3===lane);if(!picks.length)return;
-   const cards=[...picks,...picks].map(x=>`<article class="motion-poster" role="img" aria-label="${esc(x.title)} poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')"><span class="motion-title">${esc(x.title)}<small>${x.kind}</small></span></article>`).join('');
-   track.innerHTML=cards;
+   const cards=picks.map(x=>`<article class="motion-poster" role="img" aria-label="${esc(x.title)} poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')"><span class="motion-title">${esc(x.title)}<small>${x.kind}</small></span></article>`).join('');
+   /* Two identical, separately measured sequences make the loop seam exact.
+      The track itself has zero gap, so -50% equals precisely one full sequence. */
+   track.innerHTML=`<div class="poster-sequence">${cards}</div><div class="poster-sequence" aria-hidden="true">${cards}</div>`;
   });
   host.classList.add('is-loaded');
   /* Reliable mobile poster motion: use Web Animations instead of a perpetual
      requestAnimationFrame loop (iOS may throttle rAF during tab/app transitions).
      Desktop retains the original CSS keyframes. */
   if(window.matchMedia('(max-width: 850px)').matches){
-   const durations=[50000,58000,54000];
+   const durations=[46000,53000,49000];
    const mobileMotions=[];
    const startMobileMotions=(preserveProgress=false)=>{
     lanes.forEach((track,index)=>{
