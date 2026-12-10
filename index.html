@@ -61,8 +61,8 @@
 <section id="demo" hidden>
  <h1>Test your player</h1><p class="s" style="font-size:20px;margin:0">Configure your embed and preview it below.</p>
  <div class="panel"><h2>Configuration</h2><p class="s">Customize your player embed.</p>
-  <label for="type">Media Type</label><select id="type"><option value="movie" selected>Movie</option><option value="tv">TV Series</option><option value="anime">Anime</option></select>
-  <label for="cid" class="k">Content</label><input id="cid" value="sample" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <label for="type">Media Type</label><select id="type"><option value="movie">Movie</option><option value="tv" selected>TV Series</option><option value="anime">Anime</option></select>
+  <label for="cid" class="k">Content</label><input id="cid" value="demo1" autocapitalize="off" autocomplete="off" spellcheck="false">
   <div class="row" id="se" style="margin-top:14px"><input id="ss" inputmode="numeric" value="1" aria-label="Season"><input id="ee" inputmode="numeric" value="1" aria-label="Episode"></div>
   <hr><h3 class="k" style="margin-top:28px;font-size:20px">Parameters</h3>
   <label for="br">Branding</label><input id="br" placeholder="Default VidPro branding">
@@ -91,7 +91,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.datas
 
 function build(){const t=$('type').value,i=encodeURIComponent($('cid').value.trim()||'0');let u=O+'/embed/'+t+'/'+i;
  if(t==='tv')u+='/'+(+$('ss').value||1)+'/'+(+$('ee').value||1);if(t==='anime')u+='/'+(+$('ee').value||1);
- const q=new URLSearchParams(),v=e=>$(e).value.trim();q.set('demo','1');
+ const q=new URLSearchParams(),v=e=>$(e).value.trim();
  if(v('br'))q.set('branding',v('br'));if(v('ld')!=='2')q.set('loading',v('ld'));if(v('sv'))q.set('server',v('sv'));if($('bk').value==='False')q.set('back','false');
  if(v('sb'))q.set('subtitles',v('sb'));if(v('co'))q.set('color',v('co').replace('#',''));const s=q.toString();return u+(s?'?'+s:'')}
 function load(){const u=build();$('url').textContent=u;$('pv').hidden=false;$('pv').src=u;$('pv').scrollIntoView({behavior:'smooth',block:'center'})}

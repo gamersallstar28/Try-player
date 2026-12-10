@@ -66,28 +66,3 @@ Set `TMDB_API_KEY` in Render → your Web Service → Environment, then trigger 
 
 ## Poster animation tuning
 The hero TMDB poster lanes use continuous linear GPU-friendly translate3d motion: lane 1 takes 72 seconds per loop, lane 2 takes 88 seconds, and lane 3 takes 78 seconds. Decorative shine sweeps are slowed to 13–14 seconds. Reduced-motion preferences remain respected.
-
-
-## External playback providers (VidPro)
-
-VidPro now builds external provider embeds automatically:
-- Movies: VidStuck first, VidLink as fallback.
-- TV episodes: VidStuck first, VidLink as fallback.
-- Anime: VidLink (MAL ID, episode, and optional `subOrDub=sub|dub`).
-
-The provider pages are loaded inside the existing VidPro iframe player. For movie/TV, the player waits up to 30 seconds for a documented playback/progress message; if none arrives, it attempts the next provider. This is a best-effort fallback only: neither provider documentation guarantees a playback-error event, so a provider that loads but silently fails may not be detectable immediately. The timeout may also switch during unusually slow startup.
-
-Anime example:
-`/embed/anime/5/1/sub`
-
-TV example:
-`/embed/tv/1399/1/1`
-
-Movie example:
-`/embed/movie/299534`
-
-No admin dashboard or admin-management endpoints were added.
-
-
-### Demo sample video
-The landing page's **Try VidPro Player** demo uses the public Sintel MP4 sample directly (`https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4`). This demo preview does not call VidStuck or VidLink. Normal movie/TV/anime playback routes continue to use the configured provider behavior.
