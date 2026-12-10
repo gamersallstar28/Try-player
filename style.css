@@ -683,3 +683,16 @@ main{padding-top:8px!important}
     margin-right:auto!important;
   }
 }
+
+
+/* V19: center the complete desktop hero composition as one unit.
+   This changes only the outer left/right whitespace, not poster dimensions or motion. */
+@media (min-width:851px){
+  main{box-sizing:border-box!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}
+  .hero-grid{
+    width:100%!important;
+    max-width:1120px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
