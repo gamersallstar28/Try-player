@@ -556,3 +556,22 @@ main{padding-top:8px!important}
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Requested small refinement: slightly smaller hero actions and tighter gaps
+   between the three animated poster lanes. No card sizing or animation changes. */
+.hero-copy .btns .btn{
+  padding:13px 22px!important;
+  font-size:17px!important;
+}
+.art-grid.poster-motion{
+  column-gap:7px!important;
+}
+@media(max-width:560px){
+  .hero-copy .btns .btn{
+    padding:12px 14px!important;
+    font-size:13px!important;
+  }
+  .art-grid.poster-motion{
+    column-gap:5px!important;
+  }
+}
