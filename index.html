@@ -29,28 +29,58 @@
  </div>
  <section id="docs" class="docs-inline">
  <span class="pill sm" id="dtag">VidPro Player</span>
- <h1 style="font-size:clamp(44px,12vw,72px)">Documentation</h1>
- <p class="s" style="font-size:20px;max-width:30em">Add movies, TV shows and anime to your website with VidPro Player. It works through a simple iframe embed and needs almost no setup.</p>
+ <h1 style="font-size:clamp(44px,12vw,72px)">VidPro Player Documentation</h1>
+ <p class="s" style="font-size:20px;max-width:30em">Integrate VidPro Player into your website in minutes. Embed movies, TV shows and anime with a responsive iframe, customize the player, and listen for playback events.</p>
+
  <div class="hd"><svg viewBox="0 0 24 24"><use href="#play" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round"/></svg><h2>Quick Start</h2></div>
- <p class="s">Get the player running on your website in minutes.</p>
- <div class="step"><i>1</i>Add the player</div>
- <div class="code"><button class="ico" data-copy="c1" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c1"></pre></div>
- <p class="s">Other URL formats:</p>
- <div class="code"><button class="ico" data-copy="c2" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c2"></pre></div>
- <div class="step"><i>2</i>Customize with parameters</div>
- <p class="s">Add any of these to the end of the URL, for example <code>?color=ffffff&amp;server=2</code>. Set the parameters in your own integration and append them to the player URL.</p>
- <div class="panel" style="margin:16px 0;padding:8px 18px"><table><tr><th>Name</th><th>Description</th></tr>
-  <tr><td>branding</td><td>Name shown on the loading screen</td></tr><tr><td>loading</td><td>Loading screen style: 1, 2 or 3</td></tr><tr><td>server</td><td>Starting server number (1, 2, …)</td></tr><tr><td>back</td><td>true or false: show the back button</td></tr><tr><td>subtitles</td><td>Subtitle label, or off to turn them off by default</td></tr><tr><td>color</td><td>Player color, hex without #</td></tr><tr><td>autoplay</td><td>true or false (starts muted so browsers allow it)</td></tr><tr><td>start</td><td>Start time in seconds. Overrides resume</td></tr><tr><td>autonext</td><td>false to stop auto-playing the next episode</td></tr><tr><td>muted</td><td>true to start muted</td></tr></table></div>
- <div class="step"><i>3</i>Listen to player events</div><p class="s">Events: ready, play, pause, ended, time, next, episode, nosource, back.</p>
- <div class="code"><button class="ico" data-copy="c3" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c3"></pre></div>
-<div class="step"><i>4</i>Control the player</div><div class="code"><button class="ico" data-copy="c4" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c4"></pre></div>
-<div class="step"><i>5</i>Developer API</div><p class="s">Read-only JSON endpoints for TMDB metadata and for checking which titles have a source on this player.</p>
-<div class="code"><button class="ico" data-copy="c5" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c5"></pre></div>
-<div class="step"><i>6</i>JavaScript SDK</div><p class="s">One script tag gives you embed, events, remote control and the API wrapper.</p>
-<div class="code"><button class="ico" data-copy="c6" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c6"></pre></div>
-<div class="hd"><h2>Built in</h2></div><p class="s">TMDB posters and episode list, resume where you left off, skip intro, next episode countdown, quality and speed menus, multiple subtitle tracks, picture in picture, double-tap to seek, keyboard shortcuts (space, arrows, M, F, C, P) and lock screen controls.</p>
-</section>
-</section>
+ <p class="s">Get VidPro Player running on your website in minutes.</p>
+ <div class="step"><i>1</i>Add VidPro Player</div>
+ <p class="s">Replace <code>YOURDOMAIN</code> with the domain where your VidPro Player platform is hosted.</p>
+ <div class="code"><button class="ico" data-copy="vp1" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp1"></pre></div>
+ <div class="step"><i>2</i>Make it Responsive</div>
+ <p class="s">This wrapper keeps the player at a 16:9 aspect ratio on desktop and mobile screens.</p>
+ <div class="code"><button class="ico" data-copy="vp2" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp2"></pre></div>
+ <p class="s">The <code>56.25%</code> padding creates a 16:9 aspect ratio.</p>
+
+ <div class="hd"><h2>URL Structure</h2></div>
+ <p class="s">Use the appropriate URL depending on the type of content.</p>
+ <h3>Movies</h3><p class="s"><b>GET</b> <code>https://YOURDOMAIN/embed/movie/movie_id</code></p>
+ <p class="s">Use the TMDB movie ID.</p>
+ <div class="code"><button class="ico" data-copy="vp3" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp3"></pre></div>
+ <h3>TV Shows</h3><p class="s"><b>GET</b> <code>https://YOURDOMAIN/embed/tv/show_id/season/episode</code></p>
+ <p class="s">Provide the TMDB show ID, season number, and episode number.</p>
+ <div class="code"><button class="ico" data-copy="vp4" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp4"></pre></div>
+ <h3>Anime</h3><p class="s"><b>GET</b> <code>https://YOURDOMAIN/embed/anime/anime_id/episode</code></p>
+ <p class="s">Use the anime content ID and episode number configured in your VidPro library.</p>
+ <div class="code"><button class="ico" data-copy="vp5" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp5"></pre></div>
+
+ <div class="hd"><h2>Customization</h2></div><p class="s">Customize VidPro Player using URL parameters.</p>
+ <h3>Loading Screen Branding</h3><p class="s">Set the text shown on the player's loading screen with the <code>branding</code> parameter.</p>
+ <div class="code"><button class="ico" data-copy="vp6" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp6"></pre></div>
+ <h3>Server Selection</h3><p class="s">Choose the starting server with the <code>server</code> parameter. The value is the server number.</p>
+ <div class="code"><button class="ico" data-copy="vp7" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp7"></pre></div>
+ <h3>Subtitle Language</h3><p class="s">Choose a preferred subtitle track using the <code>subtitles</code> parameter. The value should match a subtitle label configured for that source. Use <code>off</code> to turn subtitles off by default.</p>
+ <div class="code"><button class="ico" data-copy="vp8" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp8"></pre></div>
+ <h3>Color Theme</h3><p class="s">Set the player's accent color using a hex color without the <code>#</code> symbol.</p>
+ <div class="code"><button class="ico" data-copy="vp9" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp9"></pre></div>
+ <h3>Start Time</h3><p class="s">Start playback at a specific time in seconds using <code>start</code>.</p>
+ <div class="code"><button class="ico" data-copy="vp10" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp10"></pre></div>
+ <h3>Autoplay Next Episode</h3><p class="s">Use <code>autonext=true</code> to enable automatic playback of the next available episode.</p>
+ <div class="code"><button class="ico" data-copy="vp11" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp11"></pre></div>
+ <h3>Other Player Options</h3><p class="s">You can also use <code>autoplay</code>, <code>muted</code>, <code>loading</code> and <code>back</code> to configure the player.</p>
+ <div class="panel" style="margin:16px 0;padding:8px 18px;overflow-x:auto"><table><tr><th>Parameter</th><th>Description</th></tr>
+ <tr><td>color</td><td>Changes the player's accent color.</td></tr><tr><td>branding</td><td>Changes the text displayed on the loading screen.</td></tr><tr><td>subtitles</td><td>Sets the preferred subtitle label, or off.</td></tr><tr><td>server</td><td>Selects the starting server number.</td></tr><tr><td>start</td><td>Sets the starting position in seconds.</td></tr><tr><td>autonext</td><td>Enables or disables automatic next-episode playback.</td></tr><tr><td>autoplay</td><td>Attempts to start playback automatically.</td></tr><tr><td>muted</td><td>Starts playback muted.</td></tr><tr><td>loading</td><td>Selects loading screen style 1, 2 or 3.</td></tr><tr><td>back</td><td>Shows or hides the back button.</td></tr></table></div>
+ <h3>All Features Combined</h3><p class="s">Example using multiple supported VidPro Player parameters.</p>
+ <div class="code"><button class="ico" data-copy="vp12" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp12"></pre></div>
+
+ <div class="hd"><h2>Watch Progress</h2></div><p class="s">VidPro Player sends playback events to the parent website using the browser's <code>postMessage</code> API. Listen for the <code>time</code> event to receive the current playback position and duration.</p>
+ <div class="code"><button class="ico" data-copy="vp13" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="vp13"></pre></div>
+ <h3>Progress Event Data</h3><div class="panel" style="margin:16px 0;padding:8px 18px;overflow-x:auto"><table><tr><th>Field</th><th>Description</th></tr><tr><td>type</td><td>Message type: player.</td></tr><tr><td>event</td><td>Player event name, such as time, play, pause, ended or ready.</td></tr><tr><td>media</td><td>Content identifier, including its type and episode path when applicable.</td></tr><tr><td>t</td><td>Current playback position in seconds (time event).</td></tr><tr><td>d</td><td>Total media duration in seconds (time event).</td></tr></table></div>
+
+ <div class="hd"><h2>Finding Content IDs</h2></div><p class="s">VidPro Player uses TMDB IDs for movies and TV shows. Find the ID in the TMDB URL or through the TMDB API.</p>
+ <h3>TMDB Examples</h3><p class="s">Movie: <code>themoviedb.org/movie/299534</code><br>TV show: <code>themoviedb.org/tv/1399</code></p>
+ <p class="s">For anime, use the content ID configured in your VidPro library.</p>
+ </section>
 
 <section id="library" hidden>
  <h1>Library</h1><p class="s" style="font-size:20px;margin:0 0 22px">Browse available titles in the library.</p>
@@ -102,6 +132,23 @@ $('c1').textContent=`<iframe src="${O}/embed/movie/YOUR_ID"\n  width="100%" heig
 $('c2').textContent=`Movie:   ${O}/embed/movie/{tmdbId}\nTV:      ${O}/embed/tv/{tmdbId}/{season}/{episode}\nAnime:   ${O}/embed/anime/{id}/{episode}\n\nExample: ${O}/embed/movie/550`;
 $('c5').textContent=`GET /api/v1/status\nGET /api/v1/search?q=breaking+bad&type=tv     (type: movie | tv, optional)\nGET /api/v1/movie/{tmdbId}                   metadata + available + embed URL\nGET /api/v1/tv/{tmdbId}                      metadata + seasons\nGET /api/v1/tv/{tmdbId}/season/{n}           episodes, stills, available\nGET /api/v1/availability/{type}/{id}?season=1&episode=1\nGET /api/v1/embed/{type}/{id}[/{s}/{e}]?color=e50914   -> { url, iframe }\n\nAll responses are JSON with CORS enabled. Example:\nfetch('${O}/api/v1/movie/550').then(r => r.json()).then(console.log)`;
 $('c6').textContent=`<div id="player" style="aspect-ratio:16/9"></div>\n<script src="${O}/sdk.js"><\/script>\n<script>\n  const p = VidPro.embed('#player', { type: 'tv', id: 1399, season: 1, episode: 1, color: 'e50914' });\n  p.on('time', ({ t, d }) => console.log(t, d));\n  p.on('episode', e => console.log('now at', e.season, e.episode));\n  p.episode(1, 2);   // also: play() pause() seek(s) mute() volume(v) speed(x) next() server(n)\n\n  const api = VidPro.api();\n  api.search('fight club').then(r => console.log(r.results));\n<\/script>`;
+
+const docCode={
+ vp1:`<iframe\n  src="https://YOURDOMAIN/embed/movie/299534"\n  width="100%"\n  height="100%"\n  frameborder="0"\n  allow="autoplay; fullscreen; picture-in-picture"\n  allowfullscreen\n></iframe>`,
+ vp2:`<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden">\n  <iframe\n    src="https://YOURDOMAIN/embed/movie/299534"\n    style="position:absolute;inset:0;width:100%;height:100%;border:0"\n    allow="autoplay; fullscreen; picture-in-picture"\n    allowfullscreen\n  ></iframe>\n</div>`,
+ vp3:`<!-- Avengers: Endgame -->\n<iframe src="https://YOURDOMAIN/embed/movie/299534" allowfullscreen></iframe>`,
+ vp4:`<!-- Game of Thrones — Season 1 Episode 1 -->\n<iframe src="https://YOURDOMAIN/embed/tv/1399/1/1" allowfullscreen></iframe>`,
+ vp5:`<!-- Anime episode 1: replace with an ID configured in your library -->\n<iframe src="https://YOURDOMAIN/embed/anime/YOUR_ANIME_ID/1" allowfullscreen></iframe>`,
+ vp6:`<iframe src="https://YOURDOMAIN/embed/movie/299534?branding=VidPro%20Player" allowfullscreen></iframe>`,
+ vp7:`<iframe src="https://YOURDOMAIN/embed/movie/299534?server=2" allowfullscreen></iframe>`,
+ vp8:`<iframe src="https://YOURDOMAIN/embed/movie/299534?subtitles=English" allowfullscreen></iframe>`,
+ vp9:`<iframe src="https://YOURDOMAIN/embed/movie/299534?color=8B5CF6" allowfullscreen></iframe>`,
+ vp10:`<iframe src="https://YOURDOMAIN/embed/movie/299534?start=120" allowfullscreen></iframe>`,
+ vp11:`<iframe src="https://YOURDOMAIN/embed/tv/1399/1/1?autonext=true" allowfullscreen></iframe>`,
+ vp12:`<iframe\n  src="https://YOURDOMAIN/embed/tv/1399/1/1?autonext=true&color=8B5CF6&branding=VidPro%20Player&subtitles=English&server=2&start=120"\n  width="100%" height="100%"\n  frameborder="0" allow="autoplay; fullscreen; picture-in-picture"\n  allowfullscreen\n></iframe>`,
+ vp13:`window.addEventListener("message", function (event) {\n  // In production, verify event.origin matches your VidPro domain.\n  if (event.data?.type !== "player") return;\n\n  const data = event.data;\n  if (data.event === "time") {\n    console.log("Current time:", data.t);\n    console.log("Duration:", data.d);\n    // Save data.t and data.d to your backend if needed.\n  }\n});`
+};
+Object.entries(docCode).forEach(([id,code])=>{const el=$(id);if(el)el.textContent=code});
 $('c4').textContent=`const frame = document.querySelector('iframe');\nframe.contentWindow.postMessage({ type: 'player-cmd', cmd: 'seek', value: 90 }, '*');\n// cmd: play, pause, seek, mute, unmute, volume, speed, next, episode {season, episode}, server {value}`;
 $('c3').textContent=`window.addEventListener('message', (e) => {\n  if (e.data.type === 'player') {\n    console.log(e.data.event, e.data); // play, pause, ended, time, back\n  }\n});`;
 
