@@ -47,13 +47,13 @@
     var handlers = {};
     function emit(name, data) { (handlers[name] || []).slice().forEach(function (fn) { try { fn(data); } catch (e) { console.error(e); } }); }
     function onMsg(e) {
-      if (e.source !== f.contentWindow || !e.data || e.data.type !== 'player') return;
+      if (e.source !== f.contentWindow || e.origin !== new URL(host).origin || !e.data || e.data.type !== 'player') return;
       emit(e.data.event, e.data);
       emit('*', e.data);
     }
     g.addEventListener('message', onMsg);
     function cmd(c, extra) {
-      if (f.contentWindow) f.contentWindow.postMessage(Object.assign({ type: 'player-cmd', cmd: c }, extra || {}), host);
+      if (f.contentWindow) f.contentWindow.postMessage(Object.assign({ type: 'player-cmd', cmd: c }, extra || {}), new URL(host).origin);
     }
     var api = {
       iframe: f,

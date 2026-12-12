@@ -3,7 +3,7 @@
 try{for(const l of require('fs').readFileSync(require('path').join(__dirname,'.env'),'utf8').split(/\r?\n/)){const m=l.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);if(m&&!l.trim().startsWith('#')&&process.env[m[1]]===undefined)process.env[m[1]]=m[2].replace(/^(['"])(.*)\1$/,'$2')}}catch{}
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),zlib=require('zlib');
 const PORT=+process.env.PORT||3000;
-const DIR=path.join(__dirname,'data'),DBF=path.join(DIR,'db.json');
+const DIR=process.env.VIDPRO_DATA_DIR?path.resolve(process.env.VIDPRO_DATA_DIR):path.join(__dirname,'data'),DBF=path.join(DIR,'db.json');
 // Support both layouts: files in /public or directly in the project root.
 const PUB=fs.existsSync(path.join(__dirname,'public'))?path.join(__dirname,'public'):__dirname;
 fs.mkdirSync(DIR,{recursive:true});
@@ -35,12 +35,12 @@ const body=req=>new Promise(resolve=>{
 });
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'').toLowerCase()}catch{return ''}};
 const own=(ref,req)=>!!ref&&host(ref)===String(req.headers.host||'').split(':')[0].replace(/^www\./,'').toLowerCase();
-const allowed=(ref,req)=>{const d=db.domains;if(own(ref,req)||d.mode==='off'||!d.list.length)return true;const h=host(ref);const m=!!h&&d.list.some(x=>h===x||h.endsWith('.'+x));return d.mode==='allow'?m:!m};
+const allowed=(ref,req)=>{const d=db.domains;if(own(ref,req)||d.mode==='off')return true;const h=host(ref);const m=!!h&&d.list.some(x=>h===x||h.endsWith('.'+x));return d.mode==='allow'?m:!m};
 const log=(ev,ref,media)=>{db.events.push({t:Date.now(),ev,domain:host(ref)||'direct',media});if(db.events.length>5000)db.events.splice(0,1000);save()};
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json','.webmanifest':'application/manifest+json','.mp4':'video/mp4','.webm':'video/webm','.m3u8':'application/vnd.apple.mpegurl','.ts':'video/mp2t','.vtt':'text/vtt; charset=utf-8'};
 const MEDIA=new Set(['.mp4','.webm','.m3u8','.ts']);
 // Never expose server code, the database, dotfiles or project docs over HTTP.
-const PUBLIC_JS=new Set(['sw.js','sdk.js']),BLOCKED_TOP=new Set(['data','node_modules','server.js','package.json','package-lock.json','readme.md','player.html','admin.html','index.html']);
+const PUBLIC_JS=new Set(['sw.js','sdk.js','home-runtime.js','player-runtime.js']),BLOCKED_TOP=new Set(['data','node_modules','server.js','package.json','package-lock.json','readme.md','player.html','admin.html','index.html']);
 const isPublic=rel=>{const parts=rel.split(path.sep);if(parts.some(x=>x.startsWith('.')))return false;if(BLOCKED_TOP.has(parts[0].toLowerCase()))return false;
  const ext=path.extname(rel).toLowerCase();if(ext==='.js')return PUBLIC_JS.has(rel);return !!mime[ext]&&ext!=='.json'}
 const pipe=(rs,res)=>{rs.on('error',()=>res.destroy());res.on('close',()=>rs.destroy());rs.pipe(res)};
@@ -88,7 +88,8 @@ const yr=d=>d?String(d).slice(0,4):'';
 const has=(t,id)=>db.sources.some(x=>x.enabled&&x.type===t&&x.id===String(id));
 const normMovie=m=>({id:String(m.id),type:'movie',title:m.title||'',original_title:m.original_title||'',tagline:m.tagline||'',overview:m.overview||'',year:yr(m.release_date),release_date:m.release_date||'',runtime:m.runtime||0,rating:+(m.vote_average||0).toFixed(1),genres:(m.genres||[]).map(g=>g.name),poster:img(m.poster_path,'w500'),backdrop:img(m.backdrop_path,'w1280'),imdb_id:m.imdb_id||''});
 const normTv=t=>({id:String(t.id),type:'tv',title:t.name||'',original_title:t.original_name||'',tagline:t.tagline||'',overview:t.overview||'',year:yr(t.first_air_date),release_date:t.first_air_date||'',runtime:(t.episode_run_time||[])[0]||0,rating:+(t.vote_average||0).toFixed(1),genres:(t.genres||[]).map(g=>g.name),poster:img(t.poster_path,'w500'),backdrop:img(t.backdrop_path,'w1280'),status:t.status||'',seasons:(t.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>({season:s.season_number,name:s.name,episodes:s.episode_count,poster:img(s.poster_path,'w342'),air_date:s.air_date||''}))});
-async function metaFor(t,id){if(t==='anime'||!tkey()||!/^\d+$/.test(String(id)))return null;try{const d=await tmdb('/'+t+'/'+id,{timeout:3500});return t==='movie'?normMovie(d):normTv(d)}catch{return null}}
+const demoTv={id:'vidpro-demo-series',type:'tv',title:'VidPro Demo Series',overview:'Original local test signal repeated across two sample episodes.',seasons:[{season:1,name:'Season 1',episodes:2}],poster:'',backdrop:''};
+async function metaFor(t,id){if(t==='tv'&&id==='vidpro-demo-series')return demoTv;if(t==='anime'||!tkey()||!/^\d+$/.test(String(id)))return null;try{const d=await tmdb('/'+t+'/'+id,{timeout:3500});return t==='movie'?normMovie(d):normTv(d)}catch{return null}}
 async function nextFor(t,id,s,e){
  if(t==='tv'&&tkey()&&s&&e&&/^\d+$/.test(String(id))){try{const info=normTv(await tmdb('/tv/'+id,{timeout:3500})),cur=info.seasons.find(x=>x.season===+s);let c=null;
   if(cur&&+e<cur.episodes)c=[+s,+e+1];else{const n=info.seasons.filter(x=>x.season>+s).sort((a,b)=>a.season-b.season)[0];if(n)c=[n.season,1]}
@@ -106,10 +107,12 @@ async function v1(req,res,p,q){
  const ref=req.headers.origin||req.headers.referer||'';if(ref&&!allowed(ref,req))return V(res,403,{error:'domain_not_allowed'});
  const base=baseUrl(req);let r;
  try{
-  if(/^\/api\/v1\/status\/?$/.test(p))return V(res,200,{name:db.settings.branding,version:'1.0',tmdb:!!tkey(),types:['movie','tv','anime']});
+  if(/^\/api\/v1\/status\/?$/.test(p))return V(res,200,{name:db.settings.branding,version:'1.1',tmdb:!!tkey(),types:['movie','tv','anime']});
   if(/^\/api\/v1\/search\/?$/.test(p)){const s=(q.get('q')||'').trim();if(!s)return V(res,400,{error:'missing_query'});const type=['movie','tv'].includes(q.get('type'))?q.get('type'):'multi';
    const d=await tmdb('/search/'+type,{query:s,page:Math.max(1,+q.get('page')||1),include_adult:'false'});
    return V(res,200,{page:d.page,total_pages:d.total_pages,results:(d.results||[]).map(x=>({x,t:x.media_type||type})).filter(o=>o.t==='movie'||o.t==='tv').map(({x,t})=>({id:String(x.id),type:t,title:x.title||x.name||'',year:yr(x.release_date||x.first_air_date),overview:x.overview||'',rating:+(x.vote_average||0).toFixed(1),poster:img(x.poster_path,'w342'),available:has(t,x.id),embed:base+embedPath(t,x.id)}))})}
+  if(p==='/api/v1/tv/vidpro-demo-series')return V(res,200,{...demoTv,available:true,embed:base+embedPath('tv','vidpro-demo-series')});
+  if(p==='/api/v1/tv/vidpro-demo-series/season/1')return V(res,200,{id:'vidpro-demo-series',season:1,name:'Season 1',episodes:[1,2].map(episode=>({episode,name:'Playback Test '+episode,runtime:1,overview:'Local test video',still:'',available:true,embed:base+embedPath('tv','vidpro-demo-series',1,episode)}))});
   if((r=p.match(/^\/api\/v1\/(movie|tv)\/(\d+)\/?$/))){const t=r[1],d=await tmdb('/'+t+'/'+r[2]),o=t==='movie'?normMovie(d):normTv(d);o.available=has(t,r[2]);o.embed=base+embedPath(t,r[2]);return V(res,200,o)}
   if((r=p.match(/^\/api\/v1\/tv\/(\d+)\/season\/(\d+)\/?$/))){const d=await tmdb('/tv/'+r[1]+'/season/'+r[2]);
    return V(res,200,{id:r[1],season:d.season_number,name:d.name||'',overview:d.overview||'',poster:img(d.poster_path,'w342'),episodes:(d.episodes||[]).map(x=>({episode:x.episode_number,name:x.name||'',overview:x.overview||'',runtime:x.runtime||0,air_date:x.air_date||'',still:img(x.still_path,'w300'),available:find('tv',r[1],r[2],x.episode_number).length>0,embed:base+embedPath('tv',r[1],r[2],x.episode_number)}))})}
@@ -134,19 +137,21 @@ function stats(){const now=Date.now(),D=864e5,L=db.events.filter(e=>e.ev==='load
  const days=[...Array(7)].map((_,i)=>{const d=new Date(now-(6-i)*D).toISOString().slice(0,10);return[d,L.filter(e=>new Date(e.t).toISOString().slice(0,10)===d).length]});
  return{total:L.length,today:L.filter(e=>now-e.t<D).length,plays:db.events.filter(e=>e.ev==='play').length,errors:db.events.filter(e=>e.ev==='error').length,sources:db.sources.length,domains:cnt(L,'domain'),media:cnt(L,'media'),days,recent:db.events.slice(-30).reverse()}}
 
-http.createServer(async(req,res)=>{try{
+let nextHandler=null;
+const server=http.createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://x'),p=u.pathname,m=req.method,q=u.searchParams;let r;
+ if(nextHandler&&p.startsWith('/_next/'))return await nextHandler(req,res);
  if(m==='GET'&&(r=p.match(/^\/embed\/(movie|tv|anime)\/([^\/]+)(?:\/(\d+))?(?:\/(\d+))?\/?$/))){
   const ref=req.headers.referer||'';
   if(!allowed(ref,req)){res.writeHead(403,{'Content-Type':'text/html; charset=utf-8'});return res.end('<body style="background:#000;color:#fff;font:16px sans-serif;display:grid;place-items:center;height:100vh;margin:0">This domain is not allowed to use this player.</body>')}
-  const h={};if(db.domains.mode==='allow'&&db.domains.list.length)h['Content-Security-Policy']="frame-ancestors 'self' "+db.domains.list.map(d=>`https://${d} https://*.${d}`).join(' ');
-  return file(req,res,path.join(PUB,'player.html'),h)}
+  const h={};if(db.domains.mode==='allow')h['Content-Security-Policy']="frame-ancestors 'self' "+db.domains.list.filter(d=>/^[a-z0-9.-]+$/i.test(d)).map(d=>`https://${d} https://*.${d}`).join(' ');
+  if(nextHandler){for(const [k,v] of Object.entries(h))res.setHeader(k,v);return await nextHandler(req,res)}return file(req,res,path.join(PUB,'player.html'),h)}
  if(p.startsWith('/api/')&&limited(req))return J(res,429,{error:'rate_limited'});
  if(p.startsWith('/api/v1/'))return v1(req,res,p,q);
  if(p==='/api/discover'&&m==='GET'){
   const type=q.get('type')==='tv'?'tv':'movie';
   const page=Math.max(1,Math.min(5,+q.get('page')||1));
-  const d=await tmdb('/trending/'+type+'/week',{page});
+  if(!tkey())return J(res,503,{error:'tmdb_not_configured',items:[]});const d=await tmdb('/trending/'+type+'/week',{page});
   const items=(d.results||[]).filter(x=>x.poster_path).map(x=>({
    id:String(x.id),type,title:x.title||x.name||'',year:yr(x.release_date||x.first_air_date),
    overview:x.overview||'',rating:+(x.vote_average||0).toFixed(1),
@@ -161,16 +166,18 @@ http.createServer(async(req,res)=>{try{
   return J(res,200,{branding:db.settings.branding,items})}
  if(p==='/api/sources'&&m==='GET'){const ref=q.get('ref')||req.headers.referer||'';if(!allowed(ref,req))return J(res,403,{error:'domain_not_allowed'});
   const t=q.get('type'),id=q.get('id');if(!['movie','tv','anime'].includes(t)||!id)return J(res,400,{error:'bad_request',sources:[]});const s=q.get('season')||'',e=q.get('episode')||'';log('load',ref,`${t}/${id}${s?'/'+s:''}${e?'/'+e:''}`);
-  const f=find(t,id,s,e),it=f.find(x=>x.introEnd>x.introStart),[meta,next]=await Promise.all([metaFor(t,id),nextFor(t,id,s,e)]);
-  return J(res,200,{branding:db.settings.branding,title:(f.find(x=>x.title)||{}).title||(meta&&meta.title)||'',meta,intro:it?[it.introStart,it.introEnd]:null,next,
-   sources:f.map(x=>({label:x.label,kind:x.kind,url:fill(x.url,id,s,e),subtitle:x.subtitle?fill(x.subtitle,id,s,e):'',subtitles:(x.subtitles||[]).map(z=>({label:z.label,lang:z.lang,url:fill(z.url,id,s,e)})),variants:(x.variants||[]).map(v=>({label:v.label,url:fill(v.url,id,s,e)}))}))})}
+  const f=find(t,id,s,e),it=f.find(x=>x.introEnd>x.introStart),ot=f.find(x=>x.outroEnd>x.outroStart),[meta,next]=await Promise.all([metaFor(t,id),nextFor(t,id,s,e)]);
+  return J(res,200,{branding:db.settings.branding,title:(f.find(x=>x.title)||{}).title||(meta&&meta.title)||'',meta,intro:it?[it.introStart,it.introEnd]:null,outro:ot?[ot.outroStart,ot.outroEnd]:null,next,
+   sources:f.map(x=>({label:x.label,kind:x.kind,cors:x.cors===true,url:fill(x.url,id,s,e),subtitle:x.subtitle?fill(x.subtitle,id,s,e):'',subtitles:(x.subtitles||[]).map(z=>({label:z.label,lang:z.lang,url:fill(z.url,id,s,e)})),variants:(x.variants||[]).map(v=>({label:v.label,url:fill(v.url,id,s,e)}))}))})}
  if(p==='/api/event'&&m==='POST'){const b=await body(req);if(['play','error'].includes(b.ev))log(b.ev,String(b.ref||'').slice(0,300),String(b.media||'').slice(0,80));return J(res,200,{ok:1})}
  // Admin interface and management API have been removed. Existing saved sources remain available to playback.
  if(p==='/admin'||p.startsWith('/api/admin/')){res.writeHead(404);return res.end('Not found')}
  const sec={'X-Frame-Options':'SAMEORIGIN','Referrer-Policy':'strict-origin-when-cross-origin','X-Content-Type-Options':'nosniff'};
- if(['/','/demo','/docs','/library'].includes(p))return file(req,res,path.join(PUB,'index.html'),sec);
+ if(['/','/demo','/docs','/library'].includes(p)){if(nextHandler){for(const [k,v] of Object.entries(sec))res.setHeader(k,v);return await nextHandler(req,res)}return file(req,res,path.join(PUB,'index.html'),sec)}
  let rel;try{rel=decodeURIComponent(p)}catch{rel=''}
  const f=path.join(PUB,path.normalize(rel));
  if(rel&&!rel.includes('\0')&&f.startsWith(PUB+path.sep)&&isPublic(path.relative(PUB,f))&&fs.existsSync(f)&&fs.statSync(f).isFile())return MEDIA.has(path.extname(f))?stream(req,res,f):file(req,res,f,sec);
  res.writeHead(404);res.end('Not found')
-}catch(e){console.error(e);try{J(res,500,{error:'server_error'})}catch{}}}).listen(PORT,()=>{console.log(`VidPro: http://localhost:${PORT}`);if(!tkey())console.warn('[tmdb] No TMDB key yet. Set TMDB_API_KEY in your hosting environment.')});
+}catch(e){console.error(e);try{J(res,500,{error:'server_error'})}catch{}}});
+async function start(){const dev=process.argv.includes('--next-dev'),useNext=dev||process.argv.includes('--next')||(process.argv.includes('--auto')&&fs.existsSync(path.join(__dirname,'.next','BUILD_ID')));if(useNext){const app=require('next')({dev,dir:__dirname,hostname:'0.0.0.0',port:PORT,httpServer:server});await app.prepare();nextHandler=app.getRequestHandler();}server.listen(PORT,'0.0.0.0',()=>{console.log(`VidPro ${useNext?'(Next.js)':'(classic)'}: http://localhost:${PORT}`);if(!tkey())console.warn('[tmdb] No TMDB key yet. Local demo works without a key.')});}
+start().catch(e=>{console.error('Startup failed:',e.message);process.exitCode=1;server.close();});

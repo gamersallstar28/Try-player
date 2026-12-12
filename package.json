@@ -1,14 +1,24 @@
 {
   "name": "vidpro",
-  "version": "1.0.0",
-  "description": "VidPro embeddable video player platform",
+  "version": "1.1.0",
+  "description": "VidPro embeddable video player platform (Next.js frontend + compatible Node.js API)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js --auto",
+    "dev": "node server.js --next-dev",
+    "build": "next build",
+    "start:next": "node server.js --next",
+    "start:classic": "node server.js",
+    "test": "node tests/smoke.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9.0"
   },
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
 }

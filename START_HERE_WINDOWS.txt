@@ -1,18 +1,24 @@
-VIDPRO — WINDOWS 10 QUICK START
+VIDPRO 1.1 — WINDOWS QUICK START
 
-1) Install Node.js 18 or newer.
-2) Open this folder in File Explorer.
-3) Copy .env.example and rename the copy to .env.
-4) Open .env in Notepad and set:
-   TMDB_API_KEY=YOUR_TMDB_V3_API_KEY
-   PORT=3000
-5) Save the file.
-6) In this folder, click the address bar, type powershell, and press Enter.
-7) Run: npm start
-8) Open http://localhost:3000
+1. Extract the ZIP, then open the VidPro folder (the folder with package.json).
+2. Install Node.js 20.9 or newer (Node.js 22 recommended).
+3. In File Explorer, click the address bar, type powershell and press Enter.
+4. To open the local test without installing dependencies, run:
+   npm run start:classic
+5. Open http://localhost:3000 in your browser.
+6. Click Test The Player, then Movie Demo or Series Demo.
 
-IMPORTANT:
-- Keep the real TMDB key only in .env or a server environment variable.
-- Never paste the key into index.html, player.html, or public JavaScript.
-- TMDB provides metadata and poster images only. It does not provide playable streams.
-- Other streaming websites can embed your player using the documented /embed URLs.
+NEXT.JS DEVELOPMENT (stop the classic server with Ctrl+C first):
+   npm install
+   npm run dev
+Open http://localhost:3000 again.
+
+NEXT.JS PRODUCTION:
+   npm run build
+   npm run start:next
+
+TMDB credentials are optional for the built-in demo. For posters/metadata, copy
+.env.example to .env and set TMDB_API_KEY there or in your hosting settings.
+TMDB does not supply streaming videos. Add only authorized playback sources.
+See README.md for embed URLs, API, source import and deployment instructions.
+See TESTING.md for what was verified and what still needs browser testing.

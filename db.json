@@ -1,1 +1,230 @@
-{"sources":[],"domains":{"mode":"off","list":[]},"settings":{"branding":"VidPro","tmdbKey":"","lang":"en-US"},"events":[]}
+{
+  "sources": [
+    {
+      "uid": "demo0",
+      "type": "movie",
+      "id": "vidpro-demo",
+      "season": "",
+      "episode": "",
+      "title": "VidPro Playback Lab",
+      "poster": "",
+      "label": "Demo HD",
+      "kind": "mp4",
+      "url": "/demo-media/test-540.mp4",
+      "subtitles": [
+        {
+          "label": "English",
+          "lang": "en",
+          "url": "/demo-media/en.vtt"
+        },
+        {
+          "label": "Filipino",
+          "lang": "fil",
+          "url": "/demo-media/fil.vtt"
+        }
+      ],
+      "variants": [
+        {
+          "label": "360p",
+          "url": "/demo-media/test-360.mp4"
+        }
+      ],
+      "priority": 0,
+      "introStart": 3,
+      "introEnd": 8,
+      "outroStart": 65,
+      "outroEnd": 74,
+      "enabled": true
+    },
+    {
+      "uid": "demo1",
+      "type": "movie",
+      "id": "vidpro-demo",
+      "season": "",
+      "episode": "",
+      "title": "VidPro Playback Lab",
+      "poster": "",
+      "label": "Demo SD",
+      "kind": "mp4",
+      "url": "/demo-media/test-360.mp4",
+      "subtitles": [
+        {
+          "label": "English",
+          "lang": "en",
+          "url": "/demo-media/en.vtt"
+        },
+        {
+          "label": "Filipino",
+          "lang": "fil",
+          "url": "/demo-media/fil.vtt"
+        }
+      ],
+      "variants": [
+        {
+          "label": "540p",
+          "url": "/demo-media/test-540.mp4"
+        }
+      ],
+      "priority": 1,
+      "introStart": 3,
+      "introEnd": 8,
+      "outroStart": 65,
+      "outroEnd": 74,
+      "enabled": true
+    },
+    {
+      "uid": "demotv10",
+      "type": "tv",
+      "id": "vidpro-demo-series",
+      "season": "1",
+      "episode": "1",
+      "title": "VidPro Demo Series",
+      "poster": "",
+      "label": "Demo HD",
+      "kind": "mp4",
+      "url": "/demo-media/test-540.mp4",
+      "subtitles": [
+        {
+          "label": "English",
+          "lang": "en",
+          "url": "/demo-media/en.vtt"
+        },
+        {
+          "label": "Filipino",
+          "lang": "fil",
+          "url": "/demo-media/fil.vtt"
+        }
+      ],
+      "variants": [
+        {
+          "label": "360p",
+          "url": "/demo-media/test-360.mp4"
+        }
+      ],
+      "priority": 0,
+      "introStart": 3,
+      "introEnd": 8,
+      "outroStart": 65,
+      "outroEnd": 74,
+      "enabled": true
+    },
+    {
+      "uid": "demotv11",
+      "type": "tv",
+      "id": "vidpro-demo-series",
+      "season": "1",
+      "episode": "1",
+      "title": "VidPro Demo Series",
+      "poster": "",
+      "label": "Demo SD",
+      "kind": "mp4",
+      "url": "/demo-media/test-360.mp4",
+      "subtitles": [
+        {
+          "label": "English",
+          "lang": "en",
+          "url": "/demo-media/en.vtt"
+        },
+        {
+          "label": "Filipino",
+          "lang": "fil",
+          "url": "/demo-media/fil.vtt"
+        }
+      ],
+      "variants": [
+        {
+          "label": "540p",
+          "url": "/demo-media/test-540.mp4"
+        }
+      ],
+      "priority": 1,
+      "introStart": 3,
+      "introEnd": 8,
+      "outroStart": 65,
+      "outroEnd": 74,
+      "enabled": true
+    },
+    {
+      "uid": "demotv20",
+      "type": "tv",
+      "id": "vidpro-demo-series",
+      "season": "1",
+      "episode": "2",
+      "title": "VidPro Demo Series",
+      "poster": "",
+      "label": "Demo HD",
+      "kind": "mp4",
+      "url": "/demo-media/test-540.mp4",
+      "subtitles": [
+        {
+          "label": "English",
+          "lang": "en",
+          "url": "/demo-media/en.vtt"
+        },
+        {
+          "label": "Filipino",
+          "lang": "fil",
+          "url": "/demo-media/fil.vtt"
+        }
+      ],
+      "variants": [
+        {
+          "label": "360p",
+          "url": "/demo-media/test-360.mp4"
+        }
+      ],
+      "priority": 0,
+      "introStart": 3,
+      "introEnd": 8,
+      "outroStart": 65,
+      "outroEnd": 74,
+      "enabled": true
+    },
+    {
+      "uid": "demotv21",
+      "type": "tv",
+      "id": "vidpro-demo-series",
+      "season": "1",
+      "episode": "2",
+      "title": "VidPro Demo Series",
+      "poster": "",
+      "label": "Demo SD",
+      "kind": "mp4",
+      "url": "/demo-media/test-360.mp4",
+      "subtitles": [
+        {
+          "label": "English",
+          "lang": "en",
+          "url": "/demo-media/en.vtt"
+        },
+        {
+          "label": "Filipino",
+          "lang": "fil",
+          "url": "/demo-media/fil.vtt"
+        }
+      ],
+      "variants": [
+        {
+          "label": "540p",
+          "url": "/demo-media/test-540.mp4"
+        }
+      ],
+      "priority": 1,
+      "introStart": 3,
+      "introEnd": 8,
+      "outroStart": 65,
+      "outroEnd": 74,
+      "enabled": true
+    }
+  ],
+  "domains": {
+    "mode": "off",
+    "list": []
+  },
+  "settings": {
+    "branding": "VidPro",
+    "tmdbKey": "",
+    "lang": "en-US"
+  },
+  "events": []
+}

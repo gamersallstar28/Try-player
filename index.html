@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07152f"><meta name="description" content="VidPro Player — Embeddable video platform for movies, TV shows and anime."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>VidPro — Biggest and Fastest Streaming API</title><link rel="stylesheet" href="/style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#07152f"><meta name="description" content="VidPro Player — Embeddable video platform for movies, TV shows and anime."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>VidPro — Embeddable Video Player Platform</title><link rel="stylesheet" href="/style.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
@@ -6,17 +6,17 @@
 <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
 
-<main>
+<header class="site-header"><nav aria-label="Main navigation"><a class="logo" href="/" data-p="/">VidPro<span> / Player</span></a><a href="/" data-p="/">Home</a><a href="/demo" data-p="/demo">Test The Player</a><a href="/docs" data-p="/docs">Documentation</a><a href="/library" data-p="/library">Library</a><a class="api-link" href="/api/v1/status" target="_blank" rel="noopener">API status ↗</a></nav></header><main>
 <section id="home">
  <div class="hero-grid">
   <div class="hero-copy">
    <div class="eyebrow"><span class="live-dot"></span> YOUR EMBEDDABLE PLAYER PLATFORM</div>
    <h1 class="wordmark" id="wm">VidPro</h1>
-   <p class="hero-tagline">Biggest and Fastest<br><span>Streaming API</span></p>
-   <p class="lead">A powerful home for your movies, shows and anime library. Fast, flexible and ready to embed.</p>
-   <div class="btns"><a class="btn get-started" href="/library" data-p="/library">GET STARTED <svg class="i"><use href="#arr"/></svg></a><a class="btn o" href="/demo" data-p="/demo">Try VidPro Player <svg class="i"><use href="#play"/></svg></a></div>
-   <div class="stats"><div><b>100K+</b><span>Movies</span></div><div><b>70K+</b><span>Shows</span></div><div><b>5K+</b><span>Anime</span></div></div>
-   <p class="s live-note"><span class="live-dot"></span> These numbers are an estimate from the 13+ sources we have.</p>
+   <p class="hero-tagline">One player.<br><span>Every website.</span></p>
+   <p class="lead">A customizable video player and developer API for your own licensed movie, TV and anime catalogs. Embed it anywhere you are authorized to distribute your content.</p>
+   <div class="btns"><a class="btn get-started" href="#docs">GET STARTED <svg class="i"><use href="#arr"/></svg></a><a class="btn o" href="/demo" data-p="/demo">Test The Player <svg class="i"><use href="#play"/></svg></a></div>
+   <div class="stats"><div><b>3</b><span>Media types</span></div><div><b>MP4</b><span>+ HLS</span></div><div><b>API</b><span>+ JS SDK</span></div></div>
+   <p class="s live-note"><span class="live-dot"></span> Bring your own authorized video sources.</p>
   </div>
   <div class="hero-art" aria-label="Featured streaming artwork">
    <a class="hero-doc-link" href="#docs">Documentation <svg class="i"><use href="#arr"/></svg></a>
@@ -48,7 +48,7 @@
 <div class="code"><button class="ico" data-copy="c5" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c5"></pre></div>
 <div class="step"><i>6</i>JavaScript SDK</div><p class="s">One script tag gives you embed, events, remote control and the API wrapper.</p>
 <div class="code"><button class="ico" data-copy="c6" aria-label="Copy code"><svg class="i"><use href="#copy"/></svg></button><pre id="c6"></pre></div>
-<div class="hd"><h2>Built in</h2></div><p class="s">TMDB posters and episode list, resume where you left off, skip intro, next episode countdown, quality and speed menus, multiple subtitle tracks, picture in picture, double-tap to seek, keyboard shortcuts (space, arrows, M, F, C, P) and lock screen controls.</p>
+<div class="hd"><h2>Built in</h2></div><p class="s">TMDB posters and episode list, resume where you left off, skip intro/outro, next episode countdown, quality and speed menus, multiple subtitle tracks, picture in picture, double-tap to seek, keyboard shortcuts (space, arrows, M, F, C, P) and lock screen controls.</p>
 </section>
 </section>
 
@@ -59,138 +59,23 @@
 </section>
 <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Player"><div class="mbox"><button class="ico mx" id="mx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><iframe id="mf" class="frame" style="margin:0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Player"></iframe><div id="mt"></div><div id="me" class="chips"></div></div></div>
 <section id="demo" hidden>
- <h1>Test your player</h1><p class="s" style="font-size:20px;margin:0">Configure your embed and preview it below.</p>
+ <h1>Test The Player</h1><p class="s" style="font-size:20px;margin:0">Configure your embed, preview playback and copy the integration code. The built-in demo is an original local test video.</p>
  <div class="panel"><h2>Configuration</h2><p class="s">Customize your player embed.</p>
-  <label for="type">Media Type</label><select id="type"><option value="movie">Movie</option><option value="tv" selected>TV Series</option><option value="anime">Anime</option></select>
-  <label for="cid" class="k">Content</label><input id="cid" value="demo1" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <label for="type">Media Type</label><select id="type"><option value="movie" selected>Movie</option><option value="tv">TV Series</option><option value="anime">Anime</option></select>
+  <label for="cid" class="k">Content</label><input id="cid" value="vidpro-demo" autocapitalize="off" autocomplete="off" spellcheck="false">
   <div class="row" id="se" style="margin-top:14px"><input id="ss" inputmode="numeric" value="1" aria-label="Season"><input id="ee" inputmode="numeric" value="1" aria-label="Episode"></div>
   <hr><h3 class="k" style="margin-top:28px;font-size:20px">Parameters</h3>
   <label for="br">Branding</label><input id="br" placeholder="Default VidPro branding">
   <label for="ld">Loading Screen</label><select id="ld"><option>1</option><option selected>2</option><option>3</option></select>
   <label for="sv">Server</label><select id="sv"><option value="">Select server</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
   <div class="row"><div><label for="bk">Back Button</label><select id="bk"><option>True</option><option>False</option></select></div><div><label for="sb">Subtitles</label><input id="sb" placeholder="English"></div></div>
-  <label for="co">Player Color</label><input id="co" placeholder="e.g. FFFFFF" maxlength="7" autocapitalize="off" spellcheck="false">
-  <div class="btns" style="margin-top:34px"><button id="go" style="width:100%"><svg class="i"><use href="#play"/></svg>Load Player</button></div>
+  <div class="row w"><div><label for="ap">Autoplay</label><select id="ap"><option value="false">Off</option><option value="true">On (muted)</option></select></div><div><label for="an">Auto next</label><select id="an"><option value="true">On</option><option value="false">Off</option></select></div><div><label for="start">Start time (seconds)</label><input id="start" type="number" min="0" placeholder="Resume"></div></div><label for="co">Player Color</label><input id="co" placeholder="e.g. FFFFFF" maxlength="7" autocapitalize="off" spellcheck="false">
+  <div class="btns" style="margin-top:34px"><button id="go" style="width:100%"><svg class="i"><use href="#play"/></svg>Load Player</button><button class="o sm" id="demoPreset">Movie Demo</button><button class="o sm" id="seriesPreset">Series Demo</button><button class="o sm" id="openPlayer">Open Player ↗</button><button class="o sm" id="resetConfig">Reset</button></div>
   <div class="urlbar"><span>Player URL</span><code id="url">—</code><button class="ico" id="cu" aria-label="Copy player URL"><svg class="i"><use href="#copy"/></svg></button></div>
- </div>
+ <div class="code embed-code"><button class="ico" id="copyEmbed" aria-label="Copy iframe code"><svg class="i"><use href="#copy"/></svg></button><pre id="embedCode"></pre></div><p class="s" id="copyStatus" role="status"></p></div>
  <iframe id="pv" class="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden title="Player preview"></iframe>
 </section>
 
 
 </main>
-<script>
-const O=location.origin,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function show(){const p=location.pathname,k=p==='/demo'?'demo':p==='/library'?'library':'home';['home','library','demo'].forEach(x=>$(x).hidden=x!==k);
- document.querySelectorAll('nav a[data-p]').forEach(a=>{const on=a.dataset.p===p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
-function go(p){history.pushState(0,'',p);show()}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.dataset.p)}});onpopstate=show;
-
-async function copy(text,btn){if(!btn)return;try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
- const u=btn.querySelector('use'),old=u.getAttribute('href');u.setAttribute('href','#ok');setTimeout(()=>u.setAttribute('href',old),1400)}
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent,b));
-
-function build(){const t=$('type').value,i=encodeURIComponent($('cid').value.trim()||'0');let u=O+'/embed/'+t+'/'+i;
- if(t==='tv')u+='/'+(+$('ss').value||1)+'/'+(+$('ee').value||1);if(t==='anime')u+='/'+(+$('ee').value||1);
- const q=new URLSearchParams(),v=e=>$(e).value.trim();
- if(v('br'))q.set('branding',v('br'));if(v('ld')!=='2')q.set('loading',v('ld'));if(v('sv'))q.set('server',v('sv'));if($('bk').value==='False')q.set('back','false');
- if(v('sb'))q.set('subtitles',v('sb'));if(v('co'))q.set('color',v('co').replace('#',''));const s=q.toString();return u+(s?'?'+s:'')}
-function load(){const u=build();$('url').textContent=u;$('pv').hidden=false;$('pv').src=u;$('pv').scrollIntoView({behavior:'smooth',block:'center'})}
-$('go').onclick=load;$('cu').onclick=()=>copy(build(),$('cu'));['type','cid','ss','ee','br','ld','sv','bk','sb','co'].forEach(i=>$(i).addEventListener('input',()=>{$('url').textContent=build()}));
-$('type').addEventListener('change',()=>{const t=$('type').value;$('se').hidden=t==='movie';$('ss').hidden=t==='anime'});$('type').dispatchEvent(new Event('change'));$('url').textContent=build();
-
-$('c1').textContent=`<iframe src="${O}/embed/movie/YOUR_ID"\n  width="100%" height="100%"\n  frameborder="0" allowfullscreen></iframe>`;
-$('c2').textContent=`Movie:   ${O}/embed/movie/{tmdbId}\nTV:      ${O}/embed/tv/{tmdbId}/{season}/{episode}\nAnime:   ${O}/embed/anime/{id}/{episode}\n\nExample: ${O}/embed/movie/550`;
-$('c5').textContent=`GET /api/v1/status\nGET /api/v1/search?q=breaking+bad&type=tv     (type: movie | tv, optional)\nGET /api/v1/movie/{tmdbId}                   metadata + available + embed URL\nGET /api/v1/tv/{tmdbId}                      metadata + seasons\nGET /api/v1/tv/{tmdbId}/season/{n}           episodes, stills, available\nGET /api/v1/availability/{type}/{id}?season=1&episode=1\nGET /api/v1/embed/{type}/{id}[/{s}/{e}]?color=e50914   -> { url, iframe }\n\nAll responses are JSON with CORS enabled. Example:\nfetch('${O}/api/v1/movie/550').then(r => r.json()).then(console.log)`;
-$('c6').textContent=`<div id="player" style="aspect-ratio:16/9"></div>\n<script src="${O}/sdk.js"><\/script>\n<script>\n  const p = VidPro.embed('#player', { type: 'tv', id: 1399, season: 1, episode: 1, color: 'e50914' });\n  p.on('time', ({ t, d }) => console.log(t, d));\n  p.on('episode', e => console.log('now at', e.season, e.episode));\n  p.episode(1, 2);   // also: play() pause() seek(s) mute() volume(v) speed(x) next() server(n)\n\n  const api = VidPro.api();\n  api.search('fight club').then(r => console.log(r.results));\n<\/script>`;
-$('c4').textContent=`const frame = document.querySelector('iframe');\nframe.contentWindow.postMessage({ type: 'player-cmd', cmd: 'seek', value: 90 }, '*');\n// cmd: play, pause, seek, mute, unmute, volume, speed, next, episode {season, episode}, server {value}`;
-$('c3').textContent=`window.addEventListener('message', (e) => {\n  if (e.data.type === 'player') {\n    console.log(e.data.event, e.data); // play, pause, ended, time, back\n  }\n});`;
-
-fetch('/api/public').then(r=>r.json()).then(()=>{const b='VidPro';document.title=b;$('wm').textContent=b;$('wm').style.fontSize='min(120px,'+Math.max(7,Math.min(19,170/b.length))+'vw)'}).catch(()=>{});
-
-/* Endless poster conveyor: repeat complete sequences far enough to cover each lane
-   at every point in the cycle. The loop distance is exactly one sequence height. */
-(async function heroPosters(){
- const host=$('heroPosterMotion');
- const showMessage=(message)=>{let n=host.querySelector('.motion-message');if(!n){n=document.createElement('div');n.className='motion-message';host.appendChild(n)}n.textContent=message};
- try{
-  const responses=await Promise.all([fetch('/api/discover?type=movie',{cache:'no-store'}),fetch('/api/discover?type=tv',{cache:'no-store'})]);
-  if(responses.some(r=>!r.ok))throw new Error('TMDB_DISCOVER_HTTP_'+responses.map(r=>r.status).join('_'));
-  const [m,t]=await Promise.all(responses.map(r=>r.json()));
-  const all=[];const a=m.items||[],b=t.items||[];
-  for(let i=0;all.length<30&&(i<a.length||i<b.length);i++){if(a[i])all.push({...a[i],kind:'MOVIE'});if(b[i])all.push({...b[i],kind:'TV SERIES'})}
-  if(!all.length){showMessage('TMDB posters unavailable. Check the TMDB_API_KEY environment variable in Render.');return}
-  const lanes=[host.querySelector('.lane-one'),host.querySelector('.lane-two'),host.querySelector('.lane-three')];
-  lanes.forEach((lane,laneIndex)=>{
-   const track=lane&&lane.querySelector('.poster-track');if(!track)return;
-   const picks=all.filter((_,i)=>i%3===laneIndex);if(!picks.length)return;
-   const cards=picks.map(x=>`<article class="motion-poster" role="img" aria-label="${esc(x.title)} poster" style="background-image:url('${encodeURI(x.poster||'').replace(/'/g,'%27')}')"><span class="motion-title">${esc(x.title)}<small>${x.kind}</small></span></article>`).join('');
-   const sequence=document.createElement('div');sequence.className='poster-sequence';sequence.innerHTML=cards;
-   track.replaceChildren(sequence);
-   track.style.display='flex';track.style.flexDirection='column';track.style.alignItems='stretch';track.style.width='100%';track.style.gap='0';
-  });
-  host.classList.add('is-loaded');
-  const durations=[44000,51000,47000];
-  const state=lanes.map((lane,index)=>({lane,track:lane&&lane.querySelector('.poster-track'),index,distance:0,progress:0,speed:0}));
-  let raf=0,last=0,visible=document.visibilityState!=='hidden';
-  const measure=()=>{
-   state.forEach(s=>{
-    const seq=s.track&&s.track.querySelector('.poster-sequence');if(!seq)return;
-    const next=seq.getBoundingClientRect().height;
-    if(!Number.isFinite(next)||next<=0)return;
-    const laneHeight=s.lane?s.lane.clientHeight:0;
-    // Always keep enough exact copies to cover the full viewport throughout one cycle.
-    const needed=Math.max(2,Math.ceil((laneHeight+next)/next)+1);
-    while(s.track.children.length<needed){const copy=seq.cloneNode(true);copy.setAttribute('aria-hidden','true');s.track.appendChild(copy)}
-    while(s.track.children.length>needed)s.track.removeChild(s.track.lastElementChild);
-    const fraction=s.distance>0?s.progress/s.distance:0;
-    s.distance=next;s.progress=(((fraction%1)+1)%1)*next;s.speed=next/(durations[s.index]/1000);
-    s.track.style.animation='none';s.track.style.webkitAnimation='none';
-    s.track.style.transition='none';s.track.style.willChange='transform';
-   });
-   paint();
-  };
-  const paint=()=>{
-   state.forEach(s=>{
-    if(!s.track||!s.distance)return;
-    const y=s.index===1?-s.distance+s.progress:-s.progress;
-    s.track.style.transform=`translate3d(0,${y}px,0)`;
-   });
-  };
-  const tick=(now)=>{
-   raf=0;if(!visible)return;
-   if(!last)last=now;
-   const dt=Math.min((now-last)/1000,0.1);last=now;
-   state.forEach(s=>{if(s.distance>0)s.progress=(s.progress+s.speed*dt)%s.distance});
-   paint();raf=requestAnimationFrame(tick);
-  };
-  const start=()=>{if(!visible||raf)return;last=0;raf=requestAnimationFrame(tick)};
-  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;last=0};
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{measure();start()}));
-  const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>measure()):null;
-  if(resizeObserver)state.forEach(s=>{if(s.track){const seq=s.track.querySelector('.poster-sequence');if(seq)resizeObserver.observe(seq);if(s.lane)resizeObserver.observe(s.lane)}});
-  document.addEventListener('visibilitychange',()=>{visible=document.visibilityState!=='hidden';if(visible){measure();start()}else stop()});
-  window.addEventListener('pageshow',()=>{visible=document.visibilityState!=='hidden';measure();start()});
-  window.addEventListener('orientationchange',()=>setTimeout(measure,250),{passive:true});
-  window.addEventListener('resize',()=>{clearTimeout(window.__posterLoopMeasure);window.__posterLoopMeasure=setTimeout(measure,120)},{passive:true});
- }catch(e){console.error('Hero poster loop failed:',e);showMessage('Cannot load movie posters right now. Please refresh the page.')}
-})();
-/* Poster lanes run automatically; click-to-pause controls removed. */
-/* library */
-let LIB=[];const kindName={movie:'Movie',tv:'TV',anime:'Anime'};
-const embedUrl=(it,ep)=>'/embed/'+it.type+'/'+encodeURIComponent(it.id)+(it.type==='tv'?'/'+((ep&&ep.s)||1)+'/'+((ep&&ep.e)||1):it.type==='anime'?'/'+((ep&&ep.e)||1):'')+'?autonext=true&back=false';
-function drawLib(){const t=$('lq').value.trim().toLowerCase(),L=LIB.filter(x=>!t||x.title.toLowerCase().includes(t));$('lempty').hidden=!!L.length;$('lempty').textContent=t?'No titles match "'+$('lq').value.trim()+'".':'No titles are available yet.';
- $('lib').innerHTML=L.map((x,i)=>`<button class="poster lp${x.poster?'':' np'}" data-i="${LIB.indexOf(x)}" data-l="${esc([...x.title][0]||'?').toUpperCase()}" aria-label="Play ${esc(x.title)}" style="${x.poster?`background-image:url('${encodeURI(x.poster).replace(/'/g,'%27')}')`:''}"><span>${esc(x.title)}<small>${kindName[x.type]}${x.eps&&x.eps.length?' · '+x.eps.length+' ep':''}</small></span></button>`).join('')}
-$('lq').oninput=drawLib;
-$('lib').onclick=e=>{const b=e.target.closest('.lp');if(b)openItem(LIB[+b.dataset.i])};
-let lastFocus=null;
-function openItem(it){lastFocus=document.activeElement;$('modal').hidden=false;$('mx').focus();document.body.style.overflow='hidden';$('mt').textContent=it.title;const eps=it.eps||[];
- $('me').innerHTML=eps.length>1?eps.map((z,k)=>`<button class="chip" data-k="${k}">${it.type==='tv'?'S'+(z.s||1)+' · ':''}E${z.e}</button>`).join(''):'';
- const go=k=>{$('mf').src=embedUrl(it,eps[k]);document.querySelectorAll('#me .chip').forEach((c,j)=>c.classList.toggle('on',j===k))};
- $('me').onclick=e=>{const c=e.target.closest('.chip');if(c)go(+c.dataset.k)};go(0)}
-function closeM(){$('modal').hidden=true;$('mf').src='about:blank';document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-$('mx').onclick=closeM;$('modal').onclick=e=>{if(e.target.id==='modal')closeM()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeM()});
-$('lib').innerHTML=Array(6).fill('<div class="poster sk"></div>').join('');
-fetch('/api/library').then(r=>r.json()).then(d=>{LIB=d.items||[];drawLib()}).catch(()=>{$('lib').innerHTML='';$('lempty').hidden=false;$('lempty').textContent='Could not load the library. Refresh to try again.'});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-show();
-</script></body></html>
+<script src="/home-runtime.js"></script></body></html>

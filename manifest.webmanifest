@@ -2,13 +2,13 @@
   "name": "VidPro",
   "short_name": "VidPro",
   "id": "/",
-  "start_url": "/library",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#09090a",
-  "theme_color": "#09090a",
-  "description": "VidPro \u2014 Biggest and Fastest Streaming API.",
+  "theme_color": "#07152f",
+  "description": "VidPro \u2014 Embeddable video player and developer API.",
   "icons": [
     {
       "src": "/icon.svg",
