@@ -1,0 +1,16 @@
+[
+  {
+    "type": "movie", "id": "YOUR_TMDB_ID", "title": "Your licensed movie",
+    "label": "Primary HD", "kind": "mp4", "url": "https://your-cdn.example/movie.mp4",
+    "priority": 0, "cors": false,
+    "variants": [{"label":"720p","url":"https://your-cdn.example/movie-720.mp4"}],
+    "subtitles": [{"label":"English","lang":"en","url":"https://your-cdn.example/en.vtt"}],
+    "introStart": 0, "introEnd": 0, "outroStart": 0, "outroEnd": 0,
+    "enabled": false
+  },
+  {
+    "type":"tv", "id":"YOUR_TMDB_ID", "season":"1", "episode":"1", "title":"Your licensed series",
+    "label":"Primary HLS", "kind":"hls", "url":"https://your-cdn.example/series/s{season}e{episode}/master.m3u8",
+    "priority":0, "cors":true, "enabled":false
+  }
+]
