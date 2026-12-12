@@ -1,24 +1,23 @@
 {
   "name": "vidpro",
-  "version": "1.1.0",
-  "description": "VidPro embeddable video player platform (Next.js frontend + compatible Node.js API)",
-  "main": "server.js",
+  "version": "2.0.0",
+  "description": "VidPro \u2014 native Next.js App Router embeddable player platform",
   "scripts": {
-    "start": "node server.js --auto",
-    "dev": "node server.js --next-dev",
+    "dev": "next dev",
     "build": "next build",
-    "start:next": "node server.js --next",
-    "start:classic": "node server.js",
-    "test": "node tests/smoke.js"
+    "start": "next start",
+    "test": "node --test tests/catalog.test.mjs",
+    "test:http": "node tests/http-smoke.mjs"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.0.0"
   },
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "hls.js": "^1.6.0"
   }
 }

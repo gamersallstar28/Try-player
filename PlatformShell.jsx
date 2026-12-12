@@ -1,8 +1,8 @@
-// React rendering of the existing platform UI. Playback runtime is shared with classic mode.
-import Head from "next/head";
-import Script from "next/script";
-export default function PlatformShell({route="/"}){return <>
-<Head><title>VidPro — Embeddable Video Player Platform</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="description" content="Embeddable video player and developer API for authorized content."/><meta name="theme-color" content="#07152f"/><meta name="color-scheme" content="dark"/><link rel="stylesheet" href="/style.css"/><link rel="icon" href="/icon.svg"/><link rel="manifest" href="/manifest.webmanifest"/></Head>
+"use client";
+import {useEffect} from 'react';
+import {mountPlatform} from '../lib/platform-client';
+export default function PlatformShell({route="/"}){useEffect(()=>mountPlatform(route),[route]);return <>
+
   <svg width={"0"} height={"0"} style={{"position": "absolute"}} aria-hidden={"true"}>
     <defs>
       <symbol id={"play"} viewBox={"0 0 24 24"}>
@@ -45,13 +45,13 @@ export default function PlatformShell({route="/"}){return <>
           </div>
           <h1 className={"wordmark"} id={"wm"}>{"VidPro"}</h1>
           <p className={"hero-tagline"}>
-            {"One player."}
+            {"Biggest and Fastest"}
             <br />
-            <span>{"Every website."}</span>
+            <span>{"Streaming API"}</span>
           </p>
-          <p className={"lead"}>{"A customizable video player and developer API for your own licensed movie, TV and anime catalogs. Embed it anywhere you are authorized to distribute your content."}</p>
+          <p className={"lead"}>{"A powerful home for your movies, shows and anime library. Fast, flexible and ready to embed."}</p>
           <div className={"btns"}>
-            <a className={"btn get-started"} href={"#docs"}>
+            <a className={"btn get-started"} href={"/library"}>
               {"GET STARTED "}
               <svg className={"i"}>
                 <use href={"#arr"} />
@@ -66,22 +66,23 @@ export default function PlatformShell({route="/"}){return <>
           </div>
           <div className={"stats"}>
             <div>
-              <b>{"3"}</b>
-              <span>{"Media types"}</span>
+              <b>{"100K+"}</b>
+              <span>{"Movies"}</span>
             </div>
             <div>
-              <b>{"MP4"}</b>
-              <span>{"+ HLS"}</span>
+              <b>{"70K+"}</b>
+              <span>{"Shows"}</span>
             </div>
             <div>
-              <b>{"API"}</b>
-              <span>{"+ JS SDK"}</span>
+              <b>{"5K+"}</b>
+              <span>{"Anime"}</span>
             </div>
           </div>
           <p className={"s live-note"}>
             <span className={"live-dot"} />
-            {" Bring your own authorized video sources."}
+            {" These numbers are an estimate from the 13+ sources we have."}
           </p>
+          <p className="s catalog-note">Original promotional estimate (not verified). The included demo does not contain this catalog.</p>
         </div>
         <div className={"hero-art"} aria-label={"Featured streaming artwork"}>
           <a className={"hero-doc-link"} href={"#docs"}>
@@ -376,5 +377,5 @@ export default function PlatformShell({route="/"}){return <>
       <iframe id={"pv"} className={"frame"} allow={"autoplay; fullscreen; picture-in-picture"} allowFullScreen={true} hidden={true} title={"Player preview"} />
     </section>
   </main>
-<Script src="/home-runtime.js" strategy="afterInteractive" />
+
 </>;}

@@ -1,8 +1,8 @@
-// React rendering of the existing platform UI. Playback runtime is shared with classic mode.
-import Head from "next/head";
-import Script from "next/script";
-export default function PlayerShell(){return <>
-<Head><title>VidPro Player</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="color-scheme" content="dark"/><link rel="stylesheet" href="/player.css"/></Head>
+"use client";
+import {useEffect} from 'react';
+import {mountPlayer} from '../lib/player-client';
+export default function PlayerShell(){useEffect(()=>mountPlayer(),[]);return <>
+
   <div id={"st"} />
   <div id={"tap"} />
   <div id={"buf"} />
@@ -71,6 +71,8 @@ export default function PlayerShell(){return <>
     </div>
     <label className={"setting"} htmlFor={"subupload"}>{"Upload local subtitle (.srt / .vtt)"}</label>
     <input type={"file"} id={"subupload"} accept={".srt,.vtt"} />
+    <div className="setting"><label htmlFor="boost">Volume boost</label><select id="boost" defaultValue="100">{[100,150,200,300].map(n=><option key={n} value={n}>{n}%</option>)}</select></div>
+    <div className="setting"><label htmlFor="autoplay">Autoplay new media</label><input id="autoplay" type="checkbox"/></div>
     <button id={"restart"} className={"full"}>{"↻ Restart from beginning"}</button>
     <button id={"resetSettings"} className={"full"}>{"Reset player settings"}</button>
     <button id={"shortcutToggle"} className={"full"} aria-expanded={"false"}>{"Keyboard shortcuts"}</button>
@@ -101,6 +103,8 @@ export default function PlayerShell(){return <>
       <i className={"t"} />
       <i className={"b"} />
       <i className={"p"} />
+      <span id="markIntro" hidden style={{position:'absolute',height:4,background:'#68d9b1',pointerEvents:'none',opacity:.8,borderRadius:2}}/>
+      <span id="markOutro" hidden style={{position:'absolute',height:4,background:'#f3bd6b',pointerEvents:'none',opacity:.8,borderRadius:2}}/>
       <u />
       <span id={"tip"}>{"0:00"}</span>
     </div>
@@ -178,5 +182,5 @@ export default function PlayerShell(){return <>
     </div>
   </div>
   <div id={"msg"} hidden={true} />
-<Script src="/player-runtime.js" strategy="afterInteractive" />
+
 </>;}

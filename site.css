@@ -1,0 +1,696 @@
+:root{--bg:#09090a;--p:#101012;--f:#18181b;--b:#242428;--t:#f4f4f5;--m:#8c8c93;--a:#a69a85;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238c8c93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 7 5 5 5-5'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}[hidden]{display:none!important}
+nav{display:flex;gap:30px;align-items:center;padding:26px 24px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;color:var(--m);font-size:17px;flex-shrink:0;transition:color .15s}nav a:hover,nav a.on{color:var(--t)}
+nav .logo{color:var(--t);font-weight:800;letter-spacing:-.04em;font-size:20px;margin-right:6px}
+main{max-width:920px;margin:0 auto;padding:24px 24px 96px}
+h1{font-size:clamp(36px,9vw,60px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:0 0 14px}
+h2{font-size:28px;letter-spacing:-.03em;margin:0 0 6px}h3{margin:0 0 8px;font-size:17px}
+.s,p.s{color:var(--m)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--f);color:var(--t);border-radius:999px;padding:12px 20px;font-size:15px;text-decoration:none;margin-bottom:32px}
+.pill.sm{padding:6px 14px;font-size:14px;margin-bottom:18px}
+.wordmark{font-weight:800;letter-spacing:-.06em;line-height:.95;margin:0 0 36px;background:linear-gradient(180deg,#a89c86,#5d5242);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0007);overflow-wrap:anywhere}
+.lead{font-size:clamp(18px,4.4vw,23px);color:var(--m);max-width:30em;margin:0 0 44px;line-height:1.5}
+.stats{display:flex;margin-bottom:14px}.stats>div{padding:0 30px;border-left:1px solid var(--b)}.stats>div:first-child{padding-left:0;border:0}
+.stats b{display:block;font-size:clamp(34px,8vw,52px);letter-spacing:-.04em;line-height:1.1}.stats span{color:var(--m);font-size:19px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#222226;color:var(--t);border:1px solid transparent;border-radius:12px;padding:15px 26px;font:inherit;font-size:18px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover,button:hover{background:#2c2c31}.btn.o,button.o{background:transparent;border-color:#34343a}.btn.o:hover,button.o:hover{background:#18181b}
+button.sm,.btn.sm{padding:8px 14px;font-size:14px;border-radius:8px}button.g{background:var(--f)}
+svg.i{width:1.1em;height:1.1em;flex-shrink:0}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);max-height:620px;overflow:hidden}
+.wall .col{display:flex;flex-direction:column;gap:14px}.wall .col:nth-child(2){margin-top:60px}
+.poster{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--f) center/cover}
+.poster span{position:absolute;inset:auto 0 0;padding:44px 16px 16px;background:linear-gradient(transparent,#000d);font-size:18px;font-weight:500;line-height:1.25}
+.panel{background:var(--p);border:1px solid #17171a;border-radius:24px;padding:clamp(22px,6vw,48px);margin:36px 0}
+label{display:block;color:var(--m);font-size:17px;margin:26px 0 10px}label.k{color:var(--t);font-weight:500}.panel>h2+p{margin:0}
+input,select,textarea{width:100%;background:var(--f);border:1px solid transparent;color:var(--t);border-radius:14px;padding:17px 20px;font:inherit;font-size:19px}
+input::placeholder,textarea::placeholder{color:#5d5d64}input:focus,select:focus,textarea:focus{outline:none;border-color:#3a3a41}
+select{-webkit-appearance:none;appearance:none;background-image:var(--chev);background-repeat:no-repeat;background-position:right 18px center;padding-right:48px}
+textarea{min-height:110px;font:14px/1.5 ui-monospace,Menlo,monospace}
+.row{display:flex;gap:14px}.row>*{flex:1;min-width:0}.row.w{flex-wrap:wrap}.row.w>*{min-width:140px}
+hr{border:0;border-top:1px solid var(--b);margin:40px 0 8px}
+.urlbar{display:flex;align-items:center;gap:14px;margin:34px 0 0;color:var(--m)}.urlbar code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:16px ui-monospace,Menlo,monospace;color:#bdbdc4}
+.ico{background:none;border:0;color:var(--m);padding:8px;border-radius:8px}.ico:hover{color:var(--t);background:var(--f)}
+.frame{display:block;aspect-ratio:16/9;width:100%;border:0;border-radius:18px;background:#000;margin-top:28px}
+.step{display:flex;gap:16px;align-items:center;margin:44px 0 16px;font-size:21px;font-weight:600}.step i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--f);font:600 17px Inter,system-ui,sans-serif}
+.code{position:relative;background:var(--p);border:1px solid var(--b);border-radius:18px;text-align:left}.code pre{margin:0;padding:56px 22px 22px;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,monospace;color:#d4d4d8;tab-size:2}.code .ico{position:absolute;top:12px;right:12px}
+.hd{display:flex;align-items:center;gap:12px;margin:56px 0 4px}.hd svg{width:30px;height:30px;color:var(--m)}.hd h2{margin:0;font-size:34px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:12px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}th{color:var(--m);font-weight:500}td:first-child{font-family:ui-monospace,Menlo,monospace;color:#d4d4d8;white-space:nowrap}
+.card{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:18px;margin:14px 0}.card>b{display:block;margin-bottom:8px}
+.statg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.statg div{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:14px}.statg b{display:block;font-size:26px}.statg span{color:var(--m);font-size:13px}
+.adm label{font-size:13px;margin:12px 0 4px}.adm input,.adm select{font-size:15px;padding:11px 12px;border-radius:10px}.adm table td{word-break:break-all}.adm td:first-child{white-space:normal}.adm button{font-size:14px;padding:10px 16px;border-radius:10px}
+@media(max-width:560px){.btns{gap:10px}.btns .btn{padding:14px 18px;font-size:16px}.stats>div{padding:0 16px}.stats span{font-size:16px}.row{gap:10px}.row.stack{flex-direction:column}.wall{gap:10px}.poster span{font-size:15px;padding:30px 12px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:22px}.lp{display:block;padding:0;border:0;text-align:left;font-weight:inherit;border-radius:16px}.lp:hover{background-color:var(--f);filter:brightness(1.12)}.poster span small{display:block;color:#bdbdc4;font-size:13px;font-weight:400;margin-top:2px}
+#lq{font-size:18px}#modal{position:fixed;inset:0;z-index:50;background:#050506;display:grid;place-items:center;padding:16px;overflow:auto}.mbox{position:relative;width:min(100%,980px)}.mx{position:absolute;right:4px;top:-46px;color:#fff}
+#mt{font-size:20px;font-weight:600;margin:16px 4px 8px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 14px;font-size:14px;border-radius:999px;background:var(--f)}.chip.on{background:var(--t);color:#000}
+
+/* ---- polish ---- */
+body{background:radial-gradient(900px 420px at 50% -120px,#a69a8514,transparent 70%),var(--bg);background-attachment:fixed}
+nav{position:sticky;top:0;z-index:20;background:#09090acc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0a;padding:18px 24px}
+nav a{position:relative;padding:4px 0}nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--a)}
+.btn,button{box-shadow:inset 0 1px 0 #ffffff0d}.btn:active,button:active{transform:scale(.98)}
+.btn:not(.o){background:var(--t);color:#09090a;font-weight:600}.btn:not(.o):hover{background:#fff}
+.panel{box-shadow:0 20px 60px -30px #000}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px #a69a8522}
+.poster{transition:transform .2s ease,box-shadow .2s ease}
+.lp{position:relative;cursor:pointer;box-shadow:0 10px 30px -18px #000}.lp:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px #000;filter:none}
+.lp::after{content:"";position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:#000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s}
+.lp:hover::after,.lp:focus-visible::after{opacity:1;transform:none}
+.lp.np{background:linear-gradient(160deg,#26262b,#141417)}.lp.np::before{content:attr(data-l);position:absolute;inset:0 0 40% 0;display:grid;place-items:center;font-size:56px;font-weight:800;color:#3b3b42}
+.poster.sk{background:linear-gradient(100deg,#18181b 30%,#232327 50%,#18181b 70%) 0 0/200% 100%;animation:sh 1.3s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.empty{margin-top:28px;text-align:center}
+#lq{background:var(--f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238c8c93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 18px center no-repeat;padding-left:50px}
+#modal{animation:fi .18s ease-out;background:#050506f2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@keyframes fi{from{opacity:0}}
+.mbox .frame{box-shadow:0 30px 80px -30px #000;margin-top:0}
+.chip{transition:background .15s}.chip:hover{background:#2c2c31}.chip.on:hover{background:var(--t)}
+.stats b{font-variant-numeric:tabular-nums}
+::selection{background:#a69a8555}
+@media(max-width:560px){nav{gap:22px;padding:14px 18px}main{padding:18px 18px 80px}.lib{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.urlbar{flex-wrap:wrap}.urlbar code{flex-basis:100%;order:3}}
+@media(prefers-reduced-motion:reduce){.poster.sk,#modal{animation:none!important}.lp:hover{transform:none}}
+
+
+/* VidPro visual identity — cinematic blue hero, animated artwork and responsive motion */
+:root{--bg:#050d1c;--p:#0a1730;--f:#10213e;--b:#1c355b;--t:#f4f8ff;--m:#9aacc8;--a:#5da8ff}
+body{background:radial-gradient(ellipse at 72% 22%,#164d9360,transparent 38%),radial-gradient(ellipse at 8% 4%,#153d7650,transparent 35%),linear-gradient(135deg,#050b18,#071a36 58%,#050d1c);background-attachment:fixed}
+nav{background:#061329c9;border-bottom:1px solid #80baff20}
+nav .logo{display:flex;align-items:center;gap:10px;color:#f7fbff;font-size:22px;font-weight:850;letter-spacing:-.045em}
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#69c2ff,#315eea);color:#fff;font-size:18px;box-shadow:0 5px 24px #287bff70}
+nav a.on::after{background:#61b9ff}
+main{max-width:1240px;padding-top:42px}
+#home{min-height:calc(100vh - 110px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:28px;min-height:650px;position:relative}
+.hero-copy{position:relative;z-index:2;padding:22px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#9dcaff;font-size:12px;font-weight:750;letter-spacing:.19em;margin-bottom:25px}
+.live-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#58e3bd;box-shadow:0 0 14px #58e3bd;animation:vidPulse 1.8s ease-in-out infinite}
+.wordmark{font-size:clamp(68px,9vw,116px);letter-spacing:-.085em;margin:0 0 8px;background:linear-gradient(100deg,#fff 8%,#b8dfff 45%,#69a9ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none;text-shadow:0 12px 45px #2379d544}
+.hero-tagline{font-size:clamp(32px,4.2vw,54px);line-height:1.04;letter-spacing:-.055em;font-weight:650;margin:0 0 22px;color:#f6f9ff}
+.hero-tagline span{color:#76baff}
+.lead{font-size:clamp(16px,1.6vw,19px);max-width:490px;color:#a8bad4;line-height:1.7;margin:0 0 25px}
+.btns{margin-top:25px;margin-bottom:36px}
+.btn,button{border-radius:12px}
+.btn:not(.o){background:linear-gradient(110deg,#55b9ff,#4268ef);color:white;box-shadow:0 10px 28px #236ee64a,inset 0 1px 0 #ffffff55}
+.btn:not(.o):hover{background:linear-gradient(110deg,#7bcaff,#607fff);transform:translateY(-2px)}
+.btn.o,button.o{border-color:#5478a9;color:#dbeaff;background:#0c1b33}
+.btn.o:hover,button.o:hover{background:#142a4b}
+.stats{gap:0;margin-top:36px}
+.stats>div{border-color:#294466;padding:0 25px}
+.stats b{font-size:clamp(24px,2.8vw,34px);color:#f3f8ff}
+.stats span{font-size:13px;color:#8fa8ca;letter-spacing:.02em;text-transform:none}
+.live-note{font-size:12px;letter-spacing:.03em;margin-top:14px;color:#8fa8ca}
+.hero-art{position:relative;min-height:590px;display:grid;place-items:center;perspective:1100px;overflow:visible}
+.art-glow{position:absolute;width:78%;height:65%;border-radius:50%;background:#246edb45;filter:blur(80px);animation:glowDrift 7s ease-in-out infinite alternate}
+.art-grid{position:relative;width:min(100%,620px);height:540px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:13px;transform:rotateY(-10deg) rotateX(3deg);transform-style:preserve-3d}
+.art-card{position:relative;overflow:hidden;border-radius:17px;border:1px solid #b4d8ff35;box-shadow:0 18px 42px #0008,inset 0 0 40px #fff1;background-size:cover;background-position:center;animation:cardFloat 6s ease-in-out infinite;transition:transform .7s cubic-bezier(.22,.61,.36,1),filter .7s cubic-bezier(.22,.61,.36,1)}
+.art-card:before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#ffffff28,transparent 38%,#02091dbb)}
+.art-card:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff22 45%,transparent 68%);transform:translateX(-130%);animation:artShine 13s ease-in-out infinite}
+.art-card span{position:absolute;z-index:1;left:12px;bottom:13px;font-size:10px;letter-spacing:.15em;font-weight:800;color:#f4f9ff;text-shadow:0 2px 8px #000}
+.art-a{background-image:linear-gradient(145deg,#174b83,#1c9ab0 45%,#091c45);animation-delay:-1s}
+.art-b{background-image:linear-gradient(145deg,#19213c,#a33c62 48%,#f0a55a);animation-delay:-2s}
+.art-c{background-image:linear-gradient(145deg,#2c3875,#37a3c2 50%,#122248);animation-delay:-3s}
+.art-d{background-image:linear-gradient(145deg,#73465e,#e69b67 48%,#273c67);animation-delay:-2.5s}
+.art-e{background-image:linear-gradient(145deg,#071c3e,#2656a0 50%,#11182e);animation-delay:-.5s}
+.art-f{background-image:linear-gradient(145deg,#2c526d,#6db4a8 50%,#17264e);animation-delay:-4s}
+.art-g{background-image:linear-gradient(145deg,#34285e,#a45a83 48%,#e4a77b);animation-delay:-3.5s}
+.art-h{background-image:linear-gradient(145deg,#173d75,#3474b8 50%,#121c3b);animation-delay:-1.5s}
+.art-i{background-image:linear-gradient(145deg,#653f52,#d58c62 48%,#1b3762);animation-delay:-4.5s}
+.wall{margin-top:50px;max-height:580px;gap:16px}
+.wall .poster{border:1px solid #8dbfff2b;box-shadow:0 18px 40px #0006}
+.panel{background:#091832;border-color:#254269;box-shadow:0 24px 70px #0006}
+input,select,textarea{background:#102342;border-color:#29486f}
+input:focus,select:focus,textarea:focus{border-color:#66b8ff;box-shadow:0 0 0 3px #4c9fff25}
+.pill{background:#102342;color:#cce5ff;border:1px solid #315784}
+@keyframes vidPulse{50%{opacity:.45;box-shadow:0 0 4px #58e3bd}}
+@keyframes cardFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.015)}}
+@keyframes artShine{0%,65%,100%{transform:translateX(-130%)}82%{transform:translateX(130%)}}
+@keyframes glowDrift{from{transform:translate(-3%,-2%) scale(.92)}to{transform:translate(4%,3%) scale(1.08)}}
+@media(max-width:850px){main{padding-top:22px}.hero-grid{grid-template-columns:1fr;gap:0;min-height:auto}.hero-copy{padding:38px 0 12px}.hero-art{min-height:440px;margin-top:-5px}.art-grid{height:420px;width:min(100%,540px)}.wordmark{font-size:clamp(64px,16vw,100px)}.hero-tagline{font-size:clamp(34px,8vw,48px)}}
+@media(max-width:560px){main{padding-left:18px;padding-right:18px}.hero-copy{padding-top:28px}.hero-art{min-height:340px}.art-grid{height:330px;gap:8px}.art-card{border-radius:12px}.art-card span{font-size:8px;left:8px;bottom:8px}.stats>div{padding:0 13px}.stats>div:first-child{padding-left:0}.stats span{font-size:10px}.btns .btn{font-size:14px;padding:13px 15px}.lead{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.live-dot,.art-glow,.art-card,.art-card:after{animation:none!important}}
+
+
+/* TMDB-powered VidPro video-card shelves */
+.discover{margin:34px 0 58px;position:relative}
+.discover-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 20px}
+.discover-head .eyebrow{margin:0 0 8px;font-size:10px}
+.discover-head h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.055em;margin:0;color:#f3f8ff}
+.discover-head .s{margin:7px 0 0;color:#93aaca}
+.tmdb-shelf{margin:30px 0 34px}
+.shelf-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.shelf-title h3{font-size:22px;letter-spacing:-.035em;margin:0;color:#eaf3ff}
+.shelf-title>span{font-size:10px;letter-spacing:.16em;color:#76baff;font-weight:800}
+.video-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,1fr);grid-auto-columns:clamp(142px,16vw,190px);gap:15px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#315783 transparent}
+.video-card{min-width:0;scroll-snap-align:start;animation:cardReveal .55s both,cardFloat 7s ease-in-out infinite;animation-delay:var(--reveal-delay,0s),var(--float-delay,0s)}
+.video-poster{position:relative;aspect-ratio:2/3;border-radius:15px;overflow:hidden;background:#102342 center/cover no-repeat;border:1px solid #8ebeff26;box-shadow:0 12px 30px #0006;transition:transform .28s,border-color .28s,box-shadow .28s}
+.video-poster:before{content:"";position:absolute;z-index:1;inset:-20% auto -20% -65%;width:42%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff24,transparent);animation:posterSheen 14s ease-in-out infinite;pointer-events:none}
+.video-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#020817e8);pointer-events:none}
+.video-card:hover .video-poster{transform:translateY(-6px) scale(1.025);border-color:#69baffaa;box-shadow:0 20px 42px #0009,0 0 24px #318bff22}
+.video-rating,.video-kind{position:absolute;z-index:1;top:9px;padding:6px 8px;border-radius:7px;background:#061329d9;backdrop-filter:blur(10px);font-size:10px;font-weight:800;color:#f4f8ff}
+.video-rating{left:9px;color:#ffe29b}
+.video-kind{right:9px;color:#a9d6ff;font-size:8px;letter-spacing:.1em}
+.video-open{position:absolute;z-index:2;left:10px;right:10px;bottom:11px;width:calc(100% - 20px);padding:10px 8px;border:1px solid #ffffff55;border-radius:9px;background:#438df1e8;color:white;font-size:12px;font-weight:750;opacity:0;transform:translateY(7px);transition:opacity .2s,transform .2s}
+.video-card:hover .video-open,.video-open:focus-visible{opacity:1;transform:translateY(0)}
+.video-info{padding:10px 3px 0}
+.video-info h4{margin:0;color:#f0f6ff;font-size:14px;line-height:1.3;font-weight:750;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video-info p{margin:5px 0 0;color:#8da7c8;font-size:12px}
+.video-skeleton{aspect-ratio:2/3;border-radius:15px;background:linear-gradient(100deg,#10213e 25%,#1a3458 50%,#10213e 75%);background-size:200% 100%;animation:tmdbShimmer 1.3s linear infinite}
+.shelf-empty{grid-column:1/-1;padding:18px 0}
+.tmdb-credit{font-size:11px;color:#7489a8;margin-top:26px}
+.tmdb-credit a{color:#8ec8ff;text-decoration:underline}
+@keyframes tmdbShimmer{to{background-position:-200% 0}}
+@keyframes cardReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.discover{margin-top:16px}.video-row{grid-auto-columns:142px;gap:11px}.shelf-title h3{font-size:19px}.video-open{opacity:1;transform:none;bottom:8px;padding:8px}.video-poster{border-radius:12px}.video-info h4{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.video-card,.video-skeleton{animation:none!important}.video-poster,.video-open{transition:none!important}}
+
+/* Hero poster cards (TMDB) */
+.art-card.has-poster{background-color:#102342;background-size:cover;background-position:center top}
+.art-card.has-poster:before{background:linear-gradient(180deg,#0000 45%,#020817f0)}
+.art-card.has-poster span{left:10px;right:10px;bottom:11px;font-size:11px;letter-spacing:.02em;line-height:1.25;display:flex;flex-direction:column;gap:3px}
+.art-card.has-poster span small{font-size:8px;letter-spacing:.14em;color:#8fcaff;font-weight:800}
+.art-card em{position:absolute;z-index:1;top:8px;left:8px;padding:4px 7px;border-radius:6px;background:#061329d9;backdrop-filter:blur(8px);font:800 10px/1 inherit;font-style:normal;color:#ffe29b}
+@media(max-width:560px){.art-card.has-poster span{font-size:9px;left:7px;right:7px;bottom:7px}.art-card.has-poster span small{display:none}.art-card em{font-size:8px;padding:3px 5px;top:6px;left:6px}}
+
+/* TMDB artwork cards gently drift like the reference landing-page collage. */
+.video-card:nth-child(2){--reveal-delay:.04s;--float-delay:-1.1s}
+.video-card:nth-child(3){--reveal-delay:.08s;--float-delay:-2.2s}
+.video-card:nth-child(4){--reveal-delay:.12s;--float-delay:-3.3s}
+.video-card:nth-child(5){--reveal-delay:.16s;--float-delay:-4.4s}
+.video-card:nth-child(6){--reveal-delay:.20s;--float-delay:-5.5s}
+.video-card:nth-child(7){--reveal-delay:.24s;--float-delay:-.7s}
+.video-card:nth-child(8){--reveal-delay:.28s;--float-delay:-1.8s}
+.video-card:nth-child(9){--reveal-delay:.32s;--float-delay:-2.9s}
+@keyframes posterSheen{0%,62%,100%{left:-65%}78%{left:130%}}
+.video-poster{isolation:isolate}
+.video-card:hover{z-index:3}
+@media(prefers-reduced-motion:reduce){.video-card{animation:none!important}.video-poster:before{animation:none!important}}
+
+
+/* VidPro hero: continuous vertical TMDB poster wall, inspired by the supplied reference video. */
+.hero-art{min-height:620px;overflow:hidden;isolation:isolate}
+.art-glow{z-index:-1}
+.art-grid.poster-motion{width:min(100%,540px);height:560px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:12px;overflow:hidden;padding:4px 3px;margin-inline:auto;transform:none;perspective:none;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%)}
+.poster-lane{height:100%;min-width:0;overflow:hidden;position:relative;border-radius:16px;display:flex;justify-content:center;cursor:pointer;touch-action:manipulation}
+.poster-track{display:flex;flex-direction:column;align-items:center;width:100%;gap:12px;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0);animation:posterLaneUp 96s linear infinite}
+.lane-two .poster-track{animation-name:posterLaneDown;animation-duration:112s}
+.lane-three .poster-track{animation-duration:104s;animation-delay:-34s}
+.motion-poster{position:relative;flex:0 0 auto;width:88%;max-width:145px;aspect-ratio:2/3;border-radius:13px;overflow:hidden;background:#102342 center/cover no-repeat;border:1px solid #9acbff35;box-shadow:0 13px 30px #0008;transform:translateZ(0)}
+.motion-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#020817ed)}
+.motion-title{position:absolute;z-index:1;left:9px;right:8px;bottom:10px;color:#fff;font-size:11px;font-weight:800;line-height:1.25;text-shadow:0 2px 8px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.motion-title small{display:block;margin-top:4px;color:#a9d6ff;font-size:8px;letter-spacing:.13em}
+@keyframes posterLaneUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes posterLaneDown{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
+.poster-lane.is-paused .poster-track{animation-play-state:paused}.poster-lane:focus-visible{outline:2px solid #8ec8ff;outline-offset:-3px}
+@media(max-width:850px){.hero-art{min-height:470px}.art-grid.poster-motion{height:450px;width:min(100%,560px)}}
+@media(max-width:560px){.hero-art{min-height:350px;margin-top:8px}.art-grid.poster-motion{height:340px;gap:8px;width:100%;max-width:390px;transform:none}.poster-lane{border-radius:10px}.poster-track{gap:8px}.motion-poster{width:88%;max-width:105px;border-radius:9px}.motion-title{font-size:8px;left:6px;right:5px;bottom:6px}.motion-title small{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.poster-track{animation:none!important}.art-grid.poster-motion{mask-image:none;-webkit-mask-image:none}}
+
+/* Visible diagnostic instead of an empty blue hero when TMDB is not configured. */
+.motion-message{position:absolute;z-index:5;inset:auto 8px 12px;padding:10px 12px;border:1px solid #9acbff55;border-radius:10px;background:#061329df;color:#d8eaff;font-size:12px;line-height:1.4;text-align:center;backdrop-filter:blur(10px)}
+
+/* VidPro poster lanes: centered, compact cards and independent pause controls. */
+.hero-art{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
+.art-grid.poster-motion{margin:0 auto;justify-self:center;align-self:center;transform:none!important;left:auto;right:auto}
+.poster-lane{align-items:center}
+.poster-track{margin-inline:auto}
+.motion-poster{margin-inline:auto}
+.poster-lane.is-paused .poster-track{animation-play-state:paused!important}
+@media(max-width:850px){.hero-art{justify-content:center}.art-grid.poster-motion{margin-inline:auto}}
+
+
+/* GET STARTED: bright animated light wave */
+.btn.get-started{position:relative;isolation:isolate;overflow:hidden;letter-spacing:.055em;text-shadow:0 1px 8px #ffffff55;box-shadow:0 10px 30px #236ee666,0 0 18px #42a5ff55,inset 0 1px 0 #ffffff77}
+.btn.get-started::after{content:"";position:absolute;z-index:-1;top:-80%;left:-48%;width:34%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff22 22%,#fff 48%,#b9f1ff 55%,#ffffff22 78%,transparent);filter:blur(2px);animation:getStartedWave 2.7s ease-in-out infinite;pointer-events:none}
+.btn.get-started:hover{box-shadow:0 12px 38px #238dff99,0 0 28px #65caffaa,inset 0 1px 0 #ffffff88}
+@keyframes getStartedWave{0%{left:-48%;opacity:0}12%{opacity:1}65%{opacity:1}100%{left:125%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.btn.get-started::after{animation:none;left:35%;opacity:.45}}
+
+
+/* Refined hero layout: documentation sits above the moving poster lanes. */
+.hero-art{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:590px;padding-top:8px;gap:8px}
+.hero-doc-link{display:inline-flex;align-items:center;gap:9px;margin:0 0 0 4px;padding:9px 13px;border:1px solid #4d79ad66;border-radius:9px;background:linear-gradient(110deg,#10294a,#0a1a31);color:#cfe6ff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 6px 20px #0003;transition:background .2s,border-color .2s,transform .2s}
+.hero-doc-link:hover{background:#17365d;border-color:#78bfff;transform:translateY(-1px)}
+.hero-doc-link .i{width:15px;height:15px}
+.art-grid.poster-motion{height:530px;gap:6px;margin:0 0 0 2px}
+.poster-track{gap:8px;animation-duration:76s}
+.lane-two .poster-track{animation-duration:88s}
+.lane-three .poster-track{animation-duration:80s}
+@media(max-width:850px){.hero-art{min-height:470px;padding-top:4px;gap:6px;align-items:flex-start}.art-grid.poster-motion{height:430px;width:min(100%,560px);gap:5px;margin:0 auto}.hero-doc-link{margin-left:2px}}
+@media(max-width:560px){.hero-art{min-height:350px;margin-top:8px;gap:5px}.art-grid.poster-motion{height:320px;gap:4px;width:100%;max-width:390px;margin:0 auto}.poster-track{gap:6px}.poster-lane{border-radius:10px}.motion-poster{width:92%;max-width:105px;border-radius:9px}.hero-doc-link{font-size:12px;padding:8px 11px}}
+
+
+/* Final hero polish: left-aligned Documentation with the poster lanes lifted slightly. */
+.hero-art{transform:translateY(-14px);padding-top:2px;gap:7px;align-items:flex-start}
+.hero-doc-link{margin-left:3px;margin-bottom:0}
+.art-grid.poster-motion{height:510px;margin:0 0 0 2px;align-self:flex-start}
+@media(max-width:850px){.hero-art{transform:translateY(-8px);align-items:flex-start;padding-top:2px;gap:6px}.art-grid.poster-motion{height:420px;width:min(100%,560px);margin:0 0 0 2px}}
+@media(max-width:560px){.hero-art{transform:translateY(-5px);min-height:340px;margin-top:4px;align-items:flex-start;gap:5px}.hero-doc-link{margin-left:2px}.art-grid.poster-motion{height:310px;width:100%;max-width:390px;margin:0;gap:4px}.poster-track{gap:6px}}
+
+
+/* Restore the earlier poster-card size, lane spacing and scroll tempo. */
+.hero-art{transform:none;min-height:590px;padding-top:8px;gap:8px;align-items:flex-start}
+.hero-doc-link{margin:0 0 0 4px}
+.art-grid.poster-motion{height:530px;width:min(100%,540px);gap:6px;margin:0;align-self:flex-start}
+.poster-track{gap:8px;animation-duration:76s}
+.lane-two .poster-track{animation-duration:88s}
+.lane-three .poster-track{animation-duration:80s}
+.motion-poster{width:88%;max-width:145px}
+@media(max-width:850px){.hero-art{transform:none;min-height:470px;padding-top:4px;gap:6px;align-items:flex-start}.art-grid.poster-motion{height:430px;width:min(100%,560px);gap:5px;margin:0;align-self:flex-start}}
+@media(max-width:560px){.hero-art{transform:none;min-height:350px;margin-top:8px;padding-top:0;gap:5px;align-items:flex-start}.hero-doc-link{font-size:12px;padding:8px 11px;margin-left:2px}.art-grid.poster-motion{height:320px;width:100%;max-width:390px;margin:0;gap:4px}.poster-track{gap:6px}.motion-poster{width:92%;max-width:105px}}
+
+/* Documentation stays below the homepage; the hero link scrolls to it in place. */
+.docs-inline{display:block;position:relative;margin:26px 0 48px;padding:34px clamp(18px,3vw,36px);border:1px solid #31517a66;border-radius:18px;background:linear-gradient(145deg,#0b1d38dd,#08152add);scroll-margin-top:24px}
+.docs-inline[hidden]{display:none}
+html{scroll-behavior:smooth}
+@media(max-width:560px){.docs-inline{margin:20px 0 34px;padding:24px 16px;border-radius:14px}}
+
+
+/* Final homepage composition: clean hero, lifted poster lanes, and an in-page docs anchor. */
+.hero-grid{align-items:center;gap:clamp(24px,4vw,48px)}
+.hero-art{transform:translateY(-12px);min-height:570px;padding-top:0;gap:12px;align-items:flex-start;justify-content:flex-start}
+.hero-doc-link{margin:0 0 4px 0;align-self:flex-start}
+.art-grid.poster-motion{height:510px;width:min(100%,540px);margin:0;align-self:flex-start}
+.docs-inline{scroll-margin-top:28px}
+@media(max-width:850px){.hero-art{transform:translateY(-5px);min-height:450px;padding-top:0;gap:8px}.art-grid.poster-motion{height:410px;width:min(100%,560px);margin:0;align-self:flex-start}}
+@media(max-width:560px){.hero-art{transform:none;min-height:340px;margin-top:4px;padding-top:0;gap:7px}.hero-doc-link{margin:0 0 3px 2px}.art-grid.poster-motion{height:310px;width:100%;max-width:390px;margin:0;gap:5px}.poster-track{gap:6px}.motion-poster{width:92%;max-width:105px}}
+
+
+/* Latest requested adjustment: lift the moving poster lanes and remove top branding bar. */
+nav[aria-label="Main"]{display:none!important}
+.hero-art{transform:translateY(-24px)}
+@media(max-width:850px){.hero-art{transform:translateY(-12px)}}
+@media(max-width:560px){.hero-art{transform:translateY(-8px)}}
+
+
+/* Latest refinement: bring the three poster lanes closer, lift them slightly, and keep motion smooth. */
+.art-grid.poster-motion{gap:2px}
+.poster-track{animation-duration:68s}
+.lane-two .poster-track{animation-duration:79s}
+.lane-three .poster-track{animation-duration:72s}
+.hero-art{transform:translateY(-32px)}
+@media(max-width:850px){.hero-art{transform:translateY(-16px)}.art-grid.poster-motion{gap:2px}}
+@media(max-width:560px){.hero-art{transform:translateY(-12px)}.art-grid.poster-motion{gap:2px}}
+
+
+/* Verified final refinement: tighter three-lane composition without changing poster dimensions. */
+.hero-art{
+  transform:translateY(-40px);
+}
+.art-grid.poster-motion{
+  width:min(100%,500px);
+  gap:4px;
+}
+.poster-track{
+  gap:8px;
+  animation-duration:64s;
+  animation-timing-function:linear;
+}
+.lane-two .poster-track{
+  animation-duration:74s;
+  animation-timing-function:linear;
+}
+.lane-three .poster-track{
+  animation-duration:68s;
+  animation-timing-function:linear;
+}
+.motion-poster{
+  width:88%;
+  max-width:145px;
+}
+@media(max-width:850px){
+  .hero-art{transform:translateY(-18px)}
+  .art-grid.poster-motion{width:min(100%,500px);gap:4px}
+}
+@media(max-width:560px){
+  .hero-art{transform:translateY(-14px)}
+  .art-grid.poster-motion{width:min(100%,350px);max-width:350px;gap:3px}
+  .motion-poster{width:92%;max-width:105px}
+  .poster-track{gap:6px}
+}
+
+
+/* Latest layout refinement: compact poster lanes, separate Documentation control, and top-aligned homepage. */
+main{padding-top:8px!important}
+.hero-grid{align-items:start!important;min-height:0!important}
+.hero-copy{padding-top:10px!important}
+.hero-art{transform:none!important;min-height:570px!important;padding-top:0!important;gap:20px!important;align-items:flex-start!important;justify-content:flex-start!important}
+.hero-doc-link{align-self:flex-start!important;margin:0 0 0 2px!important}
+.art-grid.poster-motion{
+  width:min(100%,447px)!important;
+  max-width:447px!important;
+  height:510px!important;
+  grid-template-columns:repeat(3,minmax(0,145px))!important;
+  gap:6px!important;
+  justify-content:start!important;
+  align-self:flex-start!important;
+  margin:0!important;
+}
+.poster-lane{min-width:0!important;width:100%!important}
+.motion-poster{width:100%!important;max-width:145px!important}
+@media(max-width:850px){
+  main{padding-top:4px!important}
+  .hero-grid{align-items:start!important}
+  .hero-copy{padding-top:10px!important}
+  .hero-art{transform:none!important;min-height:450px!important;padding-top:0!important;gap:18px!important;margin-top:0!important}
+  .art-grid.poster-motion{width:min(100%,447px)!important;max-width:447px!important;height:410px!important;grid-template-columns:repeat(3,minmax(0,145px))!important;gap:6px!important}
+}
+@media(max-width:560px){
+  main{padding-top:2px!important}
+  .hero-copy{padding-top:8px!important}
+  .hero-art{transform:none!important;min-height:340px!important;margin-top:0!important;padding-top:0!important;gap:17px!important}
+  .hero-doc-link{margin:0 0 0 2px!important}
+  .art-grid.poster-motion{width:min(100%,323px)!important;max-width:323px!important;height:310px!important;grid-template-columns:repeat(3,minmax(0,105px))!important;gap:4px!important;margin:0!important}
+  .motion-poster{width:100%!important;max-width:105px!important}
+  .poster-track{gap:6px!important}
+}
+
+
+/* Documentation control moved into the vacant side area beside the poster lanes.
+   Poster dimensions remain unchanged; a modest lane gap prevents cards from touching. */
+.hero-art{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  align-items:start!important;
+  justify-content:start!important;
+  column-gap:22px!important;
+  row-gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:530px!important;
+  transform:none!important;
+  padding-top:0!important;
+}
+.hero-doc-link{
+  grid-column:1!important;
+  grid-row:1!important;
+  align-self:start!important;
+  justify-self:start!important;
+  margin:12px 0 0 0!important;
+  white-space:nowrap!important;
+}
+.art-grid.poster-motion{
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:start!important;
+  align-self:start!important;
+  width:min(100%,447px)!important;
+  max-width:447px!important;
+  margin:0!important;
+  gap:8px!important;
+  grid-template-columns:repeat(3,minmax(0,145px))!important;
+}
+.poster-lane{min-width:0!important;width:100%!important}
+.poster-track{gap:8px!important}
+.motion-poster{width:100%!important;max-width:145px!important}
+
+/* On narrow phones, keep Documentation above the lanes with clear breathing room. */
+@media(max-width:560px){
+  .hero-art{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    min-height:350px!important;
+    gap:14px!important;
+    transform:none!important;
+    padding-top:0!important;
+    margin-top:0!important;
+  }
+  .hero-doc-link{
+    align-self:flex-start!important;
+    margin:0 0 0 2px!important;
+  }
+  .art-grid.poster-motion{
+    width:min(100%,323px)!important;
+    max-width:323px!important;
+    height:310px!important;
+    grid-template-columns:repeat(3,minmax(0,105px))!important;
+    gap:7px!important;
+    margin:0!important;
+  }
+  .poster-track{gap:6px!important}
+  .motion-poster{width:100%!important;max-width:105px!important}
+}
+
+
+/* Documentation returned above the poster lanes with deliberate breathing room. */
+.hero-art{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:18px!important;
+  min-height:570px!important;
+  padding-top:0!important;
+  transform:none!important;
+}
+.hero-doc-link{
+  align-self:flex-start!important;
+  margin:0 0 0 2px!important;
+}
+.art-grid.poster-motion{
+  align-self:flex-start!important;
+  margin:0!important;
+  gap:8px!important;
+}
+.poster-track{gap:8px!important}
+@media(max-width:850px){
+  .hero-art{gap:16px!important;min-height:450px!important}
+}
+@media(max-width:560px){
+  .hero-art{gap:15px!important;min-height:350px!important}
+  .hero-doc-link{margin:0 0 0 2px!important}
+  .art-grid.poster-motion{gap:7px!important}
+}
+
+
+/* Latest requested polish: slightly wider poster lanes and larger video shelf cards. */
+.art-grid.poster-motion{gap:12px!important}
+.video-row{grid-auto-columns:clamp(154px,17vw,205px)!important;gap:17px!important}
+@media(max-width:850px){
+  .art-grid.poster-motion{gap:10px!important}
+}
+@media(max-width:600px){
+  .art-grid.poster-motion{gap:9px!important}
+  .video-row{grid-auto-columns:154px!important;gap:13px!important}
+}
+
+
+/* Follow-up fix: lower the Documentation button and poster group slightly,
+   leaving more breathing room and keeping the documentation top border visible on jump. */
+.hero-art{
+  transform:translateY(12px)!important;
+}
+.docs-inline{
+  scroll-margin-top:52px!important;
+}
+@media(max-width:850px){
+  .hero-art{transform:translateY(10px)!important}
+  .docs-inline{scroll-margin-top:44px!important}
+}
+@media(max-width:560px){
+  .hero-art{transform:translateY(14px)!important}
+  .docs-inline{scroll-margin-top:36px!important}
+}
+
+
+/* Faster poster scrolling, keeping the same smooth linear motion. */
+.poster-track{animation-duration:50s!important;animation-timing-function:linear!important}
+.lane-two .poster-track{animation-duration:58s!important;animation-timing-function:linear!important}
+.lane-three .poster-track{animation-duration:54s!important;animation-timing-function:linear!important}
+
+
+/* Requested final polish: smaller hero headline, clean shadow-free moving posters,
+   automatic-only scrolling, and a little breathing room above Documentation. */
+.hero-tagline{
+  font-size:clamp(27px,3.6vw,46px)!important;
+  line-height:1.04!important;
+}
+.hero-doc-link{
+  margin-top:10px!important;
+}
+.motion-poster{
+  box-shadow:none!important;
+  filter:none!important;
+}
+.poster-lane{
+  box-shadow:none!important;
+  background:transparent!important;
+  cursor:default!important;
+}
+.poster-lane.is-paused .poster-track{
+  animation-play-state:running!important;
+}
+@media(max-width:850px){
+  .hero-tagline{font-size:clamp(29px,7.2vw,42px)!important}
+  .hero-doc-link{margin-top:10px!important}
+}
+@media(max-width:560px){
+  .hero-tagline{font-size:clamp(28px,7.4vw,39px)!important}
+  .hero-doc-link{margin-top:10px!important}
+}
+
+
+/* Mobile-only adjustment: let the existing three poster lanes use the full content width.
+   Poster card dimensions, animation, spacing, and all other layout rules remain intact. */
+@media(max-width:560px){
+  .art-grid.poster-motion{
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    justify-self:stretch!important;
+    box-sizing:border-box!important;
+  }
+}
+
+/* Clean presentation requested: remove the glow panel behind the poster lanes
+   and the framed background around the inline Documentation section. */
+.art-glow{display:none!important}
+.docs-inline{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Requested small refinement: slightly smaller hero actions and tighter gaps
+   between the three animated poster lanes. No card sizing or animation changes. */
+.hero-copy .btns .btn{
+  padding:13px 22px!important;
+  font-size:17px!important;
+}
+.art-grid.poster-motion{
+  column-gap:7px!important;
+}
+@media(max-width:560px){
+  .hero-copy .btns .btn{
+    padding:12px 14px!important;
+    font-size:13px!important;
+  }
+  .art-grid.poster-motion{
+    column-gap:5px!important;
+  }
+}
+
+
+/* Seamless endless poster conveyor: keep the same visible gap even where
+   sequence A meets its duplicate. Bottom padding is included in the measured
+   sequence height, so the animation distance remains exact. */
+.poster-track{
+  gap:0!important;
+  animation-duration:46s!important;
+  animation-timing-function:linear!important;
+}
+.poster-track .poster-sequence{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+  gap:8px;
+  padding-bottom:8px;
+}
+.lane-two .poster-track{animation-duration:53s!important}
+.lane-three .poster-track{animation-duration:49s!important}
+@media(max-width:560px){
+  .poster-track .poster-sequence{gap:6px;padding-bottom:6px}
+}
+
+
+/* Mobile poster lane spacing: match the 6px vertical card gap. */
+@media(max-width:560px){.art-grid.poster-motion{column-gap:6px!important}}
+
+
+/* Mobile-only: make the horizontal gap between the three poster lanes
+   exactly match the vertical gap between poster cards in each lane. */
+@media (max-width:560px){
+  .art-grid.poster-motion{
+    column-gap:6px!important;
+    row-gap:0!important;
+  }
+  .poster-track .poster-sequence{
+    gap:6px!important;
+    padding-bottom:6px!important;
+  }
+}
+
+
+/* V14: keep mobile poster cards at their existing 105px size and remove
+   the extra apparent lane spacing caused by 1fr columns wider than the cards. */
+@media (max-width:560px){
+  .art-grid.poster-motion{
+    width:min(100%,327px)!important;
+    max-width:327px!important;
+    grid-template-columns:repeat(3,minmax(0,105px))!important;
+    column-gap:6px!important;
+    row-gap:0!important;
+    justify-content:start!important;
+  }
+  .art-grid.poster-motion .poster-lane{
+    width:105px!important;
+    min-width:0!important;
+  }
+  .art-grid.poster-motion .motion-poster{
+    width:100%!important;
+    max-width:none!important;
+    margin-inline:0!important;
+  }
+}
+
+
+
+/* V15: center the fixed-width three-column poster grid on mobile. */
+@media (max-width:560px){
+  .art-grid.poster-motion{
+    margin-left:auto!important;
+    margin-right:auto!important;
+    justify-content:center!important;
+  }
+}
+
+
+
+/* V16: subtly dim only the two outer poster lanes so the center lane stands out. */
+#heroPosterMotion > .poster-lane.lane-one,
+#heroPosterMotion > .poster-lane.lane-three{
+  filter:brightness(.68);
+}
+#heroPosterMotion > .poster-lane.lane-two{
+  filter:brightness(1);
+}
+
+
+
+/* V17: slightly smaller, more refined hero eyebrow label. */
+.hero-copy > .eyebrow{
+  font-size:10px;
+  letter-spacing:.14em;
+}
+
+
+/* VidPro mobile-only documentation sizing (Android and iPhone). */
+@media (max-width:560px){
+  .docs-inline > .pill.sm{padding:5px 10px;font-size:11px;margin-bottom:12px}
+  .docs-inline > h1{font-size:clamp(30px,8vw,40px)!important;line-height:1.08;margin-bottom:10px}
+  .docs-inline > p.s{font-size:14px!important;line-height:1.55}
+  .docs-inline .hd{gap:8px;margin:32px 0 3px}
+  .docs-inline .hd svg{width:22px;height:22px}
+  .docs-inline .hd h2{font-size:23px;line-height:1.2}
+  .docs-inline .step{gap:10px;margin:26px 0 10px;font-size:15px;line-height:1.3}
+  .docs-inline .step i{width:32px;height:32px;flex:0 0 32px;font-size:13px}
+  .docs-inline .code pre{padding:46px 14px 16px;font-size:11px;line-height:1.6}
+  .docs-inline .panel{padding:12px;border-radius:14px;overflow-x:auto}
+  .docs-inline table{font-size:12px;min-width:440px}
+  .docs-inline td,.docs-inline th{padding:8px 7px}
+}
+
+/* Platform navigation and integration workbench */
+.site-header{position:sticky;top:0;z-index:30;background:#07152fec;border-bottom:1px solid #ffffff17;backdrop-filter:blur(16px)}.site-header nav{max-width:1260px;margin:auto;padding:14px 24px;gap:22px}.site-header nav a{font-size:14px}.site-header nav .logo{font-size:20px;color:#fff;margin-right:auto}.site-header .logo span{font-weight:400;color:#9bb2d5;font-size:13px}.site-header .api-link{border:1px solid #ffffff26;border-radius:8px;padding:7px 12px}.site-header nav a.on{color:#9ec0ff}.embed-code{margin-top:18px}.embed-code pre{white-space:pre-wrap;overflow-wrap:anywhere}.hero-copy .stats b{font-size:clamp(22px,4vw,35px)}#docs{scroll-margin-top:80px}#demo .btns button:not(#go){flex:1;white-space:nowrap}#demo .urlbar code{white-space:normal;overflow-wrap:anywhere}#demo .panel{max-width:100%} @media(max-width:600px){.site-header nav{padding:10px 14px;gap:16px}.site-header nav .logo{margin-right:4px}.site-header .logo span{display:none}.site-header nav a{font-size:13px}#demo .row.w{flex-wrap:wrap}#demo .row.w>*{min-width:120px}}
+
+.motion-message{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px!important;background:radial-gradient(ellipse at top,#1c3b69,#0a142b)!important;border:1px solid #34557b;border-radius:18px!important}.motion-message b{font-size:22px;color:#e4efff}.motion-message p{margin:0;font-size:14px}.motion-message small{max-width:260px;font-size:11px;color:#8ba2c7}.motion-message a{pointer-events:auto}
+.catalog-note{font-size:11px;opacity:.8;margin-top:4px}

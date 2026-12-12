@@ -1,5 +1,1 @@
-// Cache only the public shell, never streams, APIs, embed pages or Next.js assets.
-const V='vidpro-platform-v6',SHELL=['/','/demo','/docs','/library','/style.css','/icon.svg'],SKIP=/^\/(api|embed|_next|demo-media)(?:\/|$)|\.(mp4|webm|m3u8|ts|vtt|js)$/i;
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vidpro-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||SKIP.test(u.pathname)||!SHELL.includes(u.pathname))return;e.respondWith((async()=>{const c=await caches.open(V);try{const res=await fetch(r);if(res.ok&&res.status===200)c.put(r,res.clone()).catch(()=>{});return res}catch{return await c.match(r)||new Response('Offline',{status:503})}})())});
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('vidpro-'))await caches.delete(key);await self.registration.unregister();await self.clients.claim()})()));
